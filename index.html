@@ -156,6 +156,7 @@
                 <input
                     id="searchInput"
                     type="text"
+                    oninput="handleGlobalSearch()"
                     autocomplete="off"
                     placeholder="Pesquisa instantânea de jogador em todos os temas (ex: Ronaldo, Messi, Eusébio)..."
                     class="w-full pl-10 pr-16 py-3 rounded-2xl glass border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 transition"
@@ -318,7 +319,102 @@
                     🎮 Nova Partida
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">MODO DE JOGO</h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">Cria uma lista com <strong>Nova Lista</strong> para começar a jogar.</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Escolhe a modalidade (<strong>Top 100</strong> ou <strong>Tenable</strong>), define os jogadores e clica em <strong>Começar Jogo</strong>.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" id="gmModTop100Btn" onclick="setGmDraftModality('top100')" class="p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10">
+                    <div class="flex items-center gap-2 font-black text-white text-sm">
+                        <span>📊</span>
+                        <span>Top 100 (5 Tentativas)</span>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-1">Cada jogador tem 5 campos numéricos (T1–T5) com soma automática e coroa no líder.</p>
+                </button>
+                <button type="button" id="gmModTenableBtn" onclick="setGmDraftModality('tenable')" class="p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700">
+                    <div class="flex items-center gap-2 font-black text-white text-sm">
+                        <span>🔺</span>
+                        <span>Tenable (3 Vidas)</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">Cada jogador tem 3 vidas clicáveis (❤️/🖤), Acertados (0–10), "Cumpriu?" e referência Top 10.</p>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nome da Partida *</label>
+                            <input id="gmNameInput" type="text" value="Natal em Família 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Apresentador / Quem comanda</label>
+                            <input id="gmHostInput" type="text" placeholder="Opcional (ex: Tiago)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Adicionar Jogadores / Participantes</label>
+                        <div class="flex gap-2 mb-3">
+                            <input id="gmNewPlayerInput" type="text" placeholder="Nome (ex: João, Ana, Pai...)" onkeydown="if(event.key==='Enter'){event.preventDefault();gmAddDraftPlayer();}" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <button type="button" onclick="gmAddDraftPlayer()" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold transition">Adicionar</button>
+                        </div>
+                        <div id="gmDraftPlayersList" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <label class="block text-xs font-semibold text-slate-300">Temas da Partida</label>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="gmSelectAllThemes(true)" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/30 text-[11px] font-bold text-sky-300 transition">Selecionar Todos</button>
+                            <button type="button" onclick="gmSelectAllThemes(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-300 transition">Limpar</button>
+                        </div>
+                    </div>
+                    <div id="gmThemesChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-56 overflow-y-auto p-2.5 rounded-xl bg-slate-950/60 border border-slate-800"></div>
+                </div>
+            </div>
+
+            <div id="gmSetupError" class="hidden text-xs text-red-400 font-semibold"></div>
+
+            <div class="flex justify-end pt-2 border-t border-slate-800/80">
+                <button onclick="gmStartMatch()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 text-sm font-black shadow-lg shadow-sky-500/20 transition">
+                    <i data-lucide="play" class="w-4 h-4"></i>
+                    <span>Começar Jogo</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="gmActiveCard" class="hidden glass rounded-2xl p-6 space-y-5 border border-cyan-400/40">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div>
+                    <span id="gmActiveModBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 mb-1.5">
+                        ● Partida em Curso
+                    </span>
+                    <h2 id="gmActiveTitle" class="text-2xl font-black text-white">Natal em Família 2026</h2>
+                    <p id="gmActiveMeta" class="text-xs text-slate-400 mt-0.5"></p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="gmFinishAndSaveMatch()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition shadow-lg shadow-amber-500/20">
+                        <i data-lucide="trophy" class="w-4 h-4"></i>
+                        <span>Terminar e Registar Jogo</span>
+                    </button>
+                    <button onclick="gmCancelActiveMatch()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-bold text-red-300 transition">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        <span>Cancelar</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="gmActiveThemesWrap" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80"></div>
+            <div id="gmActiveBody"></div>
+        </section>
+
+        <section class="glass rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="history" class="w-5 h-5 text-amber-400"></i>
+                    <h3 class="text-lg font-extrabold text-white tracking-wide">REGISTO DE JOGOS</h3>
+                </div>
+                <span id="gmHistoryCount" class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300">0 jogos</span>
             </div>
             <div id="gmHistoryList" class="space-y-3"></div>
         </section>
@@ -326,17 +422,95 @@
 
     <!-- ==================== VISTA 4: MAIS JOGOS ==================== -->
     <div id="view-moregames" class="hidden max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        <section class="glass rounded-2xl p-6">
-            <h2 class="text-2xl font-black text-white">MAIS JOGOS</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Adiciona listas no Top 100 para desbloquear rondas com os teus temas.</p>
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button type="button" id="mgBtn-impostor" onclick="switchMoreGame('impostor')" class="p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10">
+                <div class="font-black text-white text-sm flex items-center gap-2"><span>🕵️</span><span>Impostor Futebol</span></div>
+                <p class="text-xs text-slate-300 mt-1">Um jogador não sabe o nome secreto e tem de disfarçar.</p>
+            </button>
+            <button type="button" id="mgBtn-higherlower" onclick="switchMoreGame('higherlower')" class="p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700">
+                <div class="font-black text-white text-sm flex items-center gap-2"><span>📈</span><span>Maior ou Menor</span></div>
+                <p class="text-xs text-slate-400 mt-1">Adivinha quem está mais perto do #1 nos temas Top 100.</p>
+            </button>
+            <button type="button" id="mgBtn-whami" onclick="switchMoreGame('whami')" class="p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700">
+                <div class="font-black text-white text-sm flex items-center gap-2"><span>❓</span><span>Quem Sou Eu?</span></div>
+                <p class="text-xs text-slate-400 mt-1">4 pistas progressivas para descobrir o jogador secreto.</p>
+            </button>
+        </section>
+
+        <!-- Impostor Futebol -->
+        <section id="mg-impostor" class="glass rounded-2xl p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 mb-1.5">
+                        🕵️ Jogo de Grupo
+                    </span>
+                    <h2 class="text-2xl font-black text-white">IMPOSTOR FUTEBOL</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Cada pessoa clica no seu cartão para ver o papel em privado. Descobre quem é o impostor!</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <label class="flex items-center gap-1.5 text-xs font-bold text-slate-300">
+                        <span>Jogadores:</span>
+                        <input id="impCountInput" type="number" min="3" max="12" value="5" class="w-16 text-center px-2 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-sm font-black text-white">
+                    </label>
+                    <select id="impThemeSelect" class="px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-xs font-bold text-white"></select>
+                    <button type="button" onclick="startImpostorGame()" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-black transition">Sortear Ronda</button>
+                </div>
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer">
+                <input id="impHintCheckbox" type="checkbox" checked onchange="renderImpostorBoard()" class="rounded border-slate-600 bg-slate-900 text-cyan-400">
+                <span>Dar pista vaga ao impostor (ex.: posição no tema / detalhe)</span>
+            </label>
+
+            <div id="impBoard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- Maior ou Menor -->
+        <section id="mg-higherlower" class="hidden glass rounded-2xl p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-1.5">
+                        📈 Duelo de Posições
+                    </span>
+                    <h2 class="text-2xl font-black text-white">MAIOR OU MENOR</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Quem está melhor classificado (mais perto de #1) neste tema?</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="px-4 py-2 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
+                        <div class="text-[10px] uppercase text-slate-400 font-bold">Série</div>
+                        <div id="hlStreak" class="text-lg font-black text-cyan-400 tabular-nums">0</div>
+                    </div>
+                    <div class="px-4 py-2 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
+                        <div class="text-[10px] uppercase text-slate-400 font-bold">Recorde</div>
+                        <div id="hlBest" class="text-lg font-black text-amber-400 tabular-nums">0</div>
+                    </div>
+                    <button type="button" onclick="startHigherLowerRound()" class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-black transition">Novo Duelo</button>
+                </div>
+            </div>
+            <div id="hlBoard" class="space-y-4"></div>
+        </section>
+
+        <!-- Quem Sou Eu? -->
+        <section id="mg-whami" class="hidden glass rounded-2xl p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 mb-1.5">
+                        ❓ Pistas Progressivas
+                    </span>
+                    <h2 class="text-2xl font-black text-white">QUEM SOU EU?</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Revela pistas uma a uma e tenta descobrir o jogador secreto.</p>
+                </div>
+                <button type="button" onclick="startWhoAmIRound()" class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-black transition">Novo Jogador</button>
+            </div>
+            <div id="waiBoard" class="space-y-4"></div>
         </section>
     </div>
 
-    <!-- Modal: Nova Lista Personalizada -->
+    <!-- Modal: Criar / Editar Lista Personalizada -->
     <div id="customListModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
         <div class="glass-strong rounded-3xl border border-slate-700 w-full max-w-xl p-6 space-y-4 animate-pop-in">
             <div class="flex items-center justify-between">
-                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                <h3 id="customListModalTitle" class="text-lg font-black text-white flex items-center gap-2">
                     <i data-lucide="list-plus" class="w-5 h-5 text-cyan-400"></i>
                     <span>Criar Nova Lista Top 100</span>
                 </h3>
@@ -358,7 +532,7 @@
 
             <div>
                 <label class="block text-xs font-semibold text-slate-300 mb-1">Jogadores (1 por linha, opcionalmente "Nome | Clube | Valor")</label>
-                <textarea id="customListPlayers" rows="6" placeholder="Cristiano Ronaldo | Al-Nassr | 900&#10;Lionel Messi | Inter Miami | 850" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-cyan-400"></textarea>
+                <textarea id="customListPlayers" rows="8" placeholder="Cristiano Ronaldo | Al-Nassr | 900&#10;Lionel Messi | Inter Miami | 850" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-cyan-400"></textarea>
             </div>
 
             <div id="customListError" class="hidden text-xs text-red-400 font-semibold"></div>
@@ -373,7 +547,9 @@
     <script>
         const STORAGE_KEYS = {
             customCategories: 'top100_custom_categories_v1',
-            activeCategory: 'top100_active_category_v1'
+            activeCategory: 'top100_active_category_v1',
+            gmHistory: 'top100_gm_history_v1',
+            hlBest: 'top100_hl_best_v1'
         };
 
         function safeGetStorage(key, fallback) {
@@ -394,11 +570,20 @@
         let customCategories = safeGetStorage(STORAGE_KEYS.customCategories, []);
         let allCategories = [...customCategories];
         let activeCategoryId = safeGetStorage(STORAGE_KEYS.activeCategory, null) || (allCategories[0]?.id || null);
+        let editingCategoryId = null;
 
         const tenableState = {
             themeId: activeCategoryId,
             revealed: new Set()
         };
+
+        function syncCategoriesFromStorage() {
+            const savedCustom = safeGetStorage(STORAGE_KEYS.customCategories, []);
+            if (Array.isArray(savedCustom)) {
+                customCategories = savedCustom;
+                allCategories = [...customCategories];
+            }
+        }
 
         function getActiveCategory() {
             return allCategories.find(c => c.id === activeCategoryId) || allCategories[0] || null;
@@ -419,6 +604,7 @@
         }
 
         function switchTab(tab) {
+            syncCategoriesFromStorage();
             ['top100', 'tenable', 'gamemode', 'moregames'].forEach(t => {
                 const view = document.getElementById('view-' + t);
                 const btn = document.getElementById('tabBtn-' + t);
@@ -429,10 +615,23 @@
                         : 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white hover:bg-slate-800/70';
                 }
             });
-            if (tab === 'tenable') {
+            if (tab === 'top100') {
+                renderNavigation();
+                renderHero();
+                renderTable();
+            } else if (tab === 'tenable') {
                 renderTenableThemeSelect();
                 renderTenable();
+            } else if (tab === 'gamemode') {
+                renderGmSetup();
+                renderGmHistory();
+            } else if (tab === 'moregames') {
+                renderImpostorThemeSelect();
+                if (!impState.roles.length) startImpostorGame();
+                if (!hlState.pair.length) startHigherLowerRound();
+                if (!waiState.player) startWhoAmIRound();
             }
+            if (window.lucide) lucide.createIcons();
         }
 
         function toggleMobileSidebar() {
@@ -492,21 +691,15 @@
             if (!cat) {
                 if (titleEl) titleEl.innerHTML = '<span>⚽</span><span>Sem temas</span>';
                 if (subEl) subEl.textContent = 'Cria uma nova lista para ver o Top 100 e o Tenable.';
-                if (editBtn) editBtn.classList.add('hidden');
-                if (delBtn) delBtn.classList.add('hidden');
+                if (editBtn) { editBtn.classList.add('hidden'); editBtn.classList.remove('inline-flex'); }
+                if (delBtn) { delBtn.classList.add('hidden'); delBtn.classList.remove('inline-flex'); }
                 return;
             }
 
             if (titleEl) titleEl.innerHTML = `<span>${cat.emoji || '🏆'}</span><span>${cat.name}</span>`;
             if (subEl) subEl.textContent = `${(cat.players || []).length} registos guardados neste tema.`;
-            if (editBtn) {
-                editBtn.classList.remove('hidden');
-                editBtn.classList.add('inline-flex');
-            }
-            if (delBtn) {
-                delBtn.classList.remove('hidden');
-                delBtn.classList.add('inline-flex');
-            }
+            if (editBtn) { editBtn.classList.remove('hidden'); editBtn.classList.add('inline-flex'); }
+            if (delBtn) { delBtn.classList.remove('hidden'); delBtn.classList.add('inline-flex'); }
         }
 
         function renderTable() {
@@ -539,114 +732,234 @@
             `).join('');
         }
 
-        function deleteCurrentCustomList() {
-            const cat = getActiveCategory();
-            if (!cat || !cat.id) return;
-            customCategories = customCategories.filter(c => c.id !== cat.id);
-            allCategories = [...customCategories];
-            safeSetStorage(STORAGE_KEYS.customCategories, customCategories);
-            activeCategoryId = allCategories[0]?.id || null;
-            safeSetStorage(STORAGE_KEYS.activeCategory, activeCategoryId);
-            tenableState.themeId = activeCategoryId;
-            tenableState.revealed.clear();
-            renderNavigation();
-            renderHero();
-            renderTable();
-            renderTenableThemeSelect();
-            renderTenable();
-            showToast('Tema eliminado.');
+        function handleGlobalSearch() {
+            const input = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const area = document.getElementById('searchHighlightArea');
+            if (!input || !area) return;
+            const q = input.value.trim().toLowerCase();
+            if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+            if (!q) {
+                area.classList.add('hidden');
+                area.innerHTML = '';
+                return;
+            }
+            const hits = [];
+            allCategories.forEach(cat => {
+                (cat.players || []).forEach((p, idx) => {
+                    if (`${p.name} ${p.detail || ''}`.toLowerCase().includes(q)) {
+                        hits.push({ cat, p, rank: p.rank || idx + 1 });
+                    }
+                });
+            });
+            area.classList.remove('hidden');
+            if (!hits.length) {
+                area.innerHTML = '<div class="glass rounded-2xl p-4 text-xs text-slate-400">Nenhum jogador encontrado.</div>';
+                return;
+            }
+            area.innerHTML = `
+                <div class="glass rounded-2xl p-4 space-y-2">
+                    <div class="text-xs font-extrabold text-cyan-400 uppercase tracking-wider">${hits.length} resultado(s) encontrados</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                        ${hits.slice(0, 12).map(h => `
+                            <button onclick="selectCategory('${h.cat.id}')" class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-cyan-400/50 text-left transition">
+                                <div class="text-xs font-black text-white">#${h.rank} ${h.p.name}</div>
+                                <div class="text-[11px] text-slate-400 truncate">${h.cat.emoji || '🏆'} ${h.cat.name}</div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            if (input) input.value = '';
+            handleGlobalSearch();
+        }
+
+        // ==================== MODAL CRIAR / EDITAR LISTA ====================
+        function openCustomListModal() {
+            editingCategoryId = null;
+            document.getElementById('customListModalTitle').innerHTML = '<i data-lucide="list-plus" class="w-5 h-5 text-cyan-400"></i><span>Criar Nova Lista Top 100</span>';
+            document.getElementById('customListName').value = '';
+            document.getElementById('customListEmoji').value = '🏆';
+            document.getElementById('customListPlayers').value = '';
+            document.getElementById('customListError').classList.add('hidden');
+            const modal = document.getElementById('customListModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
         }
 
         function editCurrentCategory() {
             const cat = getActiveCategory();
-            if (!cat || !cat.id) return;
-            const novoNome = prompt('Novo nome do tema:', cat.name || '');
-            if (novoNome === null) return;
-            const nomeLimpo = novoNome.trim();
-            if (!nomeLimpo) return;
-            customCategories = customCategories.map(c => c.id === cat.id ? { ...c, name: nomeLimpo } : c);
-            allCategories = [...customCategories];
-            safeSetStorage(STORAGE_KEYS.customCategories, customCategories);
-            renderNavigation();
-            renderHero();
-            renderTable();
-            renderTenableThemeSelect();
-            renderTenable();
-            showToast('Tema atualizado.');
-        }
-
-        function openCustomListModal() {
+            if (!cat) return;
+            editingCategoryId = cat.id;
+            document.getElementById('customListModalTitle').innerHTML = '<i data-lucide="pencil" class="w-5 h-5 text-cyan-400"></i><span>Editar Lista</span>';
+            document.getElementById('customListName').value = cat.name || '';
+            document.getElementById('customListEmoji').value = cat.emoji || '🏆';
+            document.getElementById('customListPlayers').value = (cat.players || [])
+                .map(p => [p.name, p.detail || '', p.stat || ''].filter((v, i) => i === 0 || v !== '').join(' | '))
+                .join('\n');
+            document.getElementById('customListError').classList.add('hidden');
             const modal = document.getElementById('customListModal');
-            if (!modal) return;
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeCustomListModal() {
             const modal = document.getElementById('customListModal');
-            const err = document.getElementById('customListError');
-            if (err) err.classList.add('hidden');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         function saveCustomList() {
-            const name = (document.getElementById('customListName')?.value || '').trim();
-            const emoji = (document.getElementById('customListEmoji')?.value || '🏆').trim() || '🏆';
-            const rawLines = (document.getElementById('customListPlayers')?.value || '').split('\n').map(l => l.trim()).filter(Boolean);
+            const name = document.getElementById('customListName').value.trim();
+            const emoji = document.getElementById('customListEmoji').value.trim() || '🏆';
+            const rawLines = document.getElementById('customListPlayers').value.split('\n').map(l => l.trim()).filter(Boolean);
             const err = document.getElementById('customListError');
 
             if (!name) {
-                if (err) {
-                    err.textContent = 'Indica o nome da lista.';
-                    err.classList.remove('hidden');
-                }
+                err.textContent = 'Escreve um nome para a lista.';
+                err.classList.remove('hidden');
+                return;
+            }
+            if (!rawLines.length) {
+                err.textContent = 'Adiciona pelo menos 1 jogador.';
+                err.classList.remove('hidden');
                 return;
             }
 
             const players = rawLines.map((line, idx) => {
                 const parts = line.split('|').map(s => s.trim());
-                return { rank: idx + 1, name: parts[0], detail: parts[1] || '', stat: parts[2] || '' };
+                return {
+                    rank: idx + 1,
+                    name: parts[0] || `Jogador ${idx + 1}`,
+                    detail: parts[1] || '',
+                    stat: parts[2] || ''
+                };
             });
 
-            const newCat = { id: 'custom_' + Date.now(), name, emoji, isCustom: true, players };
-            customCategories.push(newCat);
+            if (editingCategoryId) {
+                const idx = customCategories.findIndex(c => c.id === editingCategoryId);
+                if (idx !== -1) {
+                    customCategories[idx] = { ...customCategories[idx], name, emoji, players };
+                }
+                showToast('Lista atualizada!');
+            } else {
+                const newCat = { id: 'custom_' + Date.now(), name, emoji, players };
+                customCategories.push(newCat);
+                activeCategoryId = newCat.id;
+                safeSetStorage(STORAGE_KEYS.activeCategory, activeCategoryId);
+                showToast('Nova lista criada!');
+            }
+
             allCategories = [...customCategories];
             safeSetStorage(STORAGE_KEYS.customCategories, customCategories);
-            activeCategoryId = newCat.id;
-            safeSetStorage(STORAGE_KEYS.activeCategory, activeCategoryId);
-            tenableState.themeId = newCat.id;
-            tenableState.revealed.clear();
-
-            document.getElementById('customListName').value = '';
-            document.getElementById('customListPlayers').value = '';
             closeCustomListModal();
             renderNavigation();
             renderHero();
             renderTable();
             renderTenableThemeSelect();
             renderTenable();
-            showToast('Lista criada!');
+            renderGmThemesChecklist();
+            renderImpostorThemeSelect();
         }
 
+        function deleteCurrentCustomList() {
+            const cat = getActiveCategory();
+            if (!cat) return;
+            customCategories = customCategories.filter(c => c.id !== cat.id);
+            allCategories = [...customCategories];
+            safeSetStorage(STORAGE_KEYS.customCategories, customCategories);
+            activeCategoryId = allCategories[0]?.id || null;
+            safeSetStorage(STORAGE_KEYS.activeCategory, activeCategoryId);
+            showToast('Tema eliminado.');
+            renderNavigation();
+            renderHero();
+            renderTable();
+            renderTenableThemeSelect();
+            renderTenable();
+            renderGmThemesChecklist();
+            renderImpostorThemeSelect();
+        }
+
+        // ==================== BACKUP JSON ====================
+        function exportBackup() {
+            const data = {
+                customCategories,
+                gmHistory,
+                hlBest: hlState.best,
+                exportedAt: new Date().toISOString()
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'backup-futebol-natal.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup exportado!');
+        }
+
+        function importBackup(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    if (Array.isArray(parsed.customCategories)) {
+                        customCategories = parsed.customCategories;
+                        allCategories = [...customCategories];
+                        safeSetStorage(STORAGE_KEYS.customCategories, customCategories);
+                        activeCategoryId = allCategories[0]?.id || null;
+                        safeSetStorage(STORAGE_KEYS.activeCategory, activeCategoryId);
+                    }
+                    if (Array.isArray(parsed.gmHistory)) {
+                        gmHistory = parsed.gmHistory;
+                        safeSetStorage(STORAGE_KEYS.gmHistory, gmHistory);
+                    }
+                    if (typeof parsed.hlBest === 'number') {
+                        hlState.best = parsed.hlBest;
+                        safeSetStorage(STORAGE_KEYS.hlBest, hlState.best);
+                    }
+                    renderNavigation();
+                    renderHero();
+                    renderTable();
+                    renderTenableThemeSelect();
+                    renderTenable();
+                    renderGmSetup();
+                    renderGmHistory();
+                    renderImpostorThemeSelect();
+                    showToast('Backup importado com sucesso!');
+                } catch (_) {
+                    showToast('Ficheiro JSON inválido.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ==================== TENABLE ====================
         function renderTenableThemeSelect() {
-            const select = document.getElementById('tenableThemeSelect');
-            if (!select) return;
+            const sel = document.getElementById('tenableThemeSelect');
+            if (!sel) return;
             if (!allCategories.length) {
-                select.innerHTML = '<option value="">Sem temas disponíveis</option>';
+                sel.innerHTML = '<option value="">Sem temas criados</option>';
                 return;
             }
             if (!tenableState.themeId || !allCategories.some(c => c.id === tenableState.themeId)) {
                 tenableState.themeId = allCategories[0].id;
             }
-            select.innerHTML = allCategories.map(c => `<option value="${c.id}" ${c.id === tenableState.themeId ? 'selected' : ''}>${c.emoji || '🏆'} ${c.name}</option>`).join('');
+            sel.innerHTML = allCategories.map(c => `<option value="${c.id}" ${c.id === tenableState.themeId ? 'selected' : ''}>${c.emoji || '🏆'} ${c.name}</option>`).join('');
         }
 
         function startTenableTheme(id) {
             tenableState.themeId = id;
-            tenableState.revealed.clear();
+            tenableState.revealed = new Set();
             renderTenable();
         }
 
@@ -658,7 +971,7 @@
         }
 
         function resetTenableRound() {
-            tenableState.revealed.clear();
+            tenableState.revealed = new Set();
             renderTenable();
         }
 
@@ -668,66 +981,64 @@
         }
 
         function hideTenableAll() {
-            tenableState.revealed.clear();
+            tenableState.revealed = new Set();
             renderTenable();
         }
 
         function submitTenableGuess(e) {
             e.preventDefault();
-            const cat = allCategories.find(c => c.id === tenableState.themeId) || getActiveCategory();
             const input = document.getElementById('tenableGuessInput');
             const status = document.getElementById('tenableStatus');
-            if (!cat || !input) return;
-            const guess = input.value.trim().toLowerCase();
-            if (!guess) return;
-
+            const cat = allCategories.find(c => c.id === tenableState.themeId);
+            if (!input || !status || !cat) return;
+            const val = input.value.trim().toLowerCase();
+            if (!val) return;
             const top10 = (cat.players || []).slice(0, 10);
-            const idx = top10.findIndex(p => (p.name || '').toLowerCase().includes(guess));
+            const idx = top10.findIndex(p => p.name.toLowerCase().includes(val));
+            status.classList.remove('hidden', 'bg-emerald-500/15', 'text-emerald-300', 'bg-red-500/15', 'text-red-300');
             if (idx !== -1) {
                 tenableState.revealed.add(idx);
-                input.value = '';
+                status.classList.add('bg-emerald-500/15', 'text-emerald-300');
+                status.textContent = `✅ Certo! #${idx + 1} ${top10[idx].name} está no Top 10.`;
                 renderTenable();
-                if (status) {
-                    status.className = 'rounded-xl px-4 py-2.5 text-xs font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
-                    status.textContent = `Acertaste! ${top10[idx].name} está em #${idx + 1}.`;
-                    status.classList.remove('hidden');
-                }
-            } else if (status) {
-                status.className = 'rounded-xl px-4 py-2.5 text-xs font-bold bg-red-500/15 border border-red-500/40 text-red-300';
-                status.textContent = 'Não está no Top 10 deste tema.';
-                status.classList.remove('hidden');
+            } else {
+                status.classList.add('bg-red-500/15', 'text-red-300');
+                status.textContent = `❌ "${input.value.trim()}" não está no Top 10 deste tema.`;
             }
+            input.value = '';
         }
 
         function renderTenable() {
             const titleEl = document.getElementById('tenablePyramidTitle');
             const scoreEl = document.getElementById('tenableScore');
-            const pyramidEl = document.getElementById('tenablePyramid');
-            const cat = allCategories.find(c => c.id === tenableState.themeId) || getActiveCategory();
+            const pyrEl = document.getElementById('tenablePyramid');
+            const datalist = document.getElementById('tenableSuggestions');
+            const cat = allCategories.find(c => c.id === tenableState.themeId) || allCategories[0];
 
             if (!cat) {
-                if (titleEl) titleEl.textContent = 'Sem temas';
+                if (titleEl) titleEl.textContent = 'Sem temas criados';
                 if (scoreEl) scoreEl.textContent = '0 / 10';
-                if (pyramidEl) pyramidEl.innerHTML = '<p class="text-center text-xs text-slate-400">Cria uma lista para jogar Tenable.</p>';
+                if (pyrEl) pyrEl.innerHTML = '<p class="text-center text-xs text-slate-400">Cria uma lista com Nova Lista para jogar Tenable.</p>';
                 return;
             }
 
-            if (titleEl) titleEl.innerHTML = `<span>${cat.emoji || '🏆'}</span><span>${cat.name}</span>`;
-            if (scoreEl) scoreEl.textContent = `${tenableState.revealed.size} / 10`;
-
             const top10 = (cat.players || []).slice(0, 10);
+            if (titleEl) titleEl.innerHTML = `<span>${cat.emoji || '🏆'}</span><span>${cat.name}</span>`;
+            if (scoreEl) scoreEl.textContent = `${tenableState.revealed.size} / ${top10.length}`;
+            if (datalist) datalist.innerHTML = (cat.players || []).map(p => `<option value="${p.name}">`).join('');
+
             const rows = [[0], [1, 2], [3, 4, 5], [6, 7, 8, 9]];
-            if (pyramidEl) {
-                pyramidEl.innerHTML = rows.map(row => `
-                    <div class="grid grid-cols-1 sm:grid-cols-${row.length} gap-2.5 max-w-4xl mx-auto">
-                        ${row.map(i => {
+            if (pyrEl) {
+                pyrEl.innerHTML = rows.map(row => `
+                    <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3">
+                        ${row.filter(i => i < top10.length).map(i => {
                             const p = top10[i];
                             const open = tenableState.revealed.has(i);
                             return `
-                                <button type="button" onclick="toggleTenableSlot(${i})" class="p-3.5 rounded-2xl border text-left transition ${open ? 'bg-cyan-500/15 border-cyan-400/50' : 'bg-slate-950/70 border-slate-800 hover:border-slate-700'}">
-                                    <div class="text-[10px] font-black uppercase text-amber-400">#${i + 1}</div>
-                                    <div class="text-sm font-extrabold text-white mt-0.5">${open ? (p?.name || '—') : 'Clica para revelar'}</div>
-                                    ${open && p?.stat ? `<div class="text-xs text-cyan-300 mt-0.5">${p.stat}</div>` : ''}
+                                <button type="button" onclick="tenableState.revealed.has(${i}) ? tenableState.revealed.delete(${i}) : tenableState.revealed.add(${i}); renderTenable();" class="min-w-[140px] sm:min-w-[170px] px-4 py-3 rounded-2xl border text-center transition ${open ? 'bg-cyan-500/15 border-cyan-400/50 text-white' : 'bg-slate-950/80 border-slate-800 text-slate-500 hover:border-slate-700'}">
+                                    <div class="text-[10px] font-black ${i === 0 ? 'text-amber-400' : 'text-slate-400'}">#${i + 1}</div>
+                                    <div class="text-xs sm:text-sm font-black mt-0.5 truncate">${open ? p.name : '• • • •'}</div>
+                                    ${open && p.stat ? `<div class="text-[10px] text-cyan-300 font-bold mt-0.5">${p.stat}</div>` : ''}
                                 </button>
                             `;
                         }).join('')}
@@ -736,49 +1047,504 @@
             }
         }
 
-        function toggleTenableSlot(i) {
-            if (tenableState.revealed.has(i)) tenableState.revealed.delete(i);
-            else tenableState.revealed.add(i);
-            renderTenable();
+        // ==================== MODO DE JOGO ====================
+        let gmHistory = safeGetStorage(STORAGE_KEYS.gmHistory, []);
+        let gmDraft = { modality: 'top100', players: [], themeIds: [] };
+        let gmActive = null;
+
+        function setGmDraftModality(mod) {
+            gmDraft.modality = mod;
+            const topBtn = document.getElementById('gmModTop100Btn');
+            const tenBtn = document.getElementById('gmModTenableBtn');
+            if (topBtn) {
+                topBtn.className = mod === 'top100'
+                    ? 'p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10'
+                    : 'p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700';
+            }
+            if (tenBtn) {
+                tenBtn.className = mod === 'tenable'
+                    ? 'p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10'
+                    : 'p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700';
+            }
         }
 
-        function exportBackup() {
-            const blob = new Blob([JSON.stringify({ customCategories }, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'desafios-futebol-backup.json';
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Backup exportado.');
+        function gmAddDraftPlayer() {
+            const input = document.getElementById('gmNewPlayerInput');
+            if (!input) return;
+            const name = input.value.trim();
+            if (!name) return;
+            if (!gmDraft.players.includes(name)) gmDraft.players.push(name);
+            input.value = '';
+            renderGmDraftPlayers();
         }
 
-        function importBackup(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const data = JSON.parse(String(reader.result || '{}'));
-                    if (Array.isArray(data.customCategories)) {
-                        customCategories = data.customCategories;
-                        allCategories = [...customCategories];
-                        safeSetStorage(STORAGE_KEYS.customCategories, customCategories);
-                        activeCategoryId = allCategories[0]?.id || null;
-                        safeSetStorage(STORAGE_KEYS.activeCategory, activeCategoryId);
-                        renderNavigation();
-                        renderHero();
-                        renderTable();
-                        renderTenableThemeSelect();
-                        renderTenable();
-                        showToast('Backup importado.');
-                    }
-                } catch (_) {
-                    showToast('Ficheiro inválido.');
-                }
+        function gmRemoveDraftPlayer(idx) {
+            gmDraft.players.splice(idx, 1);
+            renderGmDraftPlayers();
+        }
+
+        function renderGmDraftPlayers() {
+            const el = document.getElementById('gmDraftPlayersList');
+            if (!el) return;
+            if (!gmDraft.players.length) {
+                el.innerHTML = '<span class="text-xs text-slate-500">Ainda sem jogadores adicionados.</span>';
+                return;
+            }
+            el.innerHTML = gmDraft.players.map((p, i) => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold text-white">
+                    <span>${p}</span>
+                    <button type="button" onclick="gmRemoveDraftPlayer(${i})" class="text-slate-400 hover:text-red-400">×</button>
+                </span>
+            `).join('');
+        }
+
+        function renderGmThemesChecklist() {
+            const el = document.getElementById('gmThemesChecklist');
+            if (!el) return;
+            if (!allCategories.length) {
+                el.innerHTML = '<p class="text-xs text-slate-400 col-span-full p-2">Sem temas criados. Cria primeiro uma lista no botão <strong>Nova Lista</strong>.</p>';
+                return;
+            }
+            gmDraft.themeIds = gmDraft.themeIds.filter(id => allCategories.some(c => c.id === id));
+            if (!gmDraft.themeIds.length) gmDraft.themeIds = allCategories.map(c => c.id);
+            el.innerHTML = allCategories.map(c => {
+                const checked = gmDraft.themeIds.includes(c.id);
+                return `
+                    <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-slate-900/70 border border-slate-800 text-xs font-semibold text-slate-200 cursor-pointer hover:border-slate-700">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="gmToggleDraftTheme('${c.id}', this.checked)" class="rounded border-slate-600 bg-slate-950 text-cyan-400">
+                        <span class="truncate">${c.emoji || '🏆'} ${c.name}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function gmToggleDraftTheme(id, checked) {
+            if (checked) {
+                if (!gmDraft.themeIds.includes(id)) gmDraft.themeIds.push(id);
+            } else {
+                gmDraft.themeIds = gmDraft.themeIds.filter(x => x !== id);
+            }
+        }
+
+        function gmSelectAllThemes(selectAll) {
+            gmDraft.themeIds = selectAll ? allCategories.map(c => c.id) : [];
+            renderGmThemesChecklist();
+        }
+
+        function renderGmSetup() {
+            setGmDraftModality(gmDraft.modality);
+            renderGmDraftPlayers();
+            renderGmThemesChecklist();
+        }
+
+        function gmStartMatch() {
+            const err = document.getElementById('gmSetupError');
+            const name = (document.getElementById('gmNameInput')?.value || '').trim() || 'Partida Sem Nome';
+            const host = (document.getElementById('gmHostInput')?.value || '').trim();
+            if (!gmDraft.players.length) {
+                if (err) { err.textContent = 'Adiciona pelo menos 1 jogador para começar.'; err.classList.remove('hidden'); }
+                return;
+            }
+            if (!gmDraft.themeIds.length) {
+                if (err) { err.textContent = 'Seleciona pelo menos 1 tema.'; err.classList.remove('hidden'); }
+                return;
+            }
+            if (err) err.classList.add('hidden');
+
+            gmActive = {
+                id: 'gm_' + Date.now(),
+                name,
+                host,
+                modality: gmDraft.modality,
+                themeIds: [...gmDraft.themeIds],
+                startedAt: new Date().toLocaleString('pt-PT'),
+                players: gmDraft.players.map(p => ({
+                    name: p,
+                    attempts: [0, 0, 0, 0, 0],
+                    lives: 3,
+                    hits: 0,
+                    completed: false
+                }))
             };
-            reader.readAsText(file);
+
+            document.getElementById('gmSetupCard')?.classList.add('hidden');
+            document.getElementById('gmActiveCard')?.classList.remove('hidden');
+            renderGmActive();
+            if (window.lucide) lucide.createIcons();
         }
+
+        function renderGmActive() {
+            if (!gmActive) return;
+            const titleEl = document.getElementById('gmActiveTitle');
+            const metaEl = document.getElementById('gmActiveMeta');
+            const badgeEl = document.getElementById('gmActiveModBadge');
+            const themesWrap = document.getElementById('gmActiveThemesWrap');
+            const bodyEl = document.getElementById('gmActiveBody');
+
+            if (titleEl) titleEl.textContent = gmActive.name;
+            if (badgeEl) badgeEl.textContent = gmActive.modality === 'top100' ? '📊 Top 100 (5 Tentativas)' : '🔺 Tenable (3 Vidas)';
+            if (metaEl) metaEl.textContent = `${gmActive.host ? 'Apresentador: ' + gmActive.host + ' • ' : ''}Iniciado em ${gmActive.startedAt}`;
+            if (themesWrap) {
+                themesWrap.innerHTML = gmActive.themeIds.map(id => {
+                    const c = allCategories.find(x => x.id === id);
+                    return c ? `<span class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-300">${c.emoji || '🏆'} ${c.name}</span>` : '';
+                }).join('');
+            }
+            if (!bodyEl) return;
+
+            if (gmActive.modality === 'top100') {
+                const totals = gmActive.players.map(p => p.attempts.reduce((a, b) => a + (Number(b) || 0), 0));
+                const maxTotal = Math.max(0, ...totals);
+                bodyEl.innerHTML = `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+                                    <th class="py-2.5 px-3">Jogador</th>
+                                    <th class="py-2.5 px-2 text-center">T1</th>
+                                    <th class="py-2.5 px-2 text-center">T2</th>
+                                    <th class="py-2.5 px-2 text-center">T3</th>
+                                    <th class="py-2.5 px-2 text-center">T4</th>
+                                    <th class="py-2.5 px-2 text-center">T5</th>
+                                    <th class="py-2.5 px-3 text-right">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/70">
+                                ${gmActive.players.map((p, pi) => {
+                                    const sum = totals[pi];
+                                    const isLeader = maxTotal > 0 && sum === maxTotal;
+                                    return `
+                                        <tr>
+                                            <td class="py-2.5 px-3 font-bold text-white">${isLeader ? '👑 ' : ''}${p.name}</td>
+                                            ${p.attempts.map((val, ti) => `
+                                                <td class="py-2 px-1 text-center">
+                                                    <input type="number" value="${val}" onchange="gmUpdateAttempt(${pi}, ${ti}, this.value)" class="w-14 text-center px-1.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 text-xs font-bold text-white tabular-nums">
+                                                </td>
+                                            `).join('')}
+                                            <td class="py-2.5 px-3 text-right font-black text-cyan-400 tabular-nums">${sum}</td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else {
+                bodyEl.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${gmActive.players.map((p, pi) => `
+                            <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="font-black text-white text-sm">${p.name}</div>
+                                    <div class="flex items-center gap-1 mt-1.5">
+                                        ${[0, 1, 2].map(l => `
+                                            <button type="button" onclick="gmToggleLife(${pi}, ${l})" class="text-lg leading-none">${l < p.lives ? '❤️' : '🖤'}</button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="text-center">
+                                        <span class="block text-[10px] uppercase text-slate-400 font-bold">Acertados</span>
+                                        <input type="number" min="0" max="10" value="${p.hits}" onchange="gmUpdateHits(${pi}, this.value)" class="w-14 text-center px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-sm font-black text-cyan-400 tabular-nums">
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 cursor-pointer">
+                                        <input type="checkbox" ${p.completed ? 'checked' : ''} onchange="gmToggleCompleted(${pi}, this.checked)" class="rounded border-slate-600 bg-slate-900 text-amber-400">
+                                        <span>Cumpriu?</span>
+                                    </label>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function gmUpdateAttempt(pi, ti, val) {
+            if (!gmActive) return;
+            gmActive.players[pi].attempts[ti] = Number(val) || 0;
+            renderGmActive();
+        }
+
+        function gmToggleLife(pi, idx) {
+            if (!gmActive) return;
+            const cur = gmActive.players[pi].lives;
+            gmActive.players[pi].lives = idx < cur ? idx : idx + 1;
+            renderGmActive();
+        }
+
+        function gmUpdateHits(pi, val) {
+            if (!gmActive) return;
+            gmActive.players[pi].hits = Math.max(0, Math.min(10, Number(val) || 0));
+        }
+
+        function gmToggleCompleted(pi, checked) {
+            if (!gmActive) return;
+            gmActive.players[pi].completed = !!checked;
+        }
+
+        function gmFinishAndSaveMatch() {
+            if (!gmActive) return;
+            const record = {
+                ...gmActive,
+                finishedAt: new Date().toLocaleString('pt-PT'),
+                summary: gmActive.players.map(p => ({
+                    name: p.name,
+                    score: gmActive.modality === 'top100'
+                        ? p.attempts.reduce((a, b) => a + (Number(b) || 0), 0)
+                        : p.hits,
+                    completed: p.completed
+                })).sort((a, b) => b.score - a.score)
+            };
+            gmHistory.unshift(record);
+            safeSetStorage(STORAGE_KEYS.gmHistory, gmHistory);
+            gmActive = null;
+            document.getElementById('gmActiveCard')?.classList.add('hidden');
+            document.getElementById('gmSetupCard')?.classList.remove('hidden');
+            renderGmHistory();
+            showToast('Jogo registado no histórico!');
+        }
+
+        function gmCancelActiveMatch() {
+            gmActive = null;
+            document.getElementById('gmActiveCard')?.classList.add('hidden');
+            document.getElementById('gmSetupCard')?.classList.remove('hidden');
+        }
+
+        function renderGmHistory() {
+            const countEl = document.getElementById('gmHistoryCount');
+            const listEl = document.getElementById('gmHistoryList');
+            if (countEl) countEl.textContent = `${gmHistory.length} ${gmHistory.length === 1 ? 'jogo' : 'jogos'}`;
+            if (!listEl) return;
+            if (!gmHistory.length) {
+                listEl.innerHTML = '<p class="text-xs text-slate-400">Ainda não tens jogos registados.</p>';
+                return;
+            }
+            listEl.innerHTML = gmHistory.map(g => `
+                <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="font-black text-white text-sm">${g.modality === 'top100' ? '📊' : '🔺'} ${g.name}</div>
+                        <span class="text-[11px] text-slate-400">${g.finishedAt || g.startedAt}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${(g.summary || []).map((s, i) => `
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${i === 0 ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : 'bg-slate-800 text-slate-300'}">
+                                ${i === 0 ? '🏆 ' : ''}${s.name}: ${s.score}${g.modality === 'tenable' && s.completed ? ' ✓' : ''}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== MAIS JOGOS ====================
+        let impState = { roles: [], secretPlayer: null, theme: null, revealed: new Set() };
+        let hlState = { streak: 0, best: safeGetStorage(STORAGE_KEYS.hlBest, 0), pair: [], theme: null, answered: false };
+        let waiState = { theme: null, player: null, cluesShown: 1, solved: false };
+
+        function switchMoreGame(game) {
+            ['impostor', 'higherlower', 'whami'].forEach(g => {
+                const sec = document.getElementById('mg-' + g);
+                const btn = document.getElementById('mgBtn-' + g);
+                if (sec) sec.classList.toggle('hidden', g !== game);
+                if (btn) {
+                    btn.className = g === game
+                        ? 'p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10'
+                        : 'p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700';
+                }
+            });
+        }
+
+        function renderImpostorThemeSelect() {
+            const sel = document.getElementById('impThemeSelect');
+            if (!sel) return;
+            if (!allCategories.length) {
+                sel.innerHTML = '<option value="">Sem temas</option>';
+                return;
+            }
+            sel.innerHTML = allCategories.map(c => `<option value="${c.id}">${c.emoji || '🏆'} ${c.name}</option>`).join('');
+        }
+
+        function startImpostorGame() {
+            const board = document.getElementById('impBoard');
+            if (!board) return;
+            const validCats = allCategories.filter(c => (c.players || []).length >= 1);
+            if (!validCats.length) {
+                board.innerHTML = '<p class="text-xs text-slate-400 col-span-full">Cria uma lista com jogadores para jogar Impostor Futebol.</p>';
+                return;
+            }
+            const selId = document.getElementById('impThemeSelect')?.value;
+            const theme = validCats.find(c => c.id === selId) || validCats[Math.floor(Math.random() * validCats.length)];
+            const count = Math.max(3, Math.min(12, Number(document.getElementById('impCountInput')?.value) || 5));
+            const secret = theme.players[Math.floor(Math.random() * theme.players.length)];
+            const impIndex = Math.floor(Math.random() * count);
+            impState = {
+                theme,
+                secretPlayer: secret,
+                revealed: new Set(),
+                roles: Array.from({ length: count }, (_, i) => i === impIndex ? 'impostor' : 'player')
+            };
+            renderImpostorBoard();
+        }
+
+        function toggleImpCard(i) {
+            if (impState.revealed.has(i)) impState.revealed.delete(i);
+            else impState.revealed.add(i);
+            renderImpostorBoard();
+        }
+
+        function renderImpostorBoard() {
+            const board = document.getElementById('impBoard');
+            const showHint = document.getElementById('impHintCheckbox')?.checked;
+            if (!board) return;
+            board.innerHTML = impState.roles.map((role, i) => {
+                const open = impState.revealed.has(i);
+                const isImp = role === 'impostor';
+                return `
+                    <button type="button" onclick="toggleImpCard(${i})" class="p-4 rounded-2xl border text-left transition ${open ? (isImp ? 'bg-red-500/15 border-red-400/50' : 'bg-cyan-500/15 border-cyan-400/50') : 'bg-slate-950/70 border-slate-800 hover:border-slate-700'}">
+                        <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Jogador ${i + 1}</div>
+                        ${open ? (isImp
+                            ? `<div class="text-base font-black text-red-300 mt-1">🕵️ ÉS O IMPOSTOR!</div><div class="text-xs text-slate-300 mt-1">Tema: ${impState.theme?.name || ''}${showHint ? ` • Pista: #${impState.secretPlayer?.rank || '?'} ${impState.secretPlayer?.detail || ''}` : ''}</div>`
+                            : `<div class="text-base font-black text-cyan-300 mt-1">⚽ ${impState.secretPlayer?.name}</div><div class="text-xs text-slate-400 mt-1">${impState.theme?.name || ''}</div>`
+                        ) : `<div class="text-sm font-bold text-white mt-1">Toca para ver o papel</div>`}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function startHigherLowerRound() {
+            const board = document.getElementById('hlBoard');
+            if (!board) return;
+            const validCats = allCategories.filter(c => (c.players || []).length >= 2);
+            if (!validCats.length) {
+                board.innerHTML = '<p class="text-xs text-slate-400">Cria uma lista com pelo menos 2 jogadores para jogar Maior ou Menor.</p>';
+                return;
+            }
+            const theme = validCats[Math.floor(Math.random() * validCats.length)];
+            const indexed = theme.players.map((p, idx) => ({ ...p, rank: p.rank || idx + 1 }));
+            const i1 = Math.floor(Math.random() * indexed.length);
+            let i2 = Math.floor(Math.random() * indexed.length);
+            while (i2 === i1) i2 = Math.floor(Math.random() * indexed.length);
+            hlState.theme = theme;
+            hlState.pair = [indexed[i1], indexed[i2]];
+            hlState.answered = false;
+            renderHigherLowerBoard();
+        }
+
+        function answerHigherLower(choiceIdx) {
+            if (hlState.answered || hlState.pair.length < 2) return;
+            hlState.answered = true;
+            const chosen = hlState.pair[choiceIdx];
+            const other = hlState.pair[1 - choiceIdx];
+            const win = chosen.rank <= other.rank;
+            if (win) {
+                hlState.streak += 1;
+                if (hlState.streak > hlState.best) {
+                    hlState.best = hlState.streak;
+                    safeSetStorage(STORAGE_KEYS.hlBest, hlState.best);
+                }
+                showToast('Correto! Boa série!');
+            } else {
+                hlState.streak = 0;
+                showToast('Errou! Tenta outra vez.');
+            }
+            renderHigherLowerBoard();
+        }
+
+        function renderHigherLowerBoard() {
+            const board = document.getElementById('hlBoard');
+            const sEl = document.getElementById('hlStreak');
+            const bEl = document.getElementById('hlBest');
+            if (sEl) sEl.textContent = String(hlState.streak);
+            if (bEl) bEl.textContent = String(hlState.best);
+            if (!board || hlState.pair.length < 2) return;
+            board.innerHTML = `
+                <div class="text-xs font-bold text-slate-300">Tema: <span class="text-white">${hlState.theme?.emoji || '🏆'} ${hlState.theme?.name || ''}</span></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${hlState.pair.map((p, idx) => `
+                        <button type="button" onclick="answerHigherLower(${idx})" class="p-5 rounded-2xl border text-left transition ${hlState.answered ? 'bg-slate-900 border-slate-700' : 'bg-slate-950/70 border-slate-800 hover:border-cyan-400/60'}">
+                            <div class="text-lg font-black text-white">${p.name}</div>
+                            <div class="text-xs text-slate-400 mt-1">${p.detail || '—'}</div>
+                            ${hlState.answered ? `<div class="text-sm font-black text-amber-400 mt-2">Posição #${p.rank}${p.stat ? ' • ' + p.stat : ''}</div>` : `<div class="text-xs font-bold text-cyan-400 mt-2">Clicar para escolher</div>`}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function startWhoAmIRound() {
+            const board = document.getElementById('waiBoard');
+            if (!board) return;
+            const validCats = allCategories.filter(c => (c.players || []).length >= 1);
+            if (!validCats.length) {
+                board.innerHTML = '<p class="text-xs text-slate-400">Cria uma lista com jogadores para jogar Quem Sou Eu?.</p>';
+                return;
+            }
+            const theme = validCats[Math.floor(Math.random() * validCats.length)];
+            const idx = Math.floor(Math.random() * theme.players.length);
+            const p = { ...theme.players[idx], rank: theme.players[idx].rank || idx + 1 };
+            waiState = { theme, player: p, cluesShown: 1, solved: false };
+            renderWhoAmIBoard();
+        }
+
+        function nextWhoAmIClue() {
+            if (waiState.cluesShown < 4) waiState.cluesShown += 1;
+            renderWhoAmIBoard();
+        }
+
+        function submitWhoAmIGuess(e) {
+            e.preventDefault();
+            if (!waiState.player) return;
+            const val = (document.getElementById('waiGuessInput')?.value || '').trim().toLowerCase();
+            if (!val) return;
+            if (waiState.player.name.toLowerCase().includes(val)) {
+                waiState.solved = true;
+                waiState.cluesShown = 4;
+                showToast('Acertaste no jogador!');
+                renderWhoAmIBoard();
+            } else {
+                showToast('Não é esse jogador. Tenta outra pista!');
+            }
+        }
+
+        function renderWhoAmIBoard() {
+            const board = document.getElementById('waiBoard');
+            if (!board || !waiState.player) return;
+            const p = waiState.player;
+            const clues = [
+                `Tema: ${waiState.theme?.emoji || '🏆'} ${waiState.theme?.name || ''}`,
+                `Posição no ranking: #${p.rank}`,
+                `Clube / Detalhe: ${p.detail || 'Sem detalhe registado'}`,
+                `Registo: ${p.stat || 'Sem valor registado'} • Inicial: "${(p.name || '?')[0]}"`
+            ];
+            board.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${clues.map((c, i) => `
+                        <div class="p-3.5 rounded-xl border ${i < waiState.cluesShown ? 'bg-slate-900/90 border-cyan-500/40 text-white' : 'bg-slate-950/50 border-slate-800 text-slate-500'} text-xs font-bold">
+                            Pista ${i + 1}: ${i < waiState.cluesShown ? c : 'Bloqueada'}
+                        </div>
+                    `).join('')}
+                </div>
+                ${waiState.solved ? `
+                    <div class="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-black text-sm">
+                        ✅ Era ${p.name}!
+                    </div>
+                ` : `
+                    <form onsubmit="submitWhoAmIGuess(event)" class="flex flex-col sm:flex-row gap-2">
+                        <input id="waiGuessInput" type="text" placeholder="Escreve o nome do jogador..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-black transition">Verificar</button>
+                        <button type="button" onclick="nextWhoAmIClue()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">Revelar Pista</button>
+                    </form>
+                `}
+            `;
+        }
+
+        // Atalho "/" para focar a pesquisa
+        document.addEventListener('keydown', e => {
+            if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                document.getElementById('searchInput')?.focus();
+            }
+        });
 
         document.addEventListener('DOMContentLoaded', () => {
             try {
@@ -788,6 +1554,8 @@
                 renderTable();
                 renderTenableThemeSelect();
                 renderTenable();
+                renderGmSetup();
+                renderGmHistory();
             } catch (_) {}
         });
     </script>
