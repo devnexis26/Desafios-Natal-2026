@@ -241,7 +241,6 @@
 
     <!-- ==================== VISTA 2: TENABLE (PIRÂMIDE TOP 10 — SEM VIDAS) ==================== -->
     <div id="view-tenable" class="hidden max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        <!-- Controlo do Tema (Sem Vidas) -->
         <section class="glass rounded-2xl p-5 space-y-4">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
@@ -252,14 +251,12 @@
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">Consulta ou testa qualquer um dos 30 temas em formato de pirâmide Top 10, sem limite de vidas.</p>
                 </div>
 
-                <!-- Contador de Acertos -->
                 <div class="px-5 py-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-center shrink-0">
                     <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Revelados</div>
                     <div id="tenableScore" class="text-2xl font-black text-cyan-400 tabular-nums mt-0.5">0 / 10</div>
                 </div>
             </div>
 
-            <!-- Seletor de Tema + Botões -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2 border-t border-slate-800/80">
                 <select id="tenableThemeSelect" onchange="startTenableTheme(this.value)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400"></select>
                 <div class="flex flex-wrap gap-2">
@@ -283,7 +280,6 @@
             </div>
         </section>
 
-        <!-- Barra de Palpite Rápido -->
         <section class="glass rounded-2xl p-5 space-y-3">
             <form onsubmit="submitTenableGuess(event)" class="flex flex-col sm:flex-row gap-2.5">
                 <div class="relative flex-1">
@@ -302,12 +298,9 @@
                     Verificar Jogador
                 </button>
             </form>
-
-            <!-- Mensagem de Estado / Feedback -->
             <div id="tenableStatus" class="hidden rounded-xl px-4 py-2.5 text-xs font-bold"></div>
         </section>
 
-        <!-- Pirâmide Top 10 (4 Linhas: 1, 2, 3, 4) -->
         <section class="glass rounded-2xl p-5 sm:p-8 shadow-xl">
             <div class="text-center mb-6">
                 <h3 id="tenablePyramidTitle" class="text-xl sm:text-2xl font-black text-white flex items-center justify-center gap-2"></h3>
@@ -319,7 +312,6 @@
 
     <!-- ==================== VISTA 3: MODO DE JOGO ==================== -->
     <div id="view-gamemode" class="hidden max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        <!-- Painel de Configuração / Início -->
         <section id="gmSetupCard" class="glass rounded-2xl p-6 space-y-5">
             <div>
                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-sky-500/15 text-sky-300 border border-sky-500/30 mb-1.5">
@@ -329,7 +321,6 @@
                 <p class="text-xs sm:text-sm text-slate-400 mt-1">Escolhe a modalidade (<strong>Top 100</strong> ou <strong>Tenable</strong>), define os jogadores e clica em <strong>Começar Jogo</strong>.</p>
             </div>
 
-            <!-- Seletor de Modalidade -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button type="button" id="gmModTop100Btn" onclick="setGmDraftModality('top100')" class="p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10">
                     <div class="flex items-center gap-2 font-black text-white text-sm">
@@ -348,12 +339,11 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Nome, Apresentador e Participantes -->
                 <div class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nome da Partida *</label>
-                            <input id="gmNameInput" type="text" value="Natal em Família 2026" placeholder="Ex: Natal em Família 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <input id="gmNameInput" type="text" value="Natal em Família 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1.5">Apresentador / Quem comanda</label>
@@ -370,7 +360,6 @@
                     </div>
                 </div>
 
-                <!-- Seleção de Temas -->
                 <div>
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <label class="block text-xs font-semibold text-slate-300">Temas da Partida</label>
@@ -393,7 +382,6 @@
             </div>
         </section>
 
-        <!-- Partida Ativa -->
         <section id="gmActiveCard" class="hidden glass rounded-2xl p-6 space-y-5 border border-cyan-400/40">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
@@ -415,14 +403,10 @@
                 </div>
             </div>
 
-            <!-- Atalhos dos Temas Selecionados -->
             <div id="gmActiveThemesWrap" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80"></div>
-
-            <!-- Conteúdo Dinâmico da Partida (Top 100 T1–T5 OU Tenable 3 Vidas + Referência) -->
             <div id="gmActiveBody"></div>
         </section>
 
-        <!-- Registo de Jogos (Histórico) -->
         <section class="glass rounded-2xl p-6 space-y-4">
             <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2">
@@ -437,7 +421,6 @@
 
     <!-- ==================== VISTA 4: MAIS JOGOS ==================== -->
     <div id="view-moregames" class="hidden max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        <!-- Seletor de Mini-Jogos -->
         <section class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <button type="button" id="mgBtn-impostor" onclick="switchMoreGame('impostor')" class="p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10">
                 <div class="font-black text-white text-sm flex items-center gap-2"><span>🕵️</span><span>Impostor Futebol</span></div>
@@ -453,7 +436,6 @@
             </button>
         </section>
 
-        <!-- 1. IMPOSTOR FUTEBOL -->
         <section id="mg-impostor" class="glass rounded-2xl p-6 space-y-5">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
@@ -486,7 +468,6 @@
             </div>
         </section>
 
-        <!-- 2. MAIOR OU MENOR -->
         <section id="mg-higherlower" class="hidden glass rounded-2xl p-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -510,7 +491,6 @@
             <div id="hlFeedback" class="text-center text-xs font-bold text-slate-200"></div>
         </section>
 
-        <!-- 3. QUEM SOU EU? -->
         <section id="mg-whami" class="hidden glass rounded-2xl p-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -530,136 +510,267 @@
                 <button type="submit" class="px-6 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-sm font-black transition">Verificar Palpite</button>
             </form>
             <div id="whamiFeedback" class="hidden rounded-xl px-4 py-2.5 text-xs font-bold"></div>
-            <div id="whamiAnswerBox" class="hidden p-4 rounded-2xl leader-card text-center"></div>
+            <div id="whamiAnswerBox" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-center"></div>
         </section>
     </div>
 
-    <footer class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-slate-500 space-y-1">
-        <div>Desafios Futebol do Natal 🎄 • Top 100 (30 Temas • 3.000 Registos) & Tenable • Dados de referência: UEFA, FIFA, Transfermarkt e France Football.</div>
-        <div class="font-semibold text-slate-400">Desenvolvido por Rodrigo</div>
-    </footer>
-
-    <!-- Modal: Nova Lista Personalizada -->
+    <!-- Modal Nova Lista Personalizada -->
     <div id="customListModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-        <div class="glass-strong border border-slate-700 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden animate-pop-in">
-            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="plus-circle" class="w-5 h-5 text-cyan-400"></i>
-                    <h3 class="text-lg font-extrabold text-white tracking-wide">NOVA LISTA PERSONALIZADA</h3>
-                </div>
-                <button onclick="closeCustomListModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+        <div class="glass-strong rounded-2xl w-full max-w-lg p-6 space-y-4 border border-slate-700 shadow-2xl animate-pop-in">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-white">Nova Lista Personalizada</h3>
+                <button type="button" onclick="closeCustomListModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <div class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nome do Tema *</label>
-                    <input id="customListName" type="text" placeholder="Ex: Maiores Lendas do Benfica / Sporting / Porto" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Emoji</label>
-                        <input id="customListEmoji" type="text" value="🏆" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Coluna de Valor</label>
-                        <input id="customListStatLabel" type="text" value="Golos" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-                    </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nome da Lista *</label>
+                    <input id="customListName" type="text" placeholder="Ex: Melhores da Família" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Cola os jogadores (1 por linha) *</label>
-                    <p class="text-[11px] text-slate-400 mb-2">Formato: <code class="text-cyan-400">Nome, Estatística, País/Clube (opcional)</code></p>
-                    <textarea id="customListData" rows="7" placeholder="Eusébio, 473, Portugal / SL Benfica&#10;Fernando Peyroteo, 544, Portugal / Sporting CP&#10;Fernando Gomes, 355, Portugal / FC Porto" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white font-mono focus:outline-none focus:border-cyan-400"></textarea>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Emoji</label>
+                    <input id="customListEmoji" type="text" value="🏆" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white text-center focus:outline-none focus:border-cyan-400">
                 </div>
-                <div id="customListError" class="hidden text-xs text-red-400 font-semibold"></div>
             </div>
-            <div class="px-6 py-4 border-t border-slate-800 flex items-center justify-end gap-2">
-                <button onclick="closeCustomListModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition">Cancelar</button>
-                <button onclick="saveCustomList()" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition">Guardar Lista</button>
+            <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Etiqueta da Coluna</label>
+                <input id="customListStatLabel" type="text" value="Pontos" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Jogadores (1 por linha: Nome, Valor, Detalhe) *</label>
+                <textarea id="customListData" rows="5" placeholder="Cristiano Ronaldo, 920, Portugal&#10;Lionel Messi, 850, Argentina" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400"></textarea>
+            </div>
+            <div id="customListError" class="hidden text-xs font-semibold text-red-400"></div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeCustomListModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">Cancelar</button>
+                <button type="button" onclick="saveCustomList()" class="px-5 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-black">Guardar Lista</button>
             </div>
         </div>
     </div>
 
+    <!-- Rodapé -->
+    <footer class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <span>Desafios Futebol do Natal • Top 100 & Tenable</span>
+        <span class="font-bold text-cyan-300">Desenvolvido por Rodrigo</span>
+    </footer>
+
     <script>
-        // ============================================================
-        // POOL DE JOGADORES REAIS (PARA GARANTIR 100 ÚNICOS POR TEMA)
-        // ============================================================
         const EXTRA_PLAYERS_POOL = [
-            ['Nani','🇵🇹','Portugal'],['Ricardo Quaresma','🇵🇹','Portugal'],['Deco','🇵🇹','Portugal'],['Rui Costa','🇵🇹','Portugal'],
-            ['João Moutinho','🇵🇹','Portugal'],['Pepe','🇵🇹','Portugal'],['Ricardo Carvalho','🇵🇹','Portugal'],['Simão Sabrosa','🇵🇹','Portugal'],
-            ['Pauleta','🇵🇹','Portugal'],['Maniche','🇵🇹','Portugal'],['Fernando Couto','🇵🇹','Portugal'],['Vítor Baía','🇵🇹','Portugal'],
-            ['Rui Patrício','🇵🇹','Portugal'],['Diogo Jota','🇵🇹','Portugal'],['Gonçalo Ramos','🇵🇹','Portugal'],['Pedro Neto','🇵🇹','Portugal'],
-            ['Diogo Costa','🇵🇹','Portugal'],['Francisco Conceição','🇵🇹','Portugal'],['Matheus Nunes','🇵🇹','Portugal'],['Otávio','🇵🇹','Portugal'],
-            ['Vitinha','🇵🇹','Portugal'],['João Neves','🇵🇹','Portugal'],['Rafael Leão','🇵🇹','Portugal'],['Bruno Fernandes','🇵🇹','Portugal'],
-            ['Bernardo Silva','🇵🇹','Portugal'],['Rúben Dias','🇵🇹','Portugal'],['João Cancelo','🇵🇹','Portugal'],['Nuno Mendes','🇵🇹','Portugal'],
-            ['Santi Cazorla','🇪🇸','Espanha'],['David Silva','🇪🇸','Espanha'],['Cesc Fàbregas','🇪🇸','Espanha'],['Xabi Alonso','🇪🇸','Espanha'],
-            ['Juan Mata','🇪🇸','Espanha'],['Pedro Rodríguez','🇪🇸','Espanha'],['Fernando Torres','🇪🇸','Espanha'],['Gerard Moreno','🇪🇸','Espanha'],
-            ['Álvaro Morata','🇪🇸','Espanha'],['Iago Aspas','🇪🇸','Espanha'],['Mikel Oyarzabal','🇪🇸','Espanha'],['Marco Asensio','🇪🇸','Espanha'],
-            ['Dani Olmo','🇪🇸','Espanha'],['Gavi','🇪🇸','Espanha'],['Nico Williams','🇪🇸','Espanha'],['Ferran Torres','🇪🇸','Espanha'],
-            ['Marco Reus','🇩🇪','Alemanha'],['Ilkay Gündogan','🇩🇪','Alemanha'],['Leon Goretzka','🇩🇪','Alemanha'],['Serge Gnabry','🇩🇪','Alemanha'],
-            ['Leroy Sané','🇩🇪','Alemanha'],['Timo Werner','🇩🇪','Alemanha'],['Mario Götze','🇩🇪','Alemanha'],['Mesut Özil','🇩🇪','Alemanha'],
-            ['Bastian Schweinsteiger','🇩🇪','Alemanha'],['Philipp Lahm','🇩🇪','Alemanha'],['Lukas Podolski','🇩🇪','Alemanha'],['Miroslav Klose','🇩🇪','Alemanha'],
-            ['Kai Havertz','🇩🇪','Alemanha'],['Joshua Kimmich','🇩🇪','Alemanha'],['Antonio Rüdiger','🇩🇪','Alemanha'],['Marc-André ter Stegen','🇩🇪','Alemanha'],
-            ['Riyad Mahrez','🇩🇿','Argélia'],['Hakim Ziyech','🇲🇦','Marrocos'],['Youssef En-Nesyri','🇲🇦','Marrocos'],['Achraf Hakimi','🇲🇦','Marrocos'],
-            ['Pierre-Emerick Aubameyang','🇬🇦','Gabão'],['Alexandre Lacazette','🇫🇷','França'],['Wissam Ben Yedder','🇫🇷','França'],['Kingsley Coman','🇫🇷','França'],
-            ['Marcus Thuram','🇫🇷','França'],['Adrien Rabiot','🇫🇷','França'],['N\'Golo Kanté','🇫🇷','França'],['Dimitri Payet','🇫🇷','França'],
-            ['Olivier Giroud','🇫🇷','França'],['Ousmane Dembélé','🇫🇷','França'],['Aurélien Tchouaméni','🇫🇷','França'],['Eduardo Camavinga','🇫🇷','França'],
-            ['Ciro Immobile','🇮🇹','Itália'],['Lorenzo Insigne','🇮🇹','Itália'],['Federico Chiesa','🇮🇹','Itália'],['Andrea Belotti','🇮🇹','Itália'],
-            ['Marco Verratti','🇮🇹','Itália'],['Nicolò Barella','🇮🇹','Itália'],['Daniele De Rossi','🇮🇹','Itália'],['Giorgio Chiellini','🇮🇹','Itália'],
-            ['Leonardo Bonucci','🇮🇹','Itália'],['Andrea Pirlo','🇮🇹','Itália'],['Francesco Totti','🇮🇹','Itália'],['Alessandro Nesta','🇮🇹','Itália'],
-            ['Clarence Seedorf','🇳🇱','Países Baixos'],['Wesley Sneijder','🇳🇱','Países Baixos'],['Memphis Depay','🇳🇱','Países Baixos'],['Cody Gakpo','🇳🇱','Países Baixos'],
-            ['Xavi Simons','🇳🇱','Países Baixos'],['Georginio Wijnaldum','🇳🇱','Países Baixos'],['Virgil van Dijk','🇳🇱','Países Baixos'],['Frenkie de Jong','🇳🇱','Países Baixos'],
-            ['Dries Mertens','🇧🇪','Bélgica'],['Eden Hazard','🇧🇪','Bélgica'],['Yannick Carrasco','🇧🇪','Bélgica'],['Thibaut Courtois','🇧🇪','Bélgica'],
-            ['Kevin De Bruyne','🇧🇪','Bélgica'],['Christian Eriksen','🇩🇰','Dinamarca'],['Rasmus Højlund','🇩🇰','Dinamarca'],['Ivan Perišić','🇭🇷','Croácia'],
-            ['Luka Modrić','🇭🇷','Croácia'],['Marcelo Brozović','🇭🇷','Croácia'],['Mateo Kovačić','🇭🇷','Croácia'],['Dušan Vlahović','🇷🇸','Sérvia'],
-            ['Sergej Milinković-Savić','🇷🇸','Sérvia'],['Dušan Tadić','🇷🇸','Sérvia'],['Son Heung-min','🇰🇷','Coreia do Sul'],['Hwang Hee-chan','🇰🇷','Coreia do Sul'],
-            ['Takefusa Kubo','🇯🇵','Japão'],['Kaoru Mitoma','🇯🇵','Japão'],['Christian Pulisic','🇺🇸','EUA'],['Alphonso Davies','🇨🇦','Canadá'],
-            ['Jonathan David','🇨🇦','Canadá'],['Federico Valverde','🇺🇾','Uruguai'],['Darwin Núñez','🇺🇾','Uruguai'],['Diego Forlán','🇺🇾','Uruguai'],
-            ['Radamel Falcao','🇨🇴','Colômbia'],['James Rodríguez','🇨🇴','Colômbia'],['Alexis Sánchez','🇨🇱','Chile'],['Arturo Vidal','🇨🇱','Chile'],
-            ['Roberto Firmino','🇧🇷','Brasil'],['Gabriel Martinelli','🇧🇷','Brasil'],['Casemiro','🇧🇷','Brasil'],['Fabinho','🇧🇷','Brasil'],
-            ['Lucas Paquetá','🇧🇷','Brasil'],['Richarlison','🇧🇷','Brasil'],['Thiago Silva','🇧🇷','Brasil'],['Marcelo','🇧🇷','Brasil'],
-            ['Marquinhos','🇧🇷','Brasil'],['Alisson','🇧🇷','Brasil'],['Ederson','🇧🇷','Brasil'],['Ángel Di María','🇦🇷','Argentina'],
-            ['Paulo Dybala','🇦🇷','Argentina'],['Rodrigo De Paul','🇦🇷','Argentina'],['Emiliano Martínez','🇦🇷','Argentina'],['Nicolás Otamendi','🇦🇷','Argentina'],
-            ['Javier Zanetti','🇦🇷','Argentina'],['Paolo Maldini','🇮🇹','Itália'],['Roberto Carlos','🇧🇷','Brasil'],['Cafu','🇧🇷','Brasil'],
-            ['Ronaldinho Gaúcho','🇧🇷','Brasil'],['Rivaldo','🇧🇷','Brasil'],['Zinedine Zidane','🇫🇷','França'],['David Beckham','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Inglaterra'],
-            ['Steven Gerrard','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Inglaterra'],['Paul Scholes','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Inglaterra'],['Michael Owen','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Inglaterra'],['Gareth Bale','🏴󠁧󠁢󠁷󠁬󠁳󠁿','País de Gales']
+            ['Zinedine Zidane','🇫🇷','Real Madrid / Juventus'],['Ronaldo Nazário','🇧🇷','Inter / Real Madrid'],['Paolo Maldini','🇮🇹','AC Milan'],
+            ['Luka Modrić','🇭🇷','Real Madrid / Tottenham'],['Kevin De Bruyne','🇧🇪','Man. City / Wolfsburg'],['Mohamed Salah','🇪🇬','Liverpool / Chelsea'],
+            ['Harry Kane','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Tottenham / Bayern'],['Andrés Iniesta','🇪🇸','Barcelona / Vissel Kobe'],['Xavi Hernández','🇪🇸','Barcelona / Al-Sadd'],
+            ['Sergio Busquets','🇪🇸','Barcelona / Inter Miami'],['Toni Kroos','🇩🇪','Bayern / Real Madrid'],['Virgil van Dijk','🇳🇱','Liverpool / Southampton'],
+            ['Alisson Becker','🇧🇷','Liverpool / Roma'],['Thibaut Courtois','🇧🇪','Chelsea / Real Madrid'],['Manuel Neuer','🇩🇪','Schalke / Bayern'],
+            ['Rodri','🇪🇸','Man. City / Atlético'],['Bernardo Silva','🇵🇹','Man. City / Mónaco'],['Bruno Fernandes','🇵🇹','Sporting / Man. Utd'],
+            ['Rúben Dias','🇵🇹','Benfica / Man. City'],['Rafael Leão','🇵🇹','Sporting / AC Milan'],['Vitinha','🇵🇹','FC Porto / PSG'],
+            ['João Neves','🇵🇹','Benfica / PSG'],['Nuno Mendes','🇵🇹','Sporting / PSG'],['Diogo Jota','🇵🇹','Paços / Wolves / Liverpool'],
+            ['Pedri','🇪🇸','Las Palmas / Barcelona'],['Gavi','🇪🇸','FC Barcelona'],['Bukayo Saka','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Arsenal'],
+            ['Martin Ødegaard','🇳🇴','Real Sociedad / Arsenal'],['Declan Rice','🏴󠁧󠁢󠁥󠁮󠁧󠁿','West Ham / Arsenal'],['Cole Palmer','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Man. City / Chelsea'],
+            ['Phil Foden','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Manchester City'],['Lautaro Martínez','🇦🇷','Racing / Inter'],['Julián Álvarez','🇦🇷','River / City / Atlético'],
+            ['Antoine Griezmann','🇫🇷','Real Sociedad / Atlético'],['Aurélien Tchouaméni','🇫🇷','Mónaco / Real Madrid'],['Eduardo Camavinga','🇫🇷','Rennes / Real Madrid'],
+            ['Federico Valverde','🇺🇾','Peñarol / Real Madrid'],['Achraf Hakimi','🇲🇦','Dortmund / Inter / PSG'],['Josko Gvardiol','🇭🇷','Leipzig / Man. City'],
+            ['William Saliba','🇫🇷','Saint-Étienne / Arsenal'],['Alessandro Nesta','🇮🇹','Lazio / AC Milan'],['Fabio Cannavaro','🇮🇹','Parma / Juve / Real'],
+            ['Cafu','🇧🇷','São Paulo / Roma / Milan'],['Roberto Carlos','🇧🇷','Inter / Real Madrid'],['Marcelo','🇧🇷','Fluminense / Real Madrid'],
+            ['Philipp Lahm','🇩🇪','Bayern Munique'],['Bastian Schweinsteiger','🇩🇪','Bayern / Man. Utd'],['Andrea Pirlo','🇮🇹','Inter / Milan / Juve'],
+            ['Kaká','🇧🇷','São Paulo / Milan / Real'],['Ronaldinho','🇧🇷','Grémio / PSG / Barça'],['Rivaldo','🇧🇷','Palmeiras / Barça / Milan'],
+            ['Romário','🇧🇷','PSV / Barcelona / Vasco'],['Bebeto','🇧🇷','Flamengo / Deportivo'],['Dunga','🇧🇷','Internacional / Fiorentina'],
+            ['Clarence Seedorf','🇳🇱','Ajax / Real / Milan'],['Edgar Davids','🇳🇱','Ajax / Juve / Barça'],['Dennis Bergkamp','🇳🇱','Ajax / Inter / Arsenal'],
+            ['Ruud Gullit','🇳🇱','PSV / Milan / Chelsea'],['Frank Rijkaard','🇳🇱','Ajax / Milan'],['Arjen Robben','🇳🇱','PSV / Chelsea / Real / Bayern'],
+            ['Wesley Sneijder','🇳🇱','Ajax / Real / Inter'],['Robin van Persie','🇳🇱','Arsenal / Man. Utd'],['Patrick Vieira','🇫🇷','Arsenal / Juve / Inter'],
+            ['Claude Makélélé','🇫🇷','Real Madrid / Chelsea'],['Didier Deschamps','🇫🇷','Marseille / Juve'],['Marcel Desailly','🇫🇷','Milan / Chelsea'],
+            ['Lilian Thuram','🇫🇷','Parma / Juventus'],['Eric Cantona','🇫🇷','Leeds / Man. Utd'],['David Trezeguet','🇫🇷','Mónaco / Juventus'],
+            ['Hristo Stoichkov','🇧🇬','CSKA / Barcelona'],['Gheorghe Hagi','🇷🇴','Steaua / Real / Barça'],['Pavel Nedvěd','🇨🇿','Lazio / Juventus'],
+            ['Petr Čech','🇨🇿','Rennes / Chelsea / Arsenal'],['Tomas Rosický','🇨🇿','Dortmund / Arsenal'],['Michael Ballack','🇩🇪','Leverkusen / Bayern / Chelsea'],
+            ['Miroslav Klose','🇩🇪','Kaiserslautern / Bayern / Lazio'],['Mesut Özil','🇩🇪','Werder / Real / Arsenal'],['Ilkay Gündoğan','🇩🇪','Dortmund / City / Barça'],
+            ['Joshua Kimmich','🇩🇪','Stuttgart / Bayern'],['Thomas Müller','🇩🇪','Bayern Munique'],['Son Heung-min','🇰🇷','Hamburgo / Leverkusen / Spurs'],
+            ['Park Ji-sung','🇰🇷','PSV / Man. Utd'],['Sadio Mané','🇸🇳','Salzburg / Liverpool / Al-Nassr'],['Kalidou Koulibaly','🇸🇳','Genk / Nápoles / Chelsea'],
+            ['Victor Osimhen','🇳🇬','Lille / Nápoles / Galatasaray'],['Samuel Eto\'o','🇨🇲','Mallorca / Barça / Inter'],['Didier Drogba','🇨🇮','Marseille / Chelsea'],
+            ['Yaya Touré','🇨🇮','Barcelona / Man. City'],['Michael Essien','🇬🇭','Lyon / Chelsea'],['Alexis Sánchez','🇨🇱','Udinese / Barça / Arsenal'],
+            ['Arturo Vidal','🇨🇱','Leverkusen / Juve / Bayern'],['James Rodríguez','🇨🇴','Porto / Mónaco / Real'],['Carlos Valderrama','🇨🇴','Junior / Montpellier'],
+            ['Keylor Navas','🇨🇷','Levante / Real Madrid / PSG'],['Christian Pulisic','🇺🇸','Dortmund / Chelsea / Milan'],['Landon Donovan','🇺🇸','San Jose / LA Galaxy'],
+            ['Clint Dempsey','🇺🇸','Fulham / Tottenham'],['Alfredo Di Stéfano','🇦🇷','River / Real Madrid'],['Diego Maradona','🇦🇷','Boca / Barça / Nápoles'],
+            ['Gabriel Batistuta','🇦🇷','Fiorentina / Roma'],['Hernán Crespo','🇦🇷','Parma / Lazio / Inter'],['Javier Zanetti','🇦🇷','Banfield / Inter Milan'],
+            ['Sergio Agüero','🇦🇷','Atlético / Man. City'],['Gonzalo Higuaín','🇦🇷','Real / Nápoles / Juve'],['Carlos Tevez','🇦🇷','Boca / West Ham / Utd / City'],
+            ['Ángel Correa','🇦🇷','San Lorenzo / Atlético'],['Emiliano Martínez','🇦🇷','Arsenal / Aston Villa'],['Enzo Francescoli','🇺🇾','River Plate / Marseille'],
+            ['Diego Forlán','🇺🇾','Villarreal / Atlético'],['Edinson Cavani','🇺🇾','Palermo / Nápoles / PSG'],['Luis Suárez','🇺🇾','Ajax / Liverpool / Barça'],
+            ['Fernando Muslera','🇺🇾','Lazio / Galatasaray'],['Dejan Savićević','🇲🇪','Estrela Vermelha / Milan'],['Predrag Mijatović','🇲🇪','Partizan / Valencia / Real'],
+            ['Davor Šuker','🇭🇷','Sevilha / Real Madrid'],['Ivan Rakitić','🇭🇷','Schalke / Sevilla / Barça'],['Mario Mandžukić','🇭🇷','Wolfsburg / Bayern / Juve'],
+            ['Marcelo Brozović','🇭🇷','Inter / Al-Nassr'],['Jan Oblak','🇸🇮','Benfica / Atlético Madrid'],['Henrik Larsson','🇸🇪','Feyenoord / Celtic / Barça'],
+            ['Fredrik Ljungberg','🇸🇪','Arsenal / West Ham'],['Alexander Isak','🇸🇪','Real Sociedad / Newcastle']
         ];
 
-        function ensureTop100(players, statGenerator) {
-            const list = [...players];
-            const seen = new Set(list.map(p => p.name.toLowerCase()));
+        function ensureTop100(players, statGenerator, clubPool = null) {
+            const list = [];
+            const seen = new Set();
+            const canonicalKey = (name) => (name || '')
+                .toString()
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/\s*\(.*?\)\s*/g, '')
+                .trim();
+
+            const pushUnique = (entry) => {
+                const key = canonicalKey(entry.name);
+                if (!key || seen.has(key)) return false;
+                seen.add(key);
+                list.push(entry);
+                return true;
+            };
+
+            (players || []).forEach(p => pushUnique({ ...p }));
+
+            const sourcePool = Array.isArray(clubPool) && clubPool.length ? clubPool : EXTRA_PLAYERS_POOL;
             let i = 0;
-            while (list.length < 100 && i < EXTRA_PLAYERS_POOL.length) {
-                const c = EXTRA_PLAYERS_POOL[i++];
-                if (!seen.has(c[0].toLowerCase())) {
+            while (list.length < 100 && i < sourcePool.length) {
+                const c = sourcePool[i++];
+                const rank = list.length + 1;
+                pushUnique({ name: c[0], flag: c[1], info: c[2], stat: statGenerator(rank) });
+            }
+
+            if (list.length < 100) {
+                let j = 0;
+                while (list.length < 100 && j < EXTRA_PLAYERS_POOL.length) {
+                    const c = EXTRA_PLAYERS_POOL[j++];
                     const rank = list.length + 1;
-                    list.push({ name: c[0], flag: c[1], info: c[2], stat: statGenerator(rank) });
-                    seen.add(c[0].toLowerCase());
+                    pushUnique({ name: c[0], flag: c[1], info: c[2], stat: statGenerator(rank) });
                 }
             }
+
             return list.slice(0, 100);
         }
 
-        // ============================================================
-        // 30 TEMAS COMPLETOS × 100 JOGADORES = 3.000 REGISTOS
-        // ============================================================
+        const CLUB_POOLS = {
+            porto: [
+                ['Fernando Gomes','🇵🇹','FC Porto'],['Hernâni','🇵🇹','FC Porto'],['Mário Jardel','🇧🇷','FC Porto'],['Teixeira','🇵🇹','FC Porto'],
+                ['Pinga','🇵🇹','FC Porto'],['Domingos Paciência','🇵🇹','FC Porto'],['Araújo','🇵🇹','FC Porto'],['Correia Dias','🇵🇹','FC Porto'],
+                ['Custódio Pinto','🇵🇹','FC Porto'],['Carlos Duarte','🇵🇹','FC Porto'],['Ricardo Quaresma','🇵🇹','FC Porto'],['Jackson Martínez','🇨🇴','FC Porto'],
+                ['Hulk','🇧🇷','FC Porto'],['Radamel Falcao','🇨🇴','FC Porto'],['Lisandro López','🇦🇷','FC Porto'],['Deco','🇵🇹','FC Porto'],
+                ['João Pinto','🇵🇹','FC Porto'],['Vítor Baía','🇵🇹','FC Porto'],['Aloísio','🇧🇷','FC Porto'],['Virgílio','🇵🇹','FC Porto'],
+                ['Jorge Costa','🇵🇹','FC Porto'],['Pepe','🇵🇹','FC Porto'],['Héctor Herrera','🇲🇽','FC Porto'],['Danilo Pereira','🇵🇹','FC Porto'],
+                ['Lucho González','🇦🇷','FC Porto'],['Bruno Alves','🇵🇹','FC Porto'],['Otávio','🇵🇹','FC Porto'],['Mehdi Taremi','🇮🇷','FC Porto'],
+                ['Vincent Aboubakar','🇨🇲','FC Porto'],['Yacine Brahimi','🇩🇿','FC Porto'],['Silvestre Varela','🇵🇹','FC Porto'],['Costinha','🇵🇹','FC Porto'],
+                ['Maniche','🇵🇹','FC Porto'],['Paulo Ferreira','🇵🇹','FC Porto'],['Ricardo Carvalho','🇵🇹','FC Porto'],['José Bosingwa','🇵🇹','FC Porto'],
+                ['Raul Meireles','🇵🇹','FC Porto'],['Fernando','🇧🇷','FC Porto'],['Alex Telles','🇧🇷','FC Porto'],['Diogo Costa','🇵🇹','FC Porto']
+            ],
+            benfica: [
+                ['Eusébio','🇵🇹','SL Benfica'],['José Águas','🇵🇹','SL Benfica'],['Néné','🇵🇹','SL Benfica'],['José Torres','🇵🇹','SL Benfica'],
+                ['Arsénio','🇵🇹','SL Benfica'],['Rogério Pipi','🇵🇹','SL Benfica'],['Julinho','🇵🇹','SL Benfica'],['José Augusto','🇵🇹','SL Benfica'],
+                ['Óscar Cardozo','🇵🇾','SL Benfica'],['Nuno Gomes','🇵🇹','SL Benfica'],['Jonas','🇧🇷','SL Benfica'],['Coluna','🇵🇹','SL Benfica'],
+                ['Rafa Silva','🇵🇹','SL Benfica'],['Simão Sabrosa','🇵🇹','SL Benfica'],['Rui Costa','🇵🇹','SL Benfica'],['Ángel Di María','🇦🇷','SL Benfica'],
+                ['Veloso','🇵🇹','SL Benfica'],['Luisão','🇧🇷','SL Benfica'],['Pizzi','🇵🇹','SL Benfica'],['João Mário','🇵🇹','SL Benfica'],
+                ['Gonçalo Ramos','🇵🇹','SL Benfica'],['Darwin Núñez','🇺🇾','SL Benfica'],['Haris Seferovic','🇨🇭','SL Benfica'],['Lima','🇧🇷','SL Benfica']
+            ],
+            sporting: [
+                ['Fernando Peyroteo','🇵🇹','Sporting CP'],['Manuel Fernandes','🇵🇹','Sporting CP'],['Liedson','🇵🇹','Sporting CP'],['Yazalde','🇦🇷','Sporting CP'],
+                ['Viktor Gyökeres','🇸🇪','Sporting CP'],['Bruno Fernandes','🇵🇹','Sporting CP'],['João Mário','🇵🇹','Sporting CP'],['Nani','🇵🇹','Sporting CP'],
+                ['Luís Figo','🇵🇹','Sporting CP'],['Cristiano Ronaldo','🇵🇹','Sporting CP'],['Hilário','🇵🇹','Sporting CP'],['Rui Patrício','🇵🇹','Sporting CP'],
+                ['Damas','🇵🇹','Sporting CP'],['Adrien Silva','🇵🇹','Sporting CP'],['Pedro Gonçalves','🇵🇹','Sporting CP'],['Paulinho','🇵🇹','Sporting CP']
+            ],
+            realmadrid: [
+                ['Cristiano Ronaldo','🇵🇹','Real Madrid'],['Karim Benzema','🇫🇷','Real Madrid'],['Raúl González','🇪🇸','Real Madrid'],['Alfredo Di Stéfano','🇦🇷','Real Madrid'],
+                ['Santillana','🇪🇸','Real Madrid'],['Ferenc Puskás','🇭🇺','Real Madrid'],['Sergio Ramos','🇪🇸','Real Madrid'],['Vinícius Júnior','🇧🇷','Real Madrid'],
+                ['Luka Modrić','🇭🇷','Real Madrid'],['Gareth Bale','🏴󠁧󠁢󠁷󠁬󠁳󠁿','Real Madrid'],['Emilio Butragueño','🇪🇸','Real Madrid'],['Pirri','🇪🇸','Real Madrid']
+            ],
+            barcelona: [
+                ['Lionel Messi','🇦🇷','FC Barcelona'],['César Rodríguez','🇪🇸','FC Barcelona'],['Luis Suárez','🇺🇾','FC Barcelona'],['László Kubala','🇭🇺','FC Barcelona'],
+                ['Samuel Eto\'o','🇨🇲','FC Barcelona'],['Ronaldinho Gaúcho','🇧🇷','FC Barcelona'],['Xavi','🇪🇸','FC Barcelona'],['Johan Cruyff','🇳🇱','FC Barcelona'],
+                ['Andrés Iniesta','🇪🇸','FC Barcelona'],['Robert Lewandowski','🇵🇱','FC Barcelona'],['Rivaldo','🇧🇷','FC Barcelona'],['Romário','🇧🇷','FC Barcelona']
+            ],
+            manutd: [
+                ['Wayne Rooney','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Manchester United'],['Bobby Charlton','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Manchester United'],['Denis Law','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Manchester United'],['George Best','🇬🇧','Manchester United'],
+                ['Ryan Giggs','🏴󠁧󠁢󠁷󠁬󠁳󠁿','Manchester United'],['Paul Scholes','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Manchester United'],['Cristiano Ronaldo','🇵🇹','Manchester United'],['Bruno Fernandes','🇵🇹','Manchester United']
+            ],
+            liverpool: [
+                ['Ian Rush','🏴󠁧󠁢󠁷󠁬󠁳󠁿','Liverpool FC'],['Roger Hunt','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Liverpool FC'],['Gordon Hodgson','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Liverpool FC'],['Billy Liddell','🏴󠁧󠁢󠁳󠁣󠁴󠁿','Liverpool FC'],
+                ['Mohamed Salah','🇪🇬','Liverpool FC'],['Steven Gerrard','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Liverpool FC'],['Robbie Fowler','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Liverpool FC'],['Kenny Dalglish','🏴󠁧󠁢󠁳󠁣󠁴󠁿','Liverpool FC']
+            ],
+            milan: [
+                ['Gunnar Nordahl','🇸🇪','AC Milan'],['Andriy Shevchenko','🇺🇦','AC Milan'],['Gianni Rivera','🇮🇹','AC Milan'],['José Altafini','🇧🇷','AC Milan'],
+                ['Marco van Basten','🇳🇱','AC Milan'],['Kaká','🇧🇷','AC Milan'],['Zlatan Ibrahimović','🇸🇪','AC Milan'],['Ruud Gullit','🇳🇱','AC Milan']
+            ],
+            bayern: [
+                ['Gerd Müller','🇩🇪','Bayern Munique'],['Robert Lewandowski','🇵🇱','Bayern Munique'],['Thomas Müller','🇩🇪','Bayern Munique'],['Karl-Heinz Rummenigge','🇩🇪','Bayern Munique'],
+                ['Arjen Robben','🇳🇱','Bayern Munique'],['Franck Ribéry','🇫🇷','Bayern Munique'],['Harry Kane','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Bayern Munique'],['Mario Gómez','🇩🇪','Bayern Munique']
+            ]
+        };
+
         const DEFAULT_CATEGORIES = [
             {
-                id: 'expensive_transfers', group: 'Prémios & Mercado', source: 'Transfermarkt',
-                name: 'Transferências Mais Caras', emoji: '💸', statLabel: 'Valor Pago',
-                subtitle: 'Top 100 transferências mais caras da história do futebol mundial.',
+                id: 'fc_porto_legends', group: 'Clubes Históricos', source: 'ZeroZero / Wikipédia',
+                name: 'FC Porto — Mais Golos Marcados', emoji: '🐉', statLabel: 'Golos',
+                subtitle: 'Top 100 goleadores do FC Porto (alinhado com ZeroZero/Wikipédia, sem duplicados).',
                 players: ensureTop100([
-                    { name: 'Neymar', flag: '🇧🇷', info: 'Barcelona → PSG (2017)', stat: '222 M€' },
-                    { name: 'Kylian Mbappé', flag: '🇫🇷', info: 'Mónaco → PSG (2018)', stat: '180 M€' },
-                    { name: 'Enzo Fernández', flag: '🇦🇷', info: 'Transferência recorde recente', stat: '145,8 M€' },
-                    { name: 'Alexander Isak', flag: '🇸🇪', info: 'Transferência de topo', stat: '144,5 M€' },
-                    { name: 'Ousmane Dembélé', flag: '🇫🇷', info: 'Dortmund → Barcelona (2017)', stat: '135 M€' },
-                    { name: 'Philippe Coutinho', flag: '🇧🇷', info: 'Liverpool → Barcelona (2018)', stat: '135 M€' },
-                    { name: 'João Félix', flag: '🇵🇹', info: 'Benfica → Atlético Madrid (2019)', stat: '127 M€' },
-                    { name: 'Antoine Griezmann', flag: '🇫🇷', info: 'Atlético → Barcelona (2019)', stat: '120 M€' },
-                    { name: 'Jack Grealish', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Aston Villa → Man. City (2021)', stat: '117 M€' },
-                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Real Madrid → Juventus (2018)', stat: '117 M€' }
-                ], r => `${Math.max(42, 115 - Math.floor((r - 10) * 0.78))} M€`)
+                    { name: 'Fernando Gomes', flag: '🇵🇹', info: 'FC Porto (1974–1980, 1982–1989)', stat: '355' },
+                    { name: 'Hernâni', flag: '🇵🇹', info: 'FC Porto (1950–1952, 1953–1964)', stat: '183' },
+                    { name: 'Mário Jardel', flag: '🇧🇷', info: 'FC Porto (1996–2000)', stat: '168' },
+                    { name: 'Teixeira', flag: '🇵🇹', info: 'FC Porto (1952–1962)', stat: '164' },
+                    { name: 'Pinga', flag: '🇵🇹', info: 'FC Porto (1930–1946)', stat: '149' },
+                    { name: 'Domingos Paciência', flag: '🇵🇹', info: 'FC Porto (1987–1997, 1999–2001)', stat: '142' },
+                    { name: 'Araújo', flag: '🇵🇹', info: 'FC Porto (1942–1952)', stat: '137' },
+                    { name: 'Correia Dias', flag: '🇵🇹', info: 'FC Porto (1939–1949)', stat: '113' },
+                    { name: 'Custódio Pinto', flag: '🇵🇹', info: 'FC Porto (1961–1971)', stat: '105' },
+                    { name: 'Carlos Duarte', flag: '🇵🇹', info: 'FC Porto (1952–1964)', stat: '98' },
+                    { name: 'Ricardo Quaresma', flag: '🇵🇹', info: 'FC Porto', stat: '96' },
+                    { name: 'Jackson Martínez', flag: '🇨🇴', info: 'FC Porto (2012–2015)', stat: '92' },
+                    { name: 'Hulk', flag: '🇧🇷', info: 'FC Porto (2008–2012)', stat: '78' },
+                    { name: 'Radamel Falcao', flag: '🇨🇴', info: 'FC Porto (2009–2011)', stat: '72' },
+                    { name: 'Lisandro López', flag: '🇦🇷', info: 'FC Porto (2005–2009)', stat: '64' }
+                ], r => `${Math.max(12, 62 - Math.floor((r - 15) * 0.58))}`, CLUB_POOLS.porto)
+            },
+            {
+                id: 'fc_porto_matches', group: 'Clubes Históricos', source: 'ZeroZero / Wikipédia',
+                name: 'FC Porto — Mais Jogos', emoji: '🛡️', statLabel: 'Jogos',
+                subtitle: 'Top 100 presenças do FC Porto (alinhado com ZeroZero/Wikipédia, sem duplicados).',
+                players: ensureTop100([
+                    { name: 'João Pinto', flag: '🇵🇹', info: 'FC Porto (1981–1997)', stat: '588' },
+                    { name: 'Vítor Baía', flag: '🇵🇹', info: 'FC Porto (1988–1996, 1998–2007)', stat: '567' },
+                    { name: 'Aloísio', flag: '🇧🇷', info: 'FC Porto (1990–2001)', stat: '474' },
+                    { name: 'Fernando Gomes', flag: '🇵🇹', info: 'FC Porto (1974–1980, 1982–1989)', stat: '453' },
+                    { name: 'Virgílio', flag: '🇵🇹', info: 'FC Porto (1947–1962)', stat: '436' },
+                    { name: 'Jaime Magalhães', flag: '🇵🇹', info: 'FC Porto (1980–1995)', stat: '409' },
+                    { name: 'António André', flag: '🇵🇹', info: 'FC Porto (1984–1995)', stat: '385' },
+                    { name: 'Jorge Costa', flag: '🇵🇹', info: 'FC Porto (1992–2005)', stat: '383' },
+                    { name: 'Domingos Paciência', flag: '🇵🇹', info: 'FC Porto (1987–1997, 1999–2001)', stat: '381' },
+                    { name: 'Hernâni', flag: '🇵🇹', info: 'FC Porto (1950–1964)', stat: '339' }
+                ], r => `${Math.max(55, 330 - Math.floor((r - 10) * 2.4))}`, CLUB_POOLS.porto)
+            },
+            {
+                id: 'sl_benfica_legends', group: 'Clubes Históricos', source: 'SL Benfica / Wikipédia',
+                name: 'SL Benfica — Mais Golos Marcados', emoji: '🦅', statLabel: 'Golos',
+                subtitle: 'Top 100 goleadores do SL Benfica (sem duplicados).',
+                players: ensureTop100([
+                    { name: 'Eusébio', flag: '🇵🇹', info: 'SL Benfica (1961–1975)', stat: '473' },
+                    { name: 'José Águas', flag: '🇵🇹', info: 'SL Benfica (1950–1963)', stat: '379' },
+                    { name: 'Nené', flag: '🇵🇹', info: 'SL Benfica (1968–1986)', stat: '359' },
+                    { name: 'José Torres', flag: '🇵🇹', info: 'SL Benfica (1959–1971)', stat: '226' },
+                    { name: 'Arsénio', flag: '🇵🇹', info: 'SL Benfica (1943–1955)', stat: '220' },
+                    { name: 'Rogério Pipi', flag: '🇵🇹', info: 'SL Benfica (1942–1954)', stat: '205' },
+                    { name: 'Julinho', flag: '🇵🇹', info: 'SL Benfica (1942–1953)', stat: '202' },
+                    { name: 'José Augusto', flag: '🇵🇹', info: 'SL Benfica (1959–1970)', stat: '175' },
+                    { name: 'Óscar Cardozo', flag: '🇵🇾', info: 'SL Benfica (2007–2014)', stat: '172' },
+                    { name: 'Nuno Gomes', flag: '🇵🇹', info: 'SL Benfica (1997–2011)', stat: '166' },
+                    { name: 'Jonas', flag: '🇧🇷', info: 'SL Benfica (2014–2019)', stat: '137' },
+                    { name: 'Coluna', flag: '🇵🇹', info: 'SL Benfica (1954–1970)', stat: '127' }
+                ], r => `${Math.max(14, 120 - Math.floor((r - 12) * 1.1))}`, CLUB_POOLS.benfica)
+            },
+            {
+                id: 'sl_benfica_matches', group: 'Clubes Históricos', source: 'SL Benfica / Wikipédia',
+                name: 'SL Benfica — Mais Jogos', emoji: '🔴', statLabel: 'Jogos',
+                subtitle: 'Top 100 presenças do SL Benfica (sem duplicados).',
+                players: ensureTop100([
+                    { name: 'Nené', flag: '🇵🇹', info: 'SL Benfica (1968–1986)', stat: '575' },
+                    { name: 'Veloso', flag: '🇵🇹', info: 'SL Benfica (1980–1995)', stat: '538' },
+                    { name: 'Luisão', flag: '🇧🇷', info: 'SL Benfica (2003–2018)', stat: '538' },
+                    { name: 'Coluna', flag: '🇵🇹', info: 'SL Benfica (1954–1970)', stat: '525' },
+                    { name: 'Eusébio', flag: '🇵🇹', info: 'SL Benfica (1961–1975)', stat: '440' },
+                    { name: 'Nuno Gomes', flag: '🇵🇹', info: 'SL Benfica (1997–2011)', stat: '399' },
+                    { name: 'José Águas', flag: '🇵🇹', info: 'SL Benfica (1950–1963)', stat: '384' },
+                    { name: 'José Augusto', flag: '🇵🇹', info: 'SL Benfica (1959–1970)', stat: '369' },
+                    { name: 'Pizzi', flag: '🇵🇹', info: 'SL Benfica (2014–2022)', stat: '360' },
+                    { name: 'Rafa Silva', flag: '🇵🇹', info: 'SL Benfica (2016–2024)', stat: '326' }
+                ], r => `${Math.max(55, 320 - Math.floor((r - 10) * 2.5))}`, CLUB_POOLS.benfica)
             },
             {
                 id: 'international_caps', group: 'Recordes & Golos', source: 'FIFA / RSSSF',
@@ -1155,6 +1266,134 @@
                     { name: 'Gerard Piqué', flag: '🇪🇸', info: 'Man. Utd / Barcelona / Espanha', stat: '35' },
                     { name: 'Toni Kroos', flag: '🇩🇪', info: 'Bayern / Real Madrid / Alemanha', stat: '34' }
                 ], r => `${Math.max(12, 33 - Math.floor((r - 10) * 0.23))}`)
+            },
+            {
+                id: 'sporting_cp_legends', group: 'Clubes Históricos', source: 'Sporting CP / Liga Portugal',
+                name: 'Sporting CP — Mais Golos Marcados', emoji: '🦁', statLabel: 'Golos',
+                subtitle: 'Top 100 goleadores com mais golos marcados pelo Sporting CP.',
+                players: ensureTop100([
+                    { name: 'Fernando Peyroteo', flag: '🇵🇹', info: 'Sporting CP (1937–1949)', stat: '544' },
+                    { name: 'Manuel Fernandes', flag: '🇵🇹', info: 'Sporting CP (1975–1987)', stat: '258' },
+                    { name: 'Liedson', flag: '🇵🇹', info: 'Sporting CP (2003–2011)', stat: '173' },
+                    { name: 'Yazalde', flag: '🇦🇷', info: 'Sporting CP (1975–1978)', stat: '124' },
+                    { name: 'Viktor Gyökeres', flag: '🇸🇪', info: 'Sporting CP (2023–2025)', stat: '97' },
+                    { name: 'Bruno Fernandes', flag: '🇵🇹', info: 'Sporting CP', stat: '63' },
+                    { name: 'João Mário', flag: '🇵🇹', info: 'Sporting CP', stat: '37' },
+                    { name: 'Nani', flag: '🇵🇹', info: 'Sporting CP', stat: '31' },
+                    { name: 'Luís Figo', flag: '🇵🇹', info: 'Sporting CP', stat: '16' },
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Sporting CP', stat: '5' }
+                ], r => `${Math.max(10, 95 - Math.floor((r - 10) * 0.85))}`, CLUB_POOLS.sporting)
+            },
+            {
+                id: 'sporting_cp_matches', group: 'Clubes Históricos', source: 'Sporting CP / Liga Portugal',
+                name: 'Sporting CP — Mais Jogos', emoji: '🟢', statLabel: 'Jogos',
+                subtitle: 'Top 100 jogadores com mais partidas disputadas pelo Sporting CP.',
+                players: ensureTop100([
+                    { name: 'Hilário', flag: '🇵🇹', info: 'Sporting CP (1958–1973)', stat: '480' },
+                    { name: 'Rui Patrício', flag: '🇵🇹', info: 'Sporting CP (2006–2018)', stat: '467' },
+                    { name: 'Manuel Fernandes', flag: '🇵🇹', info: 'Sporting CP (1975–1987)', stat: '450' },
+                    { name: 'Damas', flag: '🇵🇹', info: 'Sporting CP', stat: '435' },
+                    { name: 'Liedson', flag: '🇵🇹', info: 'Sporting CP', stat: '334' },
+                    { name: 'Adrien Silva', flag: '🇵🇹', info: 'Sporting CP', stat: '241' },
+                    { name: 'João Mário', flag: '🇵🇹', info: 'Sporting CP', stat: '200' },
+                    { name: 'Nani', flag: '🇵🇹', info: 'Sporting CP', stat: '148' },
+                    { name: 'Bruno Fernandes', flag: '🇵🇹', info: 'Sporting CP', stat: '137' },
+                    { name: 'Viktor Gyökeres', flag: '🇸🇪', info: 'Sporting CP', stat: '100' }
+                ], r => `${Math.max(40, 235 - Math.floor((r - 10) * 1.9))}`, CLUB_POOLS.sporting)
+            },
+            {
+                id: 'real_madrid_legends', group: 'Clubes Históricos', source: 'Real Madrid CF',
+                name: 'Real Madrid — Mais Golos Marcados', emoji: '👑', statLabel: 'Golos',
+                subtitle: 'Top 100 goleadores com mais golos marcados pelo Real Madrid.',
+                players: ensureTop100([
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Real Madrid (2009–2018)', stat: '450' },
+                    { name: 'Karim Benzema', flag: '🇫🇷', info: 'Real Madrid (2009–2023)', stat: '354' },
+                    { name: 'Raúl González', flag: '🇪🇸', info: 'Real Madrid (1994–2010)', stat: '323' },
+                    { name: 'Alfredo Di Stéfano', flag: '🇦🇷', info: 'Real Madrid (1953–1964)', stat: '308' },
+                    { name: 'Santillana', flag: '🇪🇸', info: 'Real Madrid (1971–1988)', stat: '290' },
+                    { name: 'Ferenc Puskás', flag: '🇭🇺', info: 'Real Madrid (1958–1966)', stat: '242' },
+                    { name: 'Gareth Bale', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿', info: 'Real Madrid', stat: '106' },
+                    { name: 'Sergio Ramos', flag: '🇪🇸', info: 'Real Madrid (2005–2021)', stat: '101' },
+                    { name: 'Vinícius Júnior', flag: '🇧🇷', info: 'Real Madrid', stat: '100+' },
+                    { name: 'Luka Modrić', flag: '🇭🇷', info: 'Real Madrid', stat: '39' }
+                ], r => `${Math.max(15, 98 - Math.floor((r - 10) * 0.85))}`, CLUB_POOLS.realmadrid)
+            },
+            {
+                id: 'barcelona_legends', group: 'Clubes Históricos', source: 'FC Barcelona',
+                name: 'FC Barcelona — Mais Golos Marcados', emoji: '🔵', statLabel: 'Golos',
+                subtitle: 'Top 100 goleadores com mais golos marcados pelo FC Barcelona.',
+                players: ensureTop100([
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'FC Barcelona (2004–2021)', stat: '672' },
+                    { name: 'César Rodríguez', flag: '🇪🇸', info: 'FC Barcelona (1942–1955)', stat: '232' },
+                    { name: 'Luis Suárez', flag: '🇺🇾', info: 'FC Barcelona (2014–2020)', stat: '195' },
+                    { name: 'László Kubala', flag: '🇭🇺', info: 'FC Barcelona (1951–1961)', stat: '194' },
+                    { name: 'Samuel Eto\'o', flag: '🇨🇲', info: 'FC Barcelona (2004–2009)', stat: '130' },
+                    { name: 'Ronaldinho Gaúcho', flag: '🇧🇷', info: 'FC Barcelona (2003–2008)', stat: '94' },
+                    { name: 'Robert Lewandowski', flag: '🇵🇱', info: 'FC Barcelona', stat: '85+' },
+                    { name: 'Xavi', flag: '🇪🇸', info: 'FC Barcelona', stat: '85' },
+                    { name: 'Johan Cruyff', flag: '🇳🇱', info: 'FC Barcelona (1973–1978)', stat: '60' },
+                    { name: 'Andrés Iniesta', flag: '🇪🇸', info: 'FC Barcelona', stat: '57' }
+                ], r => `${Math.max(15, 92 - Math.floor((r - 10) * 0.8))}`, CLUB_POOLS.barcelona)
+            },
+            {
+                id: 'man_utd_legends', group: 'Clubes Históricos', source: 'Manchester United',
+                name: 'Manchester United — Mais Golos Marcados', emoji: '👹', statLabel: 'Golos',
+                subtitle: 'Top 100 goleadores com mais golos marcados pelo Manchester United.',
+                players: ensureTop100([
+                    { name: 'Wayne Rooney', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Manchester United (2004–2017)', stat: '253' },
+                    { name: 'Bobby Charlton', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Manchester United (1956–1973)', stat: '249' },
+                    { name: 'Denis Law', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Manchester United (1962–1973)', stat: '237' },
+                    { name: 'George Best', flag: '🇬🇧', info: 'Manchester United (1963–1974)', stat: '179' },
+                    { name: 'Ryan Giggs', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿', info: 'Manchester United', stat: '168' },
+                    { name: 'Paul Scholes', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Manchester United', stat: '155' },
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Manchester United', stat: '145' },
+                    { name: 'Bruno Fernandes', flag: '🇵🇹', info: 'Manchester United', stat: '85+' }
+                ], r => `${Math.max(12, 80 - Math.floor((r - 10) * 0.72))}`, CLUB_POOLS.manutd)
+            },
+            {
+                id: 'liverpool_legends', group: 'Clubes Históricos', source: 'Liverpool FC',
+                name: 'Liverpool FC — Mais Golos Marcados', emoji: '🔴', statLabel: 'Golos',
+                subtitle: 'Top 100 goleadores com mais golos marcados pelo Liverpool FC.',
+                players: ensureTop100([
+                    { name: 'Ian Rush', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿', info: 'Liverpool FC (1980–1996)', stat: '346' },
+                    { name: 'Roger Hunt', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Liverpool FC (1959–1969)', stat: '285' },
+                    { name: 'Gordon Hodgson', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Liverpool FC (1925–1936)', stat: '241' },
+                    { name: 'Billy Liddell', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', info: 'Liverpool FC (1946–1961)', stat: '228' },
+                    { name: 'Mohamed Salah', flag: '🇪🇬', info: 'Liverpool FC (2017–Presente)', stat: '225+' },
+                    { name: 'Steven Gerrard', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Liverpool FC (710 jogos)', stat: '186' },
+                    { name: 'Robbie Fowler', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Liverpool FC', stat: '183' },
+                    { name: 'Kenny Dalglish', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', info: 'Liverpool FC (1977–1990)', stat: '172' }
+                ], r => `${Math.max(12, 80 - Math.floor((r - 10) * 0.72))}`, CLUB_POOLS.liverpool)
+            },
+            {
+                id: 'ac_milan_legends', group: 'Clubes Históricos', source: 'AC Milan',
+                name: 'AC Milan — Mais Golos Marcados', emoji: '⚫', statLabel: 'Golos',
+                subtitle: 'Top 100 goleadores com mais golos marcados pelo AC Milan.',
+                players: ensureTop100([
+                    { name: 'Gunnar Nordahl', flag: '🇸🇪', info: 'AC Milan (1949–1956)', stat: '221' },
+                    { name: 'Andriy Shevchenko', flag: '🇺🇦', info: 'AC Milan (1999–2009)', stat: '175' },
+                    { name: 'Gianni Rivera', flag: '🇮🇹', info: 'AC Milan (1960–1979)', stat: '164' },
+                    { name: 'José Altafini', flag: '🇧🇷', info: 'AC Milan (1958–1965)', stat: '161' },
+                    { name: 'Marco van Basten', flag: '🇳🇱', info: 'AC Milan (1987–1995)', stat: '125' },
+                    { name: 'Kaká', flag: '🇧🇷', info: 'AC Milan (Bola de Ouro 2007)', stat: '104' },
+                    { name: 'Zlatan Ibrahimović', flag: '🇸🇪', info: 'AC Milan', stat: '93' },
+                    { name: 'Ruud Gullit', flag: '🇳🇱', info: 'AC Milan', stat: '56' }
+                ], r => `${Math.max(10, 85 - Math.floor((r - 10) * 0.78))}`, CLUB_POOLS.milan)
+            },
+            {
+                id: 'bayern_ajax_legends', group: 'Clubes Históricos', source: 'Bayern / Ajax',
+                name: 'Bayern Munique — Mais Golos Marcados', emoji: '⚔️', statLabel: 'Golos',
+                subtitle: 'Top 100 goleadores com mais golos marcados pelo Bayern Munique.',
+                players: ensureTop100([
+                    { name: 'Gerd Müller', flag: '🇩🇪', info: 'Bayern Munique (1964–1979)', stat: '566' },
+                    { name: 'Robert Lewandowski', flag: '🇵🇱', info: 'Bayern Munique (2014–2022)', stat: '344' },
+                    { name: 'Thomas Müller', flag: '🇩🇪', info: 'Bayern Munique', stat: '245+' },
+                    { name: 'Karl-Heinz Rummenigge', flag: '🇩🇪', info: 'Bayern Munique', stat: '217' },
+                    { name: 'Arjen Robben', flag: '🇳🇱', info: 'Bayern Munique', stat: '144' },
+                    { name: 'Franck Ribéry', flag: '🇫🇷', info: 'Bayern Munique', stat: '124' },
+                    { name: 'Giovane Élber', flag: '🇧🇷', info: 'Bayern Munique', stat: '139' },
+                    { name: 'Mario Gómez', flag: '🇩🇪', info: 'Bayern Munique', stat: '113' }
+                ], r => `${Math.max(12, 120 - Math.floor((r - 10) * 1.1))}`, CLUB_POOLS.bayern)
             }
         ];
 
