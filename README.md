@@ -32,14 +32,14 @@ Backup JSON: Exportação e importação de listas personalizadas e histórico.
 
 Cria um repositório novo no GitHub (por exemplo, desafios-futebol-natal).
 
-Envia o ficheiro top100_futebol_natal.html (ou renomeia-o para index.html na raiz do repositório) e este README.md.
+Envia o ficheiro index.html para a raiz do repositório (o GitHub Pages abre sempre index.html por defeito; se já enviaste top100_futebol_natal.html, podes renomeá-lo para index.html).
 
 Em Settings → Pages, escolhe a branch main e a pasta / (root) e guarda.
 
-Partilha o link gerado para toda a gente aceder no telemóvel, tablet ou computador.
+Espera 1–2 minutos e abre o link do GitHub Pages (se precisares, força a atualização com Ctrl + F5 / Cmd + Shift + R).
 
 📁 Estrutura
 
-top100_futebol_natal.html — Aplicação completa (interface, dados, lógica de jogo e estilos).
+index.html — Aplicação completa pronta para o GitHub Pages.
 
 README.md — Documentação do projeto.
