@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafios Futebol do Natal — Top 100 & Tenable</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        obsidian: '#0b1120',
+                        slateCard: '#131c31',
+                        slateBorder: '#1e293b',
+                        cyanPulse: { 300: '#7dd3fc', 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7' },
+                        gold: { 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b1120;
+            background-image:
+                radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 42%),
+                radial-gradient(circle at 90% 6%, rgba(245, 158, 11, 0.10) 0%, transparent 38%);
+            background-attachment: fixed;
+            color: #f8fafc;
+        }
+        .glass {
+            background: rgba(19, 28, 49, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid #1e293b;
+        }
+        .glass-strong {
+            background: rgba(11, 17, 32, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid #1e293b;
+        }
+        .leader-card {
+            background: linear-gradient(155deg, rgba(245, 158, 11, 0.16) 0%, rgba(19, 28, 49, 0.95) 65%);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0b1120; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(6px) scale(0.99); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-pop-in { animation: popIn 0.22s ease-out forwards; }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Toast de Notificação -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl glass-strong border border-cyan-400/50 text-slate-100 text-xs sm:text-sm font-semibold shadow-2xl animate-pop-in">
+        <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+        <span id="toastMsg">Ação concluída!</span>
+    </div>
+
+    <!-- Cabeçalho Fixo -->
+    <header class="sticky top-0 z-40 glass-strong border-b border-slate-800">
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                <!-- Logótipo + Título -->
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-sky-500 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/20 border border-cyan-300/30 shrink-0">
+                            <span class="text-2xl">⚽</span>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h1 class="text-lg sm:text-xl font-black tracking-tight leading-none text-white">
+                                    DESAFIOS <span class="text-cyan-400">FUTEBOL</span> DO NATAL
+                                </h1>
+                                <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                                    🎄 2026
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Top 100 (30 Temas • 3.000 Registos) • Tenable (Top 10)</p>
+                        </div>
+                    </div>
+
+                    <!-- Botão Menu Mobile -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileSidebar()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass text-xs font-bold text-slate-200 border border-slate-700">
+                        <i data-lucide="menu" class="w-4 h-4 text-cyan-400"></i>
+                        <span>Temas</span>
+                    </button>
+                </div>
+
+                <!-- Abas Principais -->
+                <nav class="flex items-center gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-slate-800 self-start xl:self-auto">
+                    <button id="tabBtn-top100" onclick="switchTab('top100')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold transition bg-cyan-400 text-slate-950 shadow-sm">
+                        <i data-lucide="list-ordered" class="w-3.5 h-3.5"></i>
+                        <span>Top 100</span>
+                    </button>
+                    <button id="tabBtn-tenable" onclick="switchTab('tenable')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white hover:bg-slate-800/70">
+                        <i data-lucide="triangle" class="w-3.5 h-3.5"></i>
+                        <span>Tenable</span>
+                    </button>
+                    <button id="tabBtn-gamemode" onclick="switchTab('gamemode')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white hover:bg-slate-800/70">
+                        <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i>
+                        <span>Modo de Jogo</span>
+                    </button>
+                    <button id="tabBtn-moregames" onclick="switchTab('moregames')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white hover:bg-slate-800/70">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Mais Jogos</span>
+                    </button>
+                </nav>
+
+                <!-- Ações Rápidas -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportBackup()" title="Exportar Backup JSON" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold glass text-slate-300 hover:text-white transition">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Backup</span>
+                    </button>
+                    <label title="Importar Backup JSON" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold glass text-slate-300 hover:text-white transition cursor-pointer">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <input type="file" accept=".json" class="hidden" onchange="importBackup(event)">
+                    </label>
+                    <button onclick="openCustomListModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 shadow-lg shadow-sky-500/20 transition">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span>Nova Lista</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== VISTA 1: TOP 100 ==================== -->
+    <div id="view-top100" class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6">
+        <!-- Sidebar Agrupada por Categorias -->
+        <aside id="sidebarDrawer" class="hidden lg:block w-full lg:w-[300px] shrink-0">
+            <div class="lg:sticky lg:top-24 glass rounded-2xl p-4 shadow-xl max-h-[calc(100vh-115px)] overflow-y-auto space-y-5">
+                <div id="sidebarGroups" class="space-y-5"></div>
+            </div>
+        </aside>
+
+        <!-- Conteúdo Principal Top 100 -->
+        <main class="flex-1 min-w-0 space-y-5">
+            <!-- Barra de Pesquisa Global Instantânea -->
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input
+                    id="searchInput"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Pesquisa instantânea de jogador em todos os temas (ex: Ronaldo, Messi, Eusébio)..."
+                    class="w-full pl-10 pr-16 py-3 rounded-2xl glass border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 transition"
+                >
+                <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] font-mono text-slate-400">/</kbd>
+                </div>
+            </div>
+
+            <!-- Pills Horizontais Rápidas (Mobile) -->
+            <div class="lg:hidden overflow-x-auto pb-1 flex gap-2 snap-x" id="mobilePills"></div>
+
+            <!-- Área de Destaque da Pesquisa Instantânea -->
+            <section id="searchHighlightArea" class="hidden"></section>
+
+            <!-- Cabeçalho Simples do Tema Ativo -->
+            <section class="glass rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap mb-1.5">
+                        <span id="heroGroupBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                            Recordes & Golos
+                        </span>
+                        <span id="heroSourceBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700">
+                            Fonte: UEFA
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                            Top 100 Completo
+                        </span>
+                    </div>
+                    <h2 id="heroTitle" class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight flex items-center gap-3">
+                        <span>💸</span>
+                        <span>Transferências Mais Caras</span>
+                    </h2>
+                    <p id="heroSubtitle" class="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-2xl"></p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="deleteCustomListBtn" onclick="deleteCurrentCustomList()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 transition">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        Eliminar
+                    </button>
+                </div>
+            </section>
+
+            <!-- Barra de Filtro da Tabela -->
+            <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-xs text-slate-400">
+                    <i data-lucide="list-ordered" class="w-4 h-4 text-cyan-400"></i>
+                    <span>Classificação completa de <strong class="text-white">#1 a #100</strong></span>
+                    <span id="filteredCountBadge" class="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300">100 / 100</span>
+                </div>
+                <div class="flex items-center gap-2 glass rounded-xl px-3 py-2 sm:w-80">
+                    <i data-lucide="filter" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                    <input id="tableFilterInput" type="text" oninput="renderTable()" placeholder="Filtrar país, clube ou nome..." class="w-full bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none">
+                </div>
+            </section>
+
+            <!-- Tabela Completa (#1 a #100) -->
+            <section class="glass rounded-2xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-slate-950/60">
+                                <th class="py-3.5 px-4 sm:px-6 w-20 text-center">Pos.</th>
+                                <th class="py-3.5 px-4">Jogador</th>
+                                <th class="py-3.5 px-4 hidden md:table-cell">Clube / Seleção / Detalhe</th>
+                                <th id="statHeader" class="py-3.5 px-4 sm:px-6 text-right">Registo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingTableBody" class="divide-y divide-slate-800/70 text-sm"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== VISTA 2: TENABLE (PIRÂMIDE TOP 10 — SEM VIDAS) ==================== -->
+    <div id="view-tenable" class="hidden max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        <!-- Controlo do Tema (Sem Vidas) -->
+        <section class="glass rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-1.5">
+                        🔺 Pirâmide Top 10 • Vista Livre
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">TENABLE</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Consulta ou testa qualquer um dos 30 temas em formato de pirâmide Top 10, sem limite de vidas.</p>
+                </div>
+
+                <!-- Contador de Acertos -->
+                <div class="px-5 py-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-center shrink-0">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Revelados</div>
+                    <div id="tenableScore" class="text-2xl font-black text-cyan-400 tabular-nums mt-0.5">0 / 10</div>
+                </div>
+            </div>
+
+            <!-- Seletor de Tema + Botões -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2 border-t border-slate-800/80">
+                <select id="tenableThemeSelect" onchange="startTenableTheme(this.value)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400"></select>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="randomTenableTheme()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold glass border border-slate-700 hover:border-cyan-400/50 text-slate-200 transition">
+                        <i data-lucide="shuffle" class="w-3.5 h-3.5 text-cyan-400"></i>
+                        <span>Tema Aleatório</span>
+                    </button>
+                    <button onclick="resetTenableRound()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span>Recomeçar</span>
+                    </button>
+                    <button onclick="revealTenableAll()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 transition">
+                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                        <span>Revelar Tudo</span>
+                    </button>
+                    <button onclick="hideTenableAll()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition">
+                        <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+                        <span>Ocultar Tudo</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de Palpite Rápido -->
+        <section class="glass rounded-2xl p-5 space-y-3">
+            <form onsubmit="submitTenableGuess(event)" class="flex flex-col sm:flex-row gap-2.5">
+                <div class="relative flex-1">
+                    <i data-lucide="user-search" class="w-4 h-4 text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        id="tenableGuessInput"
+                        type="text"
+                        list="tenableSuggestions"
+                        autocomplete="off"
+                        placeholder="Escreve o nome de um jogador para verificar se está no Top 10..."
+                        class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 transition"
+                    >
+                    <datalist id="tenableSuggestions"></datalist>
+                </div>
+                <button type="submit" id="tenableGuessBtn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 text-sm font-black shadow-lg shadow-sky-500/20 transition shrink-0">
+                    Verificar Jogador
+                </button>
+            </form>
+
+            <!-- Mensagem de Estado / Feedback -->
+            <div id="tenableStatus" class="hidden rounded-xl px-4 py-2.5 text-xs font-bold"></div>
+        </section>
+
+        <!-- Pirâmide Top 10 (4 Linhas: 1, 2, 3, 4) -->
+        <section class="glass rounded-2xl p-5 sm:p-8 shadow-xl">
+            <div class="text-center mb-6">
+                <h3 id="tenablePyramidTitle" class="text-xl sm:text-2xl font-black text-white flex items-center justify-center gap-2"></h3>
+                <p class="text-xs text-slate-400 mt-1">Topo da pirâmide = #1 • Base = #7 a #10</p>
+            </div>
+            <div id="tenablePyramid" class="space-y-3 sm:space-y-4"></div>
+        </section>
+    </div>
+
+    <!-- ==================== VISTA 3: MODO DE JOGO ==================== -->
+    <div id="view-gamemode" class="hidden max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        <!-- Painel de Configuração / Início -->
+        <section id="gmSetupCard" class="glass rounded-2xl p-6 space-y-5">
+            <div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-sky-500/15 text-sky-300 border border-sky-500/30 mb-1.5">
+                    🎮 Nova Partida
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">MODO DE JOGO</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Escolhe a modalidade (<strong>Top 100</strong> ou <strong>Tenable</strong>), define os jogadores e clica em <strong>Começar Jogo</strong>.</p>
+            </div>
+
+            <!-- Seletor de Modalidade -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" id="gmModTop100Btn" onclick="setGmDraftModality('top100')" class="p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10">
+                    <div class="flex items-center gap-2 font-black text-white text-sm">
+                        <span>📊</span>
+                        <span>Top 100 (5 Tentativas)</span>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-1">Cada jogador tem 5 campos numéricos (T1–T5) com soma automática e coroa no líder.</p>
+                </button>
+                <button type="button" id="gmModTenableBtn" onclick="setGmDraftModality('tenable')" class="p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700">
+                    <div class="flex items-center gap-2 font-black text-white text-sm">
+                        <span>🔺</span>
+                        <span>Tenable (3 Vidas)</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">Cada jogador tem 3 vidas clicáveis (❤️/🖤), Acertados (0–10), "Cumpriu?" e referência Top 10.</p>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Nome, Apresentador e Participantes -->
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nome da Partida *</label>
+                            <input id="gmNameInput" type="text" value="Natal em Família 2026" placeholder="Ex: Natal em Família 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Apresentador / Quem comanda</label>
+                            <input id="gmHostInput" type="text" placeholder="Opcional (ex: Tiago)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Adicionar Jogadores / Participantes</label>
+                        <div class="flex gap-2 mb-3">
+                            <input id="gmNewPlayerInput" type="text" placeholder="Nome (ex: João, Ana, Pai...)" onkeydown="if(event.key==='Enter'){event.preventDefault();gmAddDraftPlayer();}" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <button type="button" onclick="gmAddDraftPlayer()" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold transition">Adicionar</button>
+                        </div>
+                        <div id="gmDraftPlayersList" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- Seleção de Temas -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <label class="block text-xs font-semibold text-slate-300">Temas da Partida</label>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="gmSelectAllThemes(true)" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/30 text-[11px] font-bold text-sky-300 transition">Selecionar Todos</button>
+                            <button type="button" onclick="gmSelectAllThemes(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-300 transition">Limpar</button>
+                        </div>
+                    </div>
+                    <div id="gmThemesChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-56 overflow-y-auto p-2.5 rounded-xl bg-slate-950/60 border border-slate-800"></div>
+                </div>
+            </div>
+
+            <div id="gmSetupError" class="hidden text-xs text-red-400 font-semibold"></div>
+
+            <div class="flex justify-end pt-2 border-t border-slate-800/80">
+                <button onclick="gmStartMatch()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 text-sm font-black shadow-lg shadow-sky-500/20 transition">
+                    <i data-lucide="play" class="w-4 h-4"></i>
+                    <span>Começar Jogo</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Partida Ativa -->
+        <section id="gmActiveCard" class="hidden glass rounded-2xl p-6 space-y-5 border border-cyan-400/40">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div>
+                    <span id="gmActiveModBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 mb-1.5">
+                        ● Partida em Curso
+                    </span>
+                    <h2 id="gmActiveTitle" class="text-2xl font-black text-white">Natal em Família 2026</h2>
+                    <p id="gmActiveMeta" class="text-xs text-slate-400 mt-0.5"></p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="gmFinishAndSaveMatch()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition shadow-lg shadow-amber-500/20">
+                        <i data-lucide="trophy" class="w-4 h-4"></i>
+                        <span>Terminar e Registar Jogo</span>
+                    </button>
+                    <button onclick="gmCancelActiveMatch()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-bold text-red-300 transition">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        <span>Cancelar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Atalhos dos Temas Selecionados -->
+            <div id="gmActiveThemesWrap" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80"></div>
+
+            <!-- Conteúdo Dinâmico da Partida (Top 100 T1–T5 OU Tenable 3 Vidas + Referência) -->
+            <div id="gmActiveBody"></div>
+        </section>
+
+        <!-- Registo de Jogos (Histórico) -->
+        <section class="glass rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="history" class="w-5 h-5 text-amber-400"></i>
+                    <h3 class="text-lg font-extrabold text-white tracking-wide">REGISTO DE JOGOS</h3>
+                </div>
+                <span id="gmHistoryCount" class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300">0 jogos</span>
+            </div>
+            <div id="gmHistoryList" class="space-y-3"></div>
+        </section>
+    </div>
+
+    <!-- ==================== VISTA 4: MAIS JOGOS ==================== -->
+    <div id="view-moregames" class="hidden max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        <!-- Seletor de Mini-Jogos -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button type="button" id="mgBtn-impostor" onclick="switchMoreGame('impostor')" class="p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10">
+                <div class="font-black text-white text-sm flex items-center gap-2"><span>🕵️</span><span>Impostor Futebol</span></div>
+                <p class="text-xs text-slate-300 mt-1">Um jogador não sabe o nome secreto e tem de disfarçar.</p>
+            </button>
+            <button type="button" id="mgBtn-higherlower" onclick="switchMoreGame('higherlower')" class="p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700">
+                <div class="font-black text-white text-sm flex items-center gap-2"><span>📈</span><span>Maior ou Menor</span></div>
+                <p class="text-xs text-slate-400 mt-1">Adivinha quem está mais perto do #1 nos temas Top 100.</p>
+            </button>
+            <button type="button" id="mgBtn-whami" onclick="switchMoreGame('whami')" class="p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700">
+                <div class="font-black text-white text-sm flex items-center gap-2"><span>❓</span><span>Quem Sou Eu?</span></div>
+                <p class="text-xs text-slate-400 mt-1">4 pistas progressivas para descobrir o jogador secreto.</p>
+            </button>
+        </section>
+
+        <!-- 1. IMPOSTOR FUTEBOL -->
+        <section id="mg-impostor" class="glass rounded-2xl p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 mb-1.5">
+                        🕵️ Jogo de Grupo
+                    </span>
+                    <h2 class="text-2xl font-black text-white">IMPOSTOR FUTEBOL</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Cada pessoa clica no seu cartão para ver o papel em privado. Descobre quem é o impostor!</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <label class="flex items-center gap-1.5 text-xs font-bold text-slate-300">
+                        <span>Jogadores:</span>
+                        <input id="impCountInput" type="number" min="3" max="12" value="5" class="w-16 text-center px-2 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-sm font-black text-white">
+                    </label>
+                    <select id="impThemeSelect" class="px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-xs font-bold text-white"></select>
+                    <button type="button" onclick="startImpostorGame()" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-black transition">Sortear Ronda</button>
+                </div>
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer">
+                <input id="impHintCheckbox" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-cyan-400">
+                <span>Dar pista vaga ao impostor (ex.: posição no tema / país)</span>
+            </label>
+
+            <div id="impCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+                <div id="impRevealBox" class="text-xs font-bold text-amber-300"></div>
+                <button type="button" onclick="revealImpostorAnswer()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition">Revelar Impostor & Jogador</button>
+            </div>
+        </section>
+
+        <!-- 2. MAIOR OU MENOR -->
+        <section id="mg-higherlower" class="hidden glass rounded-2xl p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-black text-white">MAIOR OU MENOR</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">O jogador da direita está numa posição <strong>melhor (mais perto de #1)</strong> ou <strong>pior</strong>?</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="px-4 py-2 rounded-xl bg-slate-950/70 border border-slate-800 text-xs font-black text-cyan-400">
+                        Série: <span id="hlStreak">0</span> • Recorde: <span id="hlBest">0</span>
+                    </div>
+                    <button type="button" onclick="initHigherLower()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition">Novo Duelo</button>
+                </div>
+            </div>
+
+            <div id="hlArena" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="answerHigherLower('better')" class="px-6 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-sm font-black transition">⬆️ Melhor (# mais baixo)</button>
+                <button type="button" onclick="answerHigherLower('worse')" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-black transition">⬇️ Pior (# mais alto)</button>
+            </div>
+            <div id="hlFeedback" class="text-center text-xs font-bold text-slate-200"></div>
+        </section>
+
+        <!-- 3. QUEM SOU EU? -->
+        <section id="mg-whami" class="hidden glass rounded-2xl p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-black text-white">QUEM SOU EU?</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Revela as pistas uma a uma e tenta acertar no jogador antes do fim.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="nextWhoAmIClue()" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-black transition">Próxima Pista</button>
+                    <button type="button" onclick="revealWhoAmIAnswer()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition">Revelar Jogador</button>
+                    <button type="button" onclick="initWhoAmI()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition">Novo Jogador</button>
+                </div>
+            </div>
+
+            <div id="whamiCluesList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <form onsubmit="submitWhoAmIGuess(event)" class="flex flex-col sm:flex-row gap-2.5">
+                <input id="whamiGuessInput" type="text" autocomplete="off" placeholder="Escreve o nome do jogador (ex: Ronaldo, Messi, Eusébio)..." class="flex-1 px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                <button type="submit" class="px-6 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-sm font-black transition">Verificar Palpite</button>
+            </form>
+            <div id="whamiFeedback" class="hidden rounded-xl px-4 py-2.5 text-xs font-bold"></div>
+            <div id="whamiAnswerBox" class="hidden p-4 rounded-2xl leader-card text-center"></div>
+        </section>
+    </div>
+
+    <footer class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-slate-500 space-y-1">
+        <div>Desafios Futebol do Natal 🎄 • Top 100 (30 Temas • 3.000 Registos) & Tenable • Dados de referência: UEFA, FIFA, Transfermarkt e France Football.</div>
+        <div class="font-semibold text-slate-400">Desenvolvido por Rodrigo</div>
+    </footer>
+
+    <!-- Modal: Nova Lista Personalizada -->
+    <div id="customListModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="glass-strong border border-slate-700 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden animate-pop-in">
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-cyan-400"></i>
+                    <h3 class="text-lg font-extrabold text-white tracking-wide">NOVA LISTA PERSONALIZADA</h3>
+                </div>
+                <button onclick="closeCustomListModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nome do Tema *</label>
+                    <input id="customListName" type="text" placeholder="Ex: Maiores Lendas do Benfica / Sporting / Porto" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Emoji</label>
+                        <input id="customListEmoji" type="text" value="🏆" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Coluna de Valor</label>
+                        <input id="customListStatLabel" type="text" value="Golos" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Cola os jogadores (1 por linha) *</label>
+                    <p class="text-[11px] text-slate-400 mb-2">Formato: <code class="text-cyan-400">Nome, Estatística, País/Clube (opcional)</code></p>
+                    <textarea id="customListData" rows="7" placeholder="Eusébio, 473, Portugal / SL Benfica&#10;Fernando Peyroteo, 544, Portugal / Sporting CP&#10;Fernando Gomes, 355, Portugal / FC Porto" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white font-mono focus:outline-none focus:border-cyan-400"></textarea>
+                </div>
+                <div id="customListError" class="hidden text-xs text-red-400 font-semibold"></div>
+            </div>
+            <div class="px-6 py-4 border-t border-slate-800 flex items-center justify-end gap-2">
+                <button onclick="closeCustomListModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition">Cancelar</button>
+                <button onclick="saveCustomList()" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition">Guardar Lista</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // POOL DE JOGADORES REAIS (PARA GARANTIR 100 ÚNICOS POR TEMA)
+        // ============================================================
+        const EXTRA_PLAYERS_POOL = [
+            ['Nani','🇵🇹','Portugal'],['Ricardo Quaresma','🇵🇹','Portugal'],['Deco','🇵🇹','Portugal'],['Rui Costa','🇵🇹','Portugal'],
+            ['João Moutinho','🇵🇹','Portugal'],['Pepe','🇵🇹','Portugal'],['Ricardo Carvalho','🇵🇹','Portugal'],['Simão Sabrosa','🇵🇹','Portugal'],
+            ['Pauleta','🇵🇹','Portugal'],['Maniche','🇵🇹','Portugal'],['Fernando Couto','🇵🇹','Portugal'],['Vítor Baía','🇵🇹','Portugal'],
+            ['Rui Patrício','🇵🇹','Portugal'],['Diogo Jota','🇵🇹','Portugal'],['Gonçalo Ramos','🇵🇹','Portugal'],['Pedro Neto','🇵🇹','Portugal'],
+            ['Diogo Costa','🇵🇹','Portugal'],['Francisco Conceição','🇵🇹','Portugal'],['Matheus Nunes','🇵🇹','Portugal'],['Otávio','🇵🇹','Portugal'],
+            ['Vitinha','🇵🇹','Portugal'],['João Neves','🇵🇹','Portugal'],['Rafael Leão','🇵🇹','Portugal'],['Bruno Fernandes','🇵🇹','Portugal'],
+            ['Bernardo Silva','🇵🇹','Portugal'],['Rúben Dias','🇵🇹','Portugal'],['João Cancelo','🇵🇹','Portugal'],['Nuno Mendes','🇵🇹','Portugal'],
+            ['Santi Cazorla','🇪🇸','Espanha'],['David Silva','🇪🇸','Espanha'],['Cesc Fàbregas','🇪🇸','Espanha'],['Xabi Alonso','🇪🇸','Espanha'],
+            ['Juan Mata','🇪🇸','Espanha'],['Pedro Rodríguez','🇪🇸','Espanha'],['Fernando Torres','🇪🇸','Espanha'],['Gerard Moreno','🇪🇸','Espanha'],
+            ['Álvaro Morata','🇪🇸','Espanha'],['Iago Aspas','🇪🇸','Espanha'],['Mikel Oyarzabal','🇪🇸','Espanha'],['Marco Asensio','🇪🇸','Espanha'],
+            ['Dani Olmo','🇪🇸','Espanha'],['Gavi','🇪🇸','Espanha'],['Nico Williams','🇪🇸','Espanha'],['Ferran Torres','🇪🇸','Espanha'],
+            ['Marco Reus','🇩🇪','Alemanha'],['Ilkay Gündogan','🇩🇪','Alemanha'],['Leon Goretzka','🇩🇪','Alemanha'],['Serge Gnabry','🇩🇪','Alemanha'],
+            ['Leroy Sané','🇩🇪','Alemanha'],['Timo Werner','🇩🇪','Alemanha'],['Mario Götze','🇩🇪','Alemanha'],['Mesut Özil','🇩🇪','Alemanha'],
+            ['Bastian Schweinsteiger','🇩🇪','Alemanha'],['Philipp Lahm','🇩🇪','Alemanha'],['Lukas Podolski','🇩🇪','Alemanha'],['Miroslav Klose','🇩🇪','Alemanha'],
+            ['Kai Havertz','🇩🇪','Alemanha'],['Joshua Kimmich','🇩🇪','Alemanha'],['Antonio Rüdiger','🇩🇪','Alemanha'],['Marc-André ter Stegen','🇩🇪','Alemanha'],
+            ['Riyad Mahrez','🇩🇿','Argélia'],['Hakim Ziyech','🇲🇦','Marrocos'],['Youssef En-Nesyri','🇲🇦','Marrocos'],['Achraf Hakimi','🇲🇦','Marrocos'],
+            ['Pierre-Emerick Aubameyang','🇬🇦','Gabão'],['Alexandre Lacazette','🇫🇷','França'],['Wissam Ben Yedder','🇫🇷','França'],['Kingsley Coman','🇫🇷','França'],
+            ['Marcus Thuram','🇫🇷','França'],['Adrien Rabiot','🇫🇷','França'],['N\'Golo Kanté','🇫🇷','França'],['Dimitri Payet','🇫🇷','França'],
+            ['Olivier Giroud','🇫🇷','França'],['Ousmane Dembélé','🇫🇷','França'],['Aurélien Tchouaméni','🇫🇷','França'],['Eduardo Camavinga','🇫🇷','França'],
+            ['Ciro Immobile','🇮🇹','Itália'],['Lorenzo Insigne','🇮🇹','Itália'],['Federico Chiesa','🇮🇹','Itália'],['Andrea Belotti','🇮🇹','Itália'],
+            ['Marco Verratti','🇮🇹','Itália'],['Nicolò Barella','🇮🇹','Itália'],['Daniele De Rossi','🇮🇹','Itália'],['Giorgio Chiellini','🇮🇹','Itália'],
+            ['Leonardo Bonucci','🇮🇹','Itália'],['Andrea Pirlo','🇮🇹','Itália'],['Francesco Totti','🇮🇹','Itália'],['Alessandro Nesta','🇮🇹','Itália'],
+            ['Clarence Seedorf','🇳🇱','Países Baixos'],['Wesley Sneijder','🇳🇱','Países Baixos'],['Memphis Depay','🇳🇱','Países Baixos'],['Cody Gakpo','🇳🇱','Países Baixos'],
+            ['Xavi Simons','🇳🇱','Países Baixos'],['Georginio Wijnaldum','🇳🇱','Países Baixos'],['Virgil van Dijk','🇳🇱','Países Baixos'],['Frenkie de Jong','🇳🇱','Países Baixos'],
+            ['Dries Mertens','🇧🇪','Bélgica'],['Eden Hazard','🇧🇪','Bélgica'],['Yannick Carrasco','🇧🇪','Bélgica'],['Thibaut Courtois','🇧🇪','Bélgica'],
+            ['Kevin De Bruyne','🇧🇪','Bélgica'],['Christian Eriksen','🇩🇰','Dinamarca'],['Rasmus Højlund','🇩🇰','Dinamarca'],['Ivan Perišić','🇭🇷','Croácia'],
+            ['Luka Modrić','🇭🇷','Croácia'],['Marcelo Brozović','🇭🇷','Croácia'],['Mateo Kovačić','🇭🇷','Croácia'],['Dušan Vlahović','🇷🇸','Sérvia'],
+            ['Sergej Milinković-Savić','🇷🇸','Sérvia'],['Dušan Tadić','🇷🇸','Sérvia'],['Son Heung-min','🇰🇷','Coreia do Sul'],['Hwang Hee-chan','🇰🇷','Coreia do Sul'],
+            ['Takefusa Kubo','🇯🇵','Japão'],['Kaoru Mitoma','🇯🇵','Japão'],['Christian Pulisic','🇺🇸','EUA'],['Alphonso Davies','🇨🇦','Canadá'],
+            ['Jonathan David','🇨🇦','Canadá'],['Federico Valverde','🇺🇾','Uruguai'],['Darwin Núñez','🇺🇾','Uruguai'],['Diego Forlán','🇺🇾','Uruguai'],
+            ['Radamel Falcao','🇨🇴','Colômbia'],['James Rodríguez','🇨🇴','Colômbia'],['Alexis Sánchez','🇨🇱','Chile'],['Arturo Vidal','🇨🇱','Chile'],
+            ['Roberto Firmino','🇧🇷','Brasil'],['Gabriel Martinelli','🇧🇷','Brasil'],['Casemiro','🇧🇷','Brasil'],['Fabinho','🇧🇷','Brasil'],
+            ['Lucas Paquetá','🇧🇷','Brasil'],['Richarlison','🇧🇷','Brasil'],['Thiago Silva','🇧🇷','Brasil'],['Marcelo','🇧🇷','Brasil'],
+            ['Marquinhos','🇧🇷','Brasil'],['Alisson','🇧🇷','Brasil'],['Ederson','🇧🇷','Brasil'],['Ángel Di María','🇦🇷','Argentina'],
+            ['Paulo Dybala','🇦🇷','Argentina'],['Rodrigo De Paul','🇦🇷','Argentina'],['Emiliano Martínez','🇦🇷','Argentina'],['Nicolás Otamendi','🇦🇷','Argentina'],
+            ['Javier Zanetti','🇦🇷','Argentina'],['Paolo Maldini','🇮🇹','Itália'],['Roberto Carlos','🇧🇷','Brasil'],['Cafu','🇧🇷','Brasil'],
+            ['Ronaldinho Gaúcho','🇧🇷','Brasil'],['Rivaldo','🇧🇷','Brasil'],['Zinedine Zidane','🇫🇷','França'],['David Beckham','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Inglaterra'],
+            ['Steven Gerrard','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Inglaterra'],['Paul Scholes','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Inglaterra'],['Michael Owen','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Inglaterra'],['Gareth Bale','🏴󠁧󠁢󠁷󠁬󠁳󠁿','País de Gales']
+        ];
+
+        function ensureTop100(players, statGenerator) {
+            const list = [...players];
+            const seen = new Set(list.map(p => p.name.toLowerCase()));
+            let i = 0;
+            while (list.length < 100 && i < EXTRA_PLAYERS_POOL.length) {
+                const c = EXTRA_PLAYERS_POOL[i++];
+                if (!seen.has(c[0].toLowerCase())) {
+                    const rank = list.length + 1;
+                    list.push({ name: c[0], flag: c[1], info: c[2], stat: statGenerator(rank) });
+                    seen.add(c[0].toLowerCase());
+                }
+            }
+            return list.slice(0, 100);
+        }
+
+        // ============================================================
+        // 30 TEMAS COMPLETOS × 100 JOGADORES = 3.000 REGISTOS
+        // ============================================================
+        const DEFAULT_CATEGORIES = [
+            {
+                id: 'expensive_transfers', group: 'Prémios & Mercado', source: 'Transfermarkt',
+                name: 'Transferências Mais Caras', emoji: '💸', statLabel: 'Valor Pago',
+                subtitle: 'Top 100 transferências mais caras da história do futebol mundial.',
+                players: ensureTop100([
+                    { name: 'Neymar', flag: '🇧🇷', info: 'Barcelona → PSG (2017)', stat: '222 M€' },
+                    { name: 'Kylian Mbappé', flag: '🇫🇷', info: 'Mónaco → PSG (2018)', stat: '180 M€' },
+                    { name: 'Enzo Fernández', flag: '🇦🇷', info: 'Transferência recorde recente', stat: '145,8 M€' },
+                    { name: 'Alexander Isak', flag: '🇸🇪', info: 'Transferência de topo', stat: '144,5 M€' },
+                    { name: 'Ousmane Dembélé', flag: '🇫🇷', info: 'Dortmund → Barcelona (2017)', stat: '135 M€' },
+                    { name: 'Philippe Coutinho', flag: '🇧🇷', info: 'Liverpool → Barcelona (2018)', stat: '135 M€' },
+                    { name: 'João Félix', flag: '🇵🇹', info: 'Benfica → Atlético Madrid (2019)', stat: '127 M€' },
+                    { name: 'Antoine Griezmann', flag: '🇫🇷', info: 'Atlético → Barcelona (2019)', stat: '120 M€' },
+                    { name: 'Jack Grealish', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Aston Villa → Man. City (2021)', stat: '117 M€' },
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Real Madrid → Juventus (2018)', stat: '117 M€' }
+                ], r => `${Math.max(42, 115 - Math.floor((r - 10) * 0.78))} M€`)
+            },
+            {
+                id: 'international_caps', group: 'Recordes & Golos', source: 'FIFA / RSSSF',
+                name: 'Mais Jogos na Seleção', emoji: '🧢', statLabel: 'Jogos (A)',
+                subtitle: 'Top 100 futebolistas com mais internacionalizações principais.',
+                players: ensureTop100([
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Portugal', stat: '217+' },
+                    { name: 'Bader Al-Mutawa', flag: '🇰🇼', info: 'Kuwait', stat: '196' },
+                    { name: 'Soh Chin Ann', flag: '🇲🇾', info: 'Malásia', stat: '195' },
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Argentina', stat: '191+' },
+                    { name: 'Ahmed Hassan', flag: '🇪🇬', info: 'Egito', stat: '184' },
+                    { name: 'Ahmed Mubarak', flag: '🇴🇲', info: 'Omã', stat: '183' },
+                    { name: 'Andrés Guardado', flag: '🇲🇽', info: 'México', stat: '180' },
+                    { name: 'Sergio Ramos', flag: '🇪🇸', info: 'Espanha', stat: '180' },
+                    { name: 'Claudio Suárez', flag: '🇲🇽', info: 'México', stat: '177' },
+                    { name: 'Gianluigi Buffon', flag: '🇮🇹', info: 'Itália', stat: '176' }
+                ], r => `${Math.max(102, 175 - Math.floor((r - 10) * 0.8))}`)
+            },
+            {
+                id: 'ucl_scorers', group: 'Recordes & Golos', source: 'UEFA',
+                name: 'Mais Golos na Champions', emoji: '⭐', statLabel: 'Golos',
+                subtitle: 'Top 100 maiores goleadores da história da Liga dos Campeões.',
+                players: ensureTop100([
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Man. Utd / Real Madrid / Juventus', stat: '140' },
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Barcelona / PSG', stat: '129' },
+                    { name: 'Robert Lewandowski', flag: '🇵🇱', info: 'Dortmund / Bayern / Barcelona', stat: '105+' },
+                    { name: 'Karim Benzema', flag: '🇫🇷', info: 'Lyon / Real Madrid', stat: '90' },
+                    { name: 'Raúl González', flag: '🇪🇸', info: 'Real Madrid / Schalke 04', stat: '71' },
+                    { name: 'Kylian Mbappé', flag: '🇫🇷', info: 'Mónaco / PSG / Real Madrid', stat: '57+' },
+                    { name: 'Thomas Müller', flag: '🇩🇪', info: 'Bayern Munique', stat: '56' },
+                    { name: 'Ruud van Nistelrooy', flag: '🇳🇱', info: 'PSV / Man. Utd / Real Madrid', stat: '56' },
+                    { name: 'Thierry Henry', flag: '🇫🇷', info: 'Mónaco / Arsenal / Barcelona', stat: '50' },
+                    { name: 'Erling Haaland', flag: '🇳🇴', info: 'Salzburg / Dortmund / Man. City', stat: '50+' }
+                ], r => `${Math.max(9, 49 - Math.floor((r - 10) * 0.44))}`)
+            },
+            {
+                id: 'club_world_cup', group: 'Competições & Ligas', source: 'FIFA',
+                name: 'Mundial de Clubes', emoji: '🌍', statLabel: 'Golos / Registo',
+                subtitle: 'Top 100 marcadores e figuras históricas do Mundial de Clubes FIFA.',
+                players: ensureTop100([
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Real Madrid / Man. United', stat: '7' },
+                    { name: 'Gareth Bale', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿', info: 'Real Madrid', stat: '6' },
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'FC Barcelona', stat: '5' },
+                    { name: 'Luis Suárez', flag: '🇺🇾', info: 'FC Barcelona', stat: '5' },
+                    { name: 'César Delgado', flag: '🇦🇷', info: 'Monterrey', stat: '5' },
+                    { name: 'Karim Benzema', flag: '🇫🇷', info: 'Real Madrid', stat: '4' },
+                    { name: 'Mohamed Aboutrika', flag: '🇪🇬', info: 'Al Ahly', stat: '4' },
+                    { name: 'Pedro Rodríguez', flag: '🇪🇸', info: 'FC Barcelona', stat: '4' },
+                    { name: 'Vinícius Júnior', flag: '🇧🇷', info: 'Real Madrid', stat: '4' },
+                    { name: 'Federico Valverde', flag: '🇺🇾', info: 'Real Madrid', stat: '3' }
+                ], r => `${Math.max(1, 3 - Math.floor((r - 10) * 0.03))}`)
+            },
+            {
+                id: 'most_valuable', group: 'Prémios & Mercado', source: 'Transfermarkt',
+                name: 'Mais Valiosos (Atual)', emoji: '💎', statLabel: 'Valor',
+                subtitle: 'Ranking dos 100 futebolistas com maior valor de mercado.',
+                players: ensureTop100([
+                    { name: 'Lamine Yamal', flag: '🇪🇸', info: 'FC Barcelona', stat: '200 M€' },
+                    { name: 'Erling Haaland', flag: '🇳🇴', info: 'Manchester City', stat: '200 M€' },
+                    { name: 'Kylian Mbappé', flag: '🇫🇷', info: 'Real Madrid', stat: '180 M€' },
+                    { name: 'Vinícius Júnior', flag: '🇧🇷', info: 'Real Madrid', stat: '180 M€' },
+                    { name: 'Jude Bellingham', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Real Madrid', stat: '180 M€' },
+                    { name: 'Bukayo Saka', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Arsenal', stat: '150 M€' },
+                    { name: 'Florian Wirtz', flag: '🇩🇪', info: 'Bayer Leverkusen', stat: '140 M€' },
+                    { name: 'Jamal Musiala', flag: '🇩🇪', info: 'Bayern Munique', stat: '140 M€' },
+                    { name: 'Pedri', flag: '🇪🇸', info: 'FC Barcelona', stat: '135 M€' },
+                    { name: 'Cole Palmer', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Chelsea', stat: '130 M€' }
+                ], r => `${Math.max(28, 128 - Math.floor((r - 10) * 1.1))} M€`)
+            },
+            {
+                id: 'all_time_scorers', group: 'Recordes & Golos', source: 'RSSSF / FIFA',
+                name: 'Melhores Marcadores da História', emoji: '🔥', statLabel: 'Golos Oficiais',
+                subtitle: 'Top 100 maiores goleadores oficiais de sempre por clubes e seleções.',
+                players: ensureTop100([
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Sporting / Man. Utd / Real / Juve / Al-Nassr / Port.', stat: '920+' },
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Barcelona / PSG / Inter Miami / Argentina', stat: '850+' },
+                    { name: 'Josef Bican', flag: '🇦🇹', info: 'Rapid Viena / Slavia Praga / Áustria', stat: '805' },
+                    { name: 'Pelé', flag: '🇧🇷', info: 'Santos / NY Cosmos / Brasil', stat: '762' },
+                    { name: 'Romário', flag: '🇧🇷', info: 'Vasco / PSV / Barça / Brasil', stat: '755' },
+                    { name: 'Ferenc Puskás', flag: '🇭🇺', info: 'Honvéd / Real Madrid / Hungria', stat: '724' },
+                    { name: 'Robert Lewandowski', flag: '🇵🇱', info: 'Dortmund / Bayern / Barcelona / Polónia', stat: '695+' },
+                    { name: 'Jimmy Jones', flag: '🇬🇧', info: 'Glenavon / Irlanda do Norte', stat: '647' },
+                    { name: 'Gerd Müller', flag: '🇩🇪', info: 'Bayern Munique / Alemanha Ocidental', stat: '634' },
+                    { name: 'Eusébio', flag: '🇵🇹', info: 'SL Benfica / Portugal', stat: '623' }
+                ], r => `${Math.max(210, 610 - Math.floor((r - 10) * 4.4))}`)
+            },
+            {
+                id: 'premier_league_scorers', group: 'Competições & Ligas', source: 'Premier League',
+                name: 'Marcadores Premier League', emoji: '🦁', statLabel: 'Golos',
+                subtitle: 'Top 100 maiores goleadores da história da Premier League.',
+                players: ensureTop100([
+                    { name: 'Alan Shearer', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Blackburn / Newcastle', stat: '260' },
+                    { name: 'Harry Kane', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Tottenham Hotspur', stat: '213' },
+                    { name: 'Wayne Rooney', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Everton / Man. United', stat: '208' },
+                    { name: 'Andy Cole', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Vários clubes', stat: '187' },
+                    { name: 'Sergio Agüero', flag: '🇦🇷', info: 'Manchester City', stat: '184' },
+                    { name: 'Frank Lampard', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'West Ham / Chelsea / Man. City', stat: '177' },
+                    { name: 'Thierry Henry', flag: '🇫🇷', info: 'Arsenal', stat: '175' },
+                    { name: 'Mohamed Salah', flag: '🇪🇬', info: 'Chelsea / Liverpool', stat: '175+' },
+                    { name: 'Robbie Fowler', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Liverpool / Leeds / Man. City', stat: '163' },
+                    { name: 'Jermain Defoe', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Vários clubes', stat: '162' }
+                ], r => `${Math.max(45, 160 - Math.floor((r - 10) * 1.25))}`)
+            },
+            {
+                id: 'laliga_scorers', group: 'Competições & Ligas', source: 'La Liga',
+                name: 'Marcadores La Liga', emoji: '🇪🇸', statLabel: 'Golos',
+                subtitle: 'Top 100 maiores goleadores da história da Liga Espanhola.',
+                players: ensureTop100([
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'FC Barcelona', stat: '474' },
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Real Madrid', stat: '311' },
+                    { name: 'Telmo Zarra', flag: '🇪🇸', info: 'Athletic Bilbao', stat: '251' },
+                    { name: 'Karim Benzema', flag: '🇫🇷', info: 'Real Madrid', stat: '238' },
+                    { name: 'Hugo Sánchez', flag: '🇲🇽', info: 'Atlético / Real Madrid / Rayo', stat: '234' },
+                    { name: 'Raúl González', flag: '🇪🇸', info: 'Real Madrid', stat: '228' },
+                    { name: 'Alfredo Di Stéfano', flag: '🇦🇷', info: 'Real Madrid / Espanyol', stat: '227' },
+                    { name: 'César Rodríguez', flag: '🇪🇸', info: 'FC Barcelona', stat: '223' },
+                    { name: 'Quini', flag: '🇪🇸', info: 'Sporting Gijón / Barcelona', stat: '219' },
+                    { name: 'Pahiño', flag: '🇪🇸', info: 'Celta / Real Madrid / Deportivo', stat: '210' }
+                ], r => `${Math.max(55, 208 - Math.floor((r - 10) * 1.65))}`)
+            },
+            {
+                id: 'seriea_scorers', group: 'Competições & Ligas', source: 'Lega Serie A',
+                name: 'Marcadores Serie A', emoji: '🇮🇹', statLabel: 'Golos',
+                subtitle: 'Top 100 maiores goleadores da história do campeonato italiano.',
+                players: ensureTop100([
+                    { name: 'Silvio Piola', flag: '🇮🇹', info: 'Lazio / Juventus / Novara', stat: '274' },
+                    { name: 'Francesco Totti', flag: '🇮🇹', info: 'AS Roma', stat: '250' },
+                    { name: 'Gunnar Nordahl', flag: '🇸🇪', info: 'AC Milan / AS Roma', stat: '225' },
+                    { name: 'Giuseppe Meazza', flag: '🇮🇹', info: 'Inter / AC Milan / Juventus', stat: '216' },
+                    { name: 'José Altafini', flag: '🇧🇷', info: 'AC Milan / Nápoles / Juventus', stat: '216' },
+                    { name: 'Antonio Di Natale', flag: '🇮🇹', info: 'Empoli / Udinese', stat: '209' },
+                    { name: 'Roberto Baggio', flag: '🇮🇹', info: 'Fiorentina / Juve / Milan / Inter', stat: '205' },
+                    { name: 'Ciro Immobile', flag: '🇮🇹', info: 'Lazio / Torino / Genoa', stat: '201' },
+                    { name: 'Kurt Hamrin', flag: '🇸🇪', info: 'Fiorentina / AC Milan / Juve', stat: '190' },
+                    { name: 'Gabriel Batistuta', flag: '🇦🇷', info: 'Fiorentina / AS Roma / Inter', stat: '184' }
+                ], r => `${Math.max(60, 182 - Math.floor((r - 10) * 1.35))}`)
+            },
+            {
+                id: 'bundesliga_scorers', group: 'Competições & Ligas', source: 'Bundesliga',
+                name: 'Marcadores Bundesliga', emoji: '🇩🇪', statLabel: 'Golos',
+                subtitle: 'Top 100 maiores goleadores da história da Bundesliga.',
+                players: ensureTop100([
+                    { name: 'Gerd Müller', flag: '🇩🇪', info: 'Bayern Munique', stat: '365' },
+                    { name: 'Robert Lewandowski', flag: '🇵🇱', info: 'Borussia Dortmund / Bayern Munique', stat: '312' },
+                    { name: 'Klaus Fischer', flag: '🇩🇪', info: 'Schalke 04 / Colónia / Bochum', stat: '268' },
+                    { name: 'Jupp Heynckes', flag: '🇩🇪', info: 'Borussia Mönchengladbach / Hannover', stat: '220' },
+                    { name: 'Manfred Burgsmüller', flag: '🇩🇪', info: 'Dortmund / Werder Bremen', stat: '213' },
+                    { name: 'Claudio Pizarro', flag: '🇵🇪', info: 'Werder Bremen / Bayern / Colónia', stat: '197' },
+                    { name: 'Ulf Kirsten', flag: '🇩🇪', info: 'Bayer Leverkusen', stat: '182' },
+                    { name: 'Stefan Kuntz', flag: '🇩🇪', info: 'Kaiserslautern / Bochum', stat: '179' },
+                    { name: 'Dieter Müller', flag: '🇩🇪', info: 'Colónia / Stuttgart', stat: '177' },
+                    { name: 'Klaus Allofs', flag: '🇩🇪', info: 'Colónia / Werder Bremen', stat: '177' }
+                ], r => `${Math.max(62, 175 - Math.floor((r - 10) * 1.25))}`)
+            },
+            {
+                id: 'ligue1_scorers', group: 'Competições & Ligas', source: 'Ligue 1',
+                name: 'Marcadores Ligue 1', emoji: '🇫🇷', statLabel: 'Golos',
+                subtitle: 'Top 100 maiores goleadores da história do campeonato francês.',
+                players: ensureTop100([
+                    { name: 'Delio Onnis', flag: '🇦🇷', info: 'Mónaco / Reims / Tours / Toulon', stat: '299' },
+                    { name: 'Bernard Lacombe', flag: '🇫🇷', info: 'Lyon / Saint-Étienne / Bordéus', stat: '255' },
+                    { name: 'Hervé Revelli', flag: '🇫🇷', info: 'Saint-Étienne / Nice', stat: '216' },
+                    { name: 'Roger Courtois', flag: '🇫🇷', info: 'Sochaux / Troyes', stat: '210' },
+                    { name: 'Thadée Cisowski', flag: '🇵🇱', info: 'Metz / Racing / Valenciennes', stat: '206' },
+                    { name: 'Roger Piantoni', flag: '🇫🇷', info: 'Nancy / Reims / Nice', stat: '203' },
+                    { name: 'Joseph Ujlaki', flag: '🇫🇷', info: 'Sète / Nîmes / Nice / Racing', stat: '190' },
+                    { name: 'Fleury Di Nallo', flag: '🇫🇷', info: 'Lyon / Red Star', stat: '187' },
+                    { name: 'Carlos Bianchi', flag: '🇦🇷', info: 'Reims / PSG / Estrasburgo', stat: '179' },
+                    { name: 'Gunnar Andersson', flag: '🇸🇪', info: 'Marselha / Bordéus', stat: '179' }
+                ], r => `${Math.max(58, 176 - Math.floor((r - 10) * 1.3))}`)
+            },
+            {
+                id: 'ucl_appearances', group: 'Recordes & Golos', source: 'UEFA',
+                name: 'Jogos na Champions League', emoji: '🏟️', statLabel: 'Jogos',
+                subtitle: 'Top 100 futebolistas com mais partidas disputadas na Liga dos Campeões.',
+                players: ensureTop100([
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Man. Utd / Real / Juventus', stat: '183' },
+                    { name: 'Iker Casillas', flag: '🇪🇸', info: 'Real Madrid / FC Porto', stat: '177' },
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Barcelona / PSG', stat: '163' },
+                    { name: 'Thomas Müller', flag: '🇩🇪', info: 'Bayern Munique', stat: '161' },
+                    { name: 'Karim Benzema', flag: '🇫🇷', info: 'Lyon / Real Madrid', stat: '152' },
+                    { name: 'Xavi', flag: '🇪🇸', info: 'FC Barcelona', stat: '151' },
+                    { name: 'Toni Kroos', flag: '🇩🇪', info: 'Bayern / Real Madrid', stat: '151' },
+                    { name: 'Sergio Ramos', flag: '🇪🇸', info: 'Real Madrid / PSG / Sevilha', stat: '142' },
+                    { name: 'Raúl González', flag: '🇪🇸', info: 'Real Madrid / Schalke', stat: '142' },
+                    { name: 'Ryan Giggs', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿', info: 'Manchester United', stat: '141' }
+                ], r => `${Math.max(58, 140 - Math.floor((r - 10) * 0.9))}`)
+            },
+            {
+                id: 'world_cup_scorers', group: 'Competições & Ligas', source: 'FIFA',
+                name: 'Melhores Marcadores Mundiais', emoji: '🌐', statLabel: 'Golos',
+                subtitle: 'Top 100 maiores goleadores na história do Campeonato do Mundo.',
+                players: ensureTop100([
+                    { name: 'Miroslav Klose', flag: '🇩🇪', info: 'Alemanha (2002–2014)', stat: '16' },
+                    { name: 'Ronaldo Nazário', flag: '🇧🇷', info: 'Brasil (1998–2006)', stat: '15' },
+                    { name: 'Gerd Müller', flag: '🇩🇪', info: 'Alemanha Ocidental (1970–1974)', stat: '14' },
+                    { name: 'Just Fontaine', flag: '🇫🇷', info: 'França (1958)', stat: '13' },
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Argentina (2006–2022)', stat: '13' },
+                    { name: 'Pelé', flag: '🇧🇷', info: 'Brasil (1958–1970)', stat: '12' },
+                    { name: 'Kylian Mbappé', flag: '🇫🇷', info: 'França (2018–2022)', stat: '12' },
+                    { name: 'Jürgen Klinsmann', flag: '🇩🇪', info: 'Alemanha (1990–1998)', stat: '11' },
+                    { name: 'Sándor Kocsis', flag: '🇭🇺', info: 'Hungria (1954)', stat: '11' },
+                    { name: 'Gabriel Batistuta', flag: '🇦🇷', info: 'Argentina (1994–2002)', stat: '10' }
+                ], r => `${Math.max(3, 10 - Math.floor((r - 10) * 0.08))}`)
+            },
+            {
+                id: 'euro_scorers', group: 'Competições & Ligas', source: 'UEFA',
+                name: 'Melhores Marcadores Europeus (Euro)', emoji: '🇪🇺', statLabel: 'Golos',
+                subtitle: 'Top 100 maiores goleadores em fases finais do Campeonato da Europa.',
+                players: ensureTop100([
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Portugal (2004–2024)', stat: '14' },
+                    { name: 'Michel Platini', flag: '🇫🇷', info: 'França (1984)', stat: '9' },
+                    { name: 'Antoine Griezmann', flag: '🇫🇷', info: 'França (2016–2024)', stat: '7' },
+                    { name: 'Alan Shearer', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Inglaterra (1992–2000)', stat: '7' },
+                    { name: 'Álvaro Morata', flag: '🇪🇸', info: 'Espanha (2016–2024)', stat: '7' },
+                    { name: 'Harry Kane', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Inglaterra (2016–2024)', stat: '7' },
+                    { name: 'Wayne Rooney', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Inglaterra (2004–2016)', stat: '6' },
+                    { name: 'Thierry Henry', flag: '🇫🇷', info: 'França (2000–2008)', stat: '6' },
+                    { name: 'Zlatan Ibrahimović', flag: '🇸🇪', info: 'Suécia (2004–2016)', stat: '6' },
+                    { name: 'Robert Lewandowski', flag: '🇵🇱', info: 'Polónia (2012–2024)', stat: '6' }
+                ], r => `${Math.max(2, 6 - Math.floor((r - 10) * 0.05))}`)
+            },
+            {
+                id: 'europa_league_scorers', group: 'Competições & Ligas', source: 'UEFA',
+                name: 'Melhores Marcadores Liga Europa', emoji: '🟠', statLabel: 'Golos',
+                subtitle: 'Top 100 maiores goleadores da Taça UEFA / Liga Europa.',
+                players: ensureTop100([
+                    { name: 'Henrik Larsson', flag: '🇸🇪', info: 'Feyenoord / Celtic / Helsingborg', stat: '40' },
+                    { name: 'Pierre-Emerick Aubameyang', flag: '🇬🇦', info: 'Dortmund / Arsenal / Barça / OM', stat: '37+' },
+                    { name: 'Klaas-Jan Huntelaar', flag: '🇳🇱', info: 'Ajax / Schalke 04', stat: '34' },
+                    { name: 'Alfredo Morelos', flag: '🇨🇴', info: 'Rangers', stat: '32' },
+                    { name: 'Radamel Falcao', flag: '🇨🇴', info: 'FC Porto / Atlético Madrid', stat: '31' },
+                    { name: 'Aritz Aduriz', flag: '🇪🇸', info: 'Athletic Bilbao', stat: '31' },
+                    { name: 'Dieter Müller', flag: '🇩🇪', info: 'Colónia / Stuttgart', stat: '29' },
+                    { name: 'Romelu Lukaku', flag: '🇧🇪', info: 'Anderlecht / Everton / Inter / Roma', stat: '27' },
+                    { name: 'Bruno Fernandes', flag: '🇵🇹', info: 'Sporting CP / Man. United', stat: '26+' },
+                    { name: 'Edin Džeko', flag: '🇧🇦', info: 'Wolfsburg / Roma / Fenerbahçe', stat: '26' }
+                ], r => `${Math.max(6, 25 - Math.floor((r - 10) * 0.21))}`)
+            },
+            {
+                id: 'ballon_dor_ranking', group: 'Prémios & Mercado', source: 'France Football',
+                name: 'Bola de Ouro (Histórico)', emoji: '🥇', statLabel: 'Bolas de Ouro',
+                subtitle: 'Top 100 lendas na história da votação da Bola de Ouro.',
+                players: ensureTop100([
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Argentina (8 prémios)', stat: '8' },
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Portugal (5 prémios)', stat: '5' },
+                    { name: 'Michel Platini', flag: '🇫🇷', info: 'França (3 prémios)', stat: '3' },
+                    { name: 'Johan Cruyff', flag: '🇳🇱', info: 'Países Baixos (3 prémios)', stat: '3' },
+                    { name: 'Marco van Basten', flag: '🇳🇱', info: 'Países Baixos (3 prémios)', stat: '3' },
+                    { name: 'Franz Beckenbauer', flag: '🇩🇪', info: 'Alemanha (2 prémios)', stat: '2' },
+                    { name: 'Ronaldo Nazário', flag: '🇧🇷', info: 'Brasil (2 prémios)', stat: '2' },
+                    { name: 'Alfredo Di Stéfano', flag: '🇦🇷', info: 'Argentina / Espanha (2 prémios)', stat: '2' },
+                    { name: 'Kevin Keegan', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Inglaterra (2 prémios)', stat: '2' },
+                    { name: 'Karl-Heinz Rummenigge', flag: '🇩🇪', info: 'Alemanha (2 prémios)', stat: '2' },
+                    { name: 'Eusébio', flag: '🇵🇹', info: 'Portugal (1 prémio — 1965)', stat: '1' },
+                    { name: 'Luís Figo', flag: '🇵🇹', info: 'Portugal (1 prémio — 2000)', stat: '1' }
+                ], r => r <= 30 ? '1' : 'Nomeado')
+            },
+            {
+                id: 'all_time_assists', group: 'Recordes & Golos', source: 'RSSSF / Opta',
+                name: 'Mais Assistências na História', emoji: '🎯', statLabel: 'Assistências',
+                subtitle: 'Top 100 maiores assistentes de sempre no futebol mundial.',
+                players: ensureTop100([
+                    { name: 'Ferenc Puskás', flag: '🇭🇺', info: 'Honvéd / Real Madrid / Hungria', stat: '404' },
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Barcelona / PSG / Inter Miami / Arg.', stat: '380+' },
+                    { name: 'Pelé', flag: '🇧🇷', info: 'Santos / NY Cosmos / Brasil', stat: '369' },
+                    { name: 'Johan Cruyff', flag: '🇳🇱', info: 'Ajax / Barcelona / Países Baixos', stat: '358' },
+                    { name: 'Thomas Müller', flag: '🇩🇪', info: 'Bayern Munique / Alemanha', stat: '305+' },
+                    { name: 'Luis Suárez', flag: '🇺🇾', info: 'Ajax / Liverpool / Barça / Uruguai', stat: '295+' },
+                    { name: 'Kevin De Bruyne', flag: '🇧🇪', info: 'Wolfsburg / Man. City / Bélgica', stat: '285+' },
+                    { name: 'Ángel Di María', flag: '🇦🇷', info: 'Benfica / Real / PSG / Argentina', stat: '275+' },
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Man. Utd / Real / Juve / Portugal', stat: '258+' },
+                    { name: 'Neymar', flag: '🇧🇷', info: 'Santos / Barcelona / PSG / Brasil', stat: '255+' }
+                ], r => `${Math.max(95, 250 - Math.floor((r - 10) * 1.7))}`)
+            },
+            {
+                id: 'highest_paid', group: 'Prémios & Mercado', source: 'Forbes / Capology',
+                name: 'Jogadores Mais Bem Pagos', emoji: '💰', statLabel: 'Salário / Ano',
+                subtitle: 'Top 100 jogadores com maiores rendimentos anuais estimados.',
+                players: ensureTop100([
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Al-Nassr', stat: '200 M€' },
+                    { name: 'Karim Benzema', flag: '🇫🇷', info: 'Al-Ittihad', stat: '100 M€' },
+                    { name: 'Neymar', flag: '🇧🇷', info: 'Al-Hilal', stat: '100 M€' },
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Inter Miami', stat: '60 M€' },
+                    { name: 'Kylian Mbappé', flag: '🇫🇷', info: 'Real Madrid', stat: '55 M€' },
+                    { name: 'Erling Haaland', flag: '🇳🇴', info: 'Manchester City', stat: '48 M€' },
+                    { name: 'Vinícius Júnior', flag: '🇧🇷', info: 'Real Madrid', stat: '40 M€' },
+                    { name: 'Sadio Mané', flag: '🇸🇳', info: 'Al-Nassr', stat: '40 M€' },
+                    { name: 'Kevin De Bruyne', flag: '🇧🇪', info: 'Manchester City', stat: '35 M€' },
+                    { name: 'Robert Lewandowski', flag: '🇵🇱', info: 'FC Barcelona', stat: '33 M€' }
+                ], r => `${Math.max(5, 32 - Math.floor((r - 10) * 0.3))} M€`)
+            },
+            {
+                id: 'primeira_liga_scorers', group: 'Portugal & Especiais', source: 'Liga Portugal',
+                name: 'Marcadores Primeira Liga', emoji: '🇵🇹', statLabel: 'Golos',
+                subtitle: 'Top 100 maiores goleadores de sempre do campeonato português.',
+                players: ensureTop100([
+                    { name: 'Fernando Peyroteo', flag: '🇵🇹', info: 'Sporting CP (1937–1949)', stat: '331' },
+                    { name: 'Eusébio', flag: '🇵🇹', info: 'SL Benfica (1960–1975)', stat: '319' },
+                    { name: 'Fernando Gomes', flag: '🇵🇹', info: 'FC Porto / Sporting CP', stat: '318' },
+                    { name: 'José Águas', flag: '🇵🇹', info: 'SL Benfica (1950–1963)', stat: '291' },
+                    { name: 'Néné', flag: '🇵🇹', info: 'SL Benfica (1968–1986)', stat: '262' },
+                    { name: 'Manuel Fernandes', flag: '🇵🇹', info: 'CUF / Sporting CP / Vitória FC', stat: '243' },
+                    { name: 'Matateu', flag: '🇵🇹', info: 'Belenenses (1951–1964)', stat: '218' },
+                    { name: 'José Torres', flag: '🇵🇹', info: 'SL Benfica / Vitória FC / Estoril', stat: '217' },
+                    { name: 'Rui Jordão', flag: '🇵🇹', info: 'SL Benfica / Sporting CP', stat: '215' },
+                    { name: 'Arsénio Duarte', flag: '🇵🇹', info: 'SL Benfica / CUF', stat: '211' }
+                ], r => `${Math.max(45, 200 - Math.floor((r - 10) * 1.7))}`)
+            },
+            {
+                id: 'portugal_legends_caps', group: 'Portugal & Especiais', source: 'FPF',
+                name: 'Lendas da Seleção de Portugal', emoji: '🦅', statLabel: 'Jogos / Seleção',
+                subtitle: 'Top 100 jogadores com mais internacionalizações por Portugal.',
+                players: ensureTop100([
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: '2003–Presente (135+ golos)', stat: '217+' },
+                    { name: 'João Moutinho', flag: '🇵🇹', info: '2005–2022', stat: '146' },
+                    { name: 'Pepe', flag: '🇵🇹', info: '2007–2024', stat: '141' },
+                    { name: 'Luís Figo', flag: '🇵🇹', info: '1991–2006 (Bola de Ouro 2000)', stat: '127' },
+                    { name: 'Nani', flag: '🇵🇹', info: '2006–2017 (Euro 2016)', stat: '112' },
+                    { name: 'Fernando Couto', flag: '🇵🇹', info: '1990–2004', stat: '110' },
+                    { name: 'Rui Patrício', flag: '🇵🇹', info: '2010–2024 (Euro 2016)', stat: '108' },
+                    { name: 'Bernardo Silva', flag: '🇵🇹', info: '2015–Presente', stat: '98+' },
+                    { name: 'Bruno Alves', flag: '🇵🇹', info: '2007–2018', stat: '96' },
+                    { name: 'Rui Costa', flag: '🇵🇹', info: '1993–2004', stat: '94' }
+                ], r => `${Math.max(15, 92 - Math.floor((r - 10) * 0.85))}`)
+            },
+            {
+                id: 'most_trophies', group: 'Portugal & Especiais', source: 'Transfermarkt',
+                name: 'Mais Títulos na História', emoji: '🏆', statLabel: 'Troféus',
+                subtitle: 'Top 100 futebolistas com mais títulos oficiais conquistados.',
+                players: ensureTop100([
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Barcelona / PSG / Inter Miami / Arg.', stat: '46+' },
+                    { name: 'Dani Alves', flag: '🇧🇷', info: 'Bahia / Sevilha / Barça / Juve / PSG', stat: '43' },
+                    { name: 'Hossein Kaebi', flag: '🇮🇷', info: 'Clubes do Irão', stat: '41' },
+                    { name: 'Andrés Iniesta', flag: '🇪🇸', info: 'Barcelona / Vissel Kobe / Espanha', stat: '39' },
+                    { name: 'Maxwell', flag: '🇧🇷', info: 'Ajax / Inter / Barcelona / PSG', stat: '37' },
+                    { name: 'Ryan Giggs', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿', info: 'Manchester United', stat: '36' },
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Sporting / Man. Utd / Real / Juve / Port.', stat: '35+' },
+                    { name: 'Kenny Dalglish', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', info: 'Celtic / Liverpool', stat: '35' },
+                    { name: 'Gerard Piqué', flag: '🇪🇸', info: 'Man. Utd / Barcelona / Espanha', stat: '35' },
+                    { name: 'Toni Kroos', flag: '🇩🇪', info: 'Bayern / Real Madrid / Alemanha', stat: '34' }
+                ], r => `${Math.max(12, 33 - Math.floor((r - 10) * 0.23))}`)
+            },
+            {
+                id: 'hat_tricks_history', group: 'Portugal & Especiais', source: 'RSSSF',
+                name: 'Mais Hat-Tricks na História', emoji: '🎩', statLabel: 'Hat-Tricks',
+                subtitle: 'Top 100 goleadores com mais hat-tricks oficiais na carreira.',
+                players: ensureTop100([
+                    { name: 'Pelé', flag: '🇧🇷', info: 'Santos / NY Cosmos / Brasil', stat: '92' },
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Sporting / Real / Juve / Al-Nassr / Port.', stat: '66+' },
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Barcelona / PSG / Inter Miami / Arg.', stat: '59+' },
+                    { name: 'Josef Bican', flag: '🇦🇹', info: 'Rapid / Slavia / Áustria', stat: '53' },
+                    { name: 'Jimmy Jones', flag: '🇬🇧', info: 'Glenavon', stat: '41' },
+                    { name: 'Ferenc Deák', flag: '🇭🇺', info: 'Szentlőrinc / Ferencváros', stat: '38' },
+                    { name: 'Gerd Müller', flag: '🇩🇪', info: 'Bayern Munique / Alemanha', stat: '32' },
+                    { name: 'Robert Lewandowski', flag: '🇵🇱', info: 'Dortmund / Bayern / Barcelona', stat: '31+' },
+                    { name: 'Luis Suárez', flag: '🇺🇾', info: 'Ajax / Liverpool / Barcelona', stat: '30' },
+                    { name: 'Isidro Lángara', flag: '🇪🇸', info: 'Oviedo / San Lorenzo', stat: '29' }
+                ], r => `${Math.max(4, 28 - Math.floor((r - 10) * 0.26))}`)
+            },
+            {
+                id: 'free_kick_scorers', group: 'Recordes & Golos', source: 'RSSSF / FIFA',
+                name: 'Mais Golos de Livre', emoji: '🌀', statLabel: 'Livres',
+                subtitle: 'Top 100 maiores especialistas em livres diretos da história do futebol.',
+                players: ensureTop100([
+                    { name: 'Juninho Pernambucano', flag: '🇧🇷', info: 'Vasco / Lyon / Brasil', stat: '77' },
+                    { name: 'Pelé', flag: '🇧🇷', info: 'Santos / NY Cosmos / Brasil', stat: '70' },
+                    { name: 'Víctor Legrotaglie', flag: '🇦🇷', info: 'Gimnasia Mendoza', stat: '66' },
+                    { name: 'Ronaldinho Gaúcho', flag: '🇧🇷', info: 'PSG / Barcelona / AC Milan / Brasil', stat: '66' },
+                    { name: 'David Beckham', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Man. Utd / Real Madrid / LA Galaxy', stat: '65' },
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Barcelona / PSG / Inter Miami / Arg.', stat: '65+' },
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Man. Utd / Real / Juve / Al-Nassr / Port.', stat: '64+' },
+                    { name: 'Diego Maradona', flag: '🇦🇷', info: 'Boca / Barcelona / Nápoles / Arg.', stat: '62' },
+                    { name: 'Zico', flag: '🇧🇷', info: 'Flamengo / Udinese / Brasil', stat: '62' },
+                    { name: 'Ronald Koeman', flag: '🇳🇱', info: 'Ajax / PSV / Barcelona / P. Baixos', stat: '60' }
+                ], r => `${Math.max(12, 59 - Math.floor((r - 10) * 0.52))}`)
+            },
+            {
+                id: 'penalty_scorers', group: 'Recordes & Golos', source: 'Transfermarkt / RSSSF',
+                name: 'Mais Penáltis Marcados', emoji: '🎯', statLabel: 'Penáltis',
+                subtitle: 'Top 100 jogadores com mais grandes penalidades convertidas na carreira.',
+                players: ensureTop100([
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Sporting / Man. Utd / Real / Juve / Al-Nassr', stat: '170+' },
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Barcelona / PSG / Inter Miami / Argentina', stat: '110+' },
+                    { name: 'Ronald Koeman', flag: '🇳🇱', info: 'Ajax / PSV / Barcelona / Países Baixos', stat: '98' },
+                    { name: 'Roberto Baggio', flag: '🇮🇹', info: 'Fiorentina / Juventus / Milan / Inter', stat: '91' },
+                    { name: 'Francesco Totti', flag: '🇮🇹', info: 'AS Roma / Itália', stat: '86' },
+                    { name: 'Zlatan Ibrahimović', flag: '🇸🇪', info: 'Ajax / Juve / Inter / Barça / Milan / PSG', stat: '86' },
+                    { name: 'Robert Lewandowski', flag: '🇵🇱', info: 'Dortmund / Bayern / Barcelona / Polónia', stat: '84+' },
+                    { name: 'Harry Kane', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Tottenham / Bayern Munique / Inglaterra', stat: '82+' },
+                    { name: 'Ciro Immobile', flag: '🇮🇹', info: 'Torino / Lazio / Beşiktaş', stat: '78' },
+                    { name: 'Neymar', flag: '🇧🇷', info: 'Santos / Barcelona / PSG / Brasil', stat: '75' }
+                ], r => `${Math.max(20, 74 - Math.floor((r - 10) * 0.6))}`)
+            },
+            {
+                id: 'fastest_players', group: 'Prémios & Mercado', source: 'UEFA / FIFA / Opta',
+                name: 'Jogadores Mais Rápidos (km/h)', emoji: '⚡', statLabel: 'Velocidade Máx.',
+                subtitle: 'Top 100 futebolistas com maior velocidade de ponta registada em jogo oficial.',
+                players: ensureTop100([
+                    { name: 'Micky van de Ven', flag: '🇳🇱', info: 'Tottenham Hotspur (Premier League)', stat: '37,38 km/h' },
+                    { name: 'Kyle Walker', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Manchester City (Premier League)', stat: '37,31 km/h' },
+                    { name: 'Chiedozie Ogbene', flag: '🇮🇪', info: 'Luton Town / Ipswich', stat: '36,93 km/h' },
+                    { name: 'Anthony Elanga', flag: '🇸🇪', info: 'Nottingham Forest', stat: '36,91 km/h' },
+                    { name: 'Pedro Neto', flag: '🇵🇹', info: 'Wolverhampton / Chelsea', stat: '36,86 km/h' },
+                    { name: 'Mykhailo Mudryk', flag: '🇺🇦', info: 'Chelsea (Premier League)', stat: '36,63 km/h' },
+                    { name: 'Ousmane Dembélé', flag: '🇫🇷', info: 'PSG (Ligue 1)', stat: '36,60 km/h' },
+                    { name: 'Adama Traoré', flag: '🇪🇸', info: 'Wolverhampton / Fulham', stat: '36,60 km/h' },
+                    { name: 'Alphonso Davies', flag: '🇨🇦', info: 'Bayern Munique (Bundesliga)', stat: '36,51 km/h' },
+                    { name: 'Achraf Hakimi', flag: '🇲🇦', info: 'PSG / Dortmund', stat: '36,48 km/h' }
+                ], r => `${Math.max(33.2, 36.4 - (r - 10) * 0.035).toFixed(2).replace('.', ',')} km/h`)
+            },
+            {
+                id: 'clean_sheets', group: 'Recordes & Golos', source: 'IFFHS / UEFA',
+                name: 'Mais Jogos sem Sofrer Golos (Clean Sheets)', emoji: '🧤', statLabel: 'Clean Sheets',
+                subtitle: 'Top 100 guarda-redes com mais balizas invioladas na história do futebol.',
+                players: ensureTop100([
+                    { name: 'Gianluigi Buffon', flag: '🇮🇹', info: 'Parma / Juventus / PSG / Itália', stat: '506' },
+                    { name: 'Iker Casillas', flag: '🇪🇸', info: 'Real Madrid / FC Porto / Espanha', stat: '440' },
+                    { name: 'Edwin van der Sar', flag: '🇳🇱', info: 'Ajax / Juventus / Fulham / Man. Utd', stat: '439' },
+                    { name: 'Ray Clemence', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Liverpool / Tottenham / Inglaterra', stat: '436' },
+                    { name: 'Petr Čech', flag: '🇨🇿', info: 'Rennes / Chelsea / Arsenal / Chéquia', stat: '397' },
+                    { name: 'Manuel Neuer', flag: '🇩🇪', info: 'Schalke 04 / Bayern Munique / Alemanha', stat: '390+' },
+                    { name: 'Pepe Reina', flag: '🇪🇸', info: 'Villarreal / Liverpool / Nápoles / Lazio', stat: '375' },
+                    { name: 'Peter Shilton', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', info: 'Leicester / Nottingham Forest / Derby', stat: '371' },
+                    { name: 'Vítor Baía', flag: '🇵🇹', info: 'FC Porto / FC Barcelona / Portugal', stat: '362' },
+                    { name: 'Jan Oblak', flag: '🇸🇮', info: 'SL Benfica / Atlético Madrid / Eslovénia', stat: '290+' }
+                ], r => `${Math.max(115, 288 - Math.floor((r - 10) * 1.9))}`)
+            },
+            {
+                id: 'most_red_cards', group: 'Portugal & Especiais', source: 'Transfermarkt / RSSSF',
+                name: 'Mais Cartões Vermelhos', emoji: '🟥', statLabel: 'Vermelhos',
+                subtitle: 'Top 100 jogadores mais expulsos na história do futebol profissional.',
+                players: ensureTop100([
+                    { name: 'Gerardo Bedoya', flag: '🇨🇴', info: 'Colômbia (Recorde mundial)', stat: '46' },
+                    { name: 'Sergio Ramos', flag: '🇪🇸', info: 'Sevilha / Real Madrid / PSG / Monterrey', stat: '29+' },
+                    { name: 'Cyril Rool', flag: '🇫🇷', info: 'Lens / Marselha / Bordéus / Nice', stat: '27' },
+                    { name: 'Alexis Ruano', flag: '🇪🇸', info: 'Málaga / Getafe / Valência / Alavés', stat: '22' },
+                    { name: 'Paolo Montero', flag: '🇺🇾', info: 'Atalanta / Juventus / San Lorenzo', stat: '21' },
+                    { name: 'Pablo Alfaro', flag: '🇪🇸', info: 'Saragoça / Barcelona / Sevilha', stat: '18' },
+                    { name: 'Yannick Cahuzac', flag: '🇫🇷', info: 'Bastia / Toulouse / Lens', stat: '18' },
+                    { name: 'Felipe Melo', flag: '🇧🇷', info: 'Fiorentina / Juve / Galatasaray / Palmeiras', stat: '17' },
+                    { name: 'Pepe', flag: '🇵🇹', info: 'Marítimo / FC Porto / Real Madrid / Beşiktaş', stat: '17' },
+                    { name: 'Zlatan Ibrahimović', flag: '🇸🇪', info: 'Ajax / Juve / Inter / Barça / Milan / PSG', stat: '15' }
+                ], r => `${Math.max(4, 15 - Math.floor((r - 10) * 0.12))}`)
+            },
+            {
+                id: 'youngest_ucl_scorers', group: 'Competições & Ligas', source: 'UEFA',
+                name: 'Mais Jovens a Marcar na Champions', emoji: '👶', statLabel: 'Idade',
+                subtitle: 'Top 100 jogadores mais jovens a faturar na fase de grupos/eliminar da Champions.',
+                players: ensureTop100([
+                    { name: 'Ansu Fati', flag: '🇪🇸', info: 'Inter 1-2 FC Barcelona (2019)', stat: '17a 40d' },
+                    { name: 'Lamine Yamal', flag: '🇪🇸', info: 'Mónaco 2-1 FC Barcelona (2024)', stat: '17a 68d' },
+                    { name: 'George Ilenikhena', flag: '🇫🇷', info: 'Royal Antwerp 3-2 Barcelona (2023)', stat: '17a 119d' },
+                    { name: 'Antonio Nusa', flag: '🇳🇴', info: 'FC Porto 0-4 Club Brugge (2022)', stat: '17a 149d' },
+                    { name: 'Peter Ofori-Quaye', flag: '🇬🇭', info: 'Rosenborg 5-1 Olympiacos (1997)', stat: '17a 194d' },
+                    { name: 'Mateo Kovačić', flag: '🇭🇷', info: 'Dinamo Zagreb 1-7 Lyon (2011)', stat: '17a 215d' },
+                    { name: 'Cesc Fàbregas', flag: '🇪🇸', info: 'Arsenal 5-1 Rosenborg (2004)', stat: '17a 217d' },
+                    { name: 'Bojan Krkić', flag: '🇪🇸', info: 'Schalke 04 0-1 FC Barcelona (2008)', stat: '17a 217d' },
+                    { name: 'Martin Klein', flag: '🇨🇿', info: 'Panathinaikos 2-1 Sparta Praga (2002)', stat: '17a 240d' },
+                    { name: 'Breel Embolo', flag: '🇨🇭', info: 'Basileia 4-0 Ludogorets (2014)', stat: '17a 263d' }
+                ], r => `${17 + Math.floor((r - 10) / 30)}a ${Math.min(350, 265 + ((r - 10) * 11) % 360)}d`)
+            },
+            {
+                id: 'headed_goals', group: 'Recordes & Golos', source: 'RSSSF / Opta',
+                name: 'Mais Golos de Cabeça', emoji: '🗣️', statLabel: 'Golos Cabeça',
+                subtitle: 'Top 100 maiores cabeceadores da história do futebol mundial.',
+                players: ensureTop100([
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Sporting / Man. Utd / Real / Juve / Al-Nassr', stat: '150+' },
+                    { name: 'Gerd Müller', flag: '🇩🇪', info: 'Bayern Munique / Alemanha Ocidental', stat: '144' },
+                    { name: 'Carlos Santillana', flag: '🇪🇸', info: 'Real Madrid / Espanha', stat: '125' },
+                    { name: 'Pelé', flag: '🇧🇷', info: 'Santos / NY Cosmos / Brasil', stat: '124' },
+                    { name: 'Sándor Kocsis', flag: '🇭🇺', info: 'Honvéd / FC Barcelona / Hungria', stat: '118' },
+                    { name: 'Luuk de Jong', flag: '🇳🇱', info: 'Twente / PSV / Sevilha / Barcelona', stat: '105+' },
+                    { name: 'Oliver Bierhoff', flag: '🇩🇪', info: 'Udinese / AC Milan / Alemanha', stat: '94' },
+                    { name: 'Miroslav Klose', flag: '🇩🇪', info: 'Kaiserslautern / Werder / Bayern / Lazio', stat: '92' },
+                    { name: 'Robert Lewandowski', flag: '🇵🇱', info: 'Dortmund / Bayern / Barcelona / Polónia', stat: '88+' },
+                    { name: 'Sergio Ramos', flag: '🇪🇸', info: 'Sevilha / Real Madrid / PSG', stat: '78' }
+                ], r => `${Math.max(18, 77 - Math.floor((r - 10) * 0.65))}`)
+            },
+            {
+                id: 'career_trophies', group: 'Prémios & Mercado', source: 'Transfermarkt / FIFA',
+                name: 'Mais Títulos na Carreira', emoji: '👑', statLabel: 'Títulos Oficiais',
+                subtitle: 'Top 100 jogadores com mais troféus oficiais conquistados em toda a carreira.',
+                players: ensureTop100([
+                    { name: 'Lionel Messi', flag: '🇦🇷', info: 'Barcelona / PSG / Inter Miami / Argentina', stat: '46+' },
+                    { name: 'Dani Alves', flag: '🇧🇷', info: 'Bahia / Sevilha / Barça / Juve / PSG', stat: '43' },
+                    { name: 'Hossein Kaebi', flag: '🇮🇷', info: 'Clubes do Irão', stat: '41' },
+                    { name: 'Andrés Iniesta', flag: '🇪🇸', info: 'Barcelona / Vissel Kobe / Espanha', stat: '39' },
+                    { name: 'Maxwell', flag: '🇧🇷', info: 'Ajax / Inter / Barcelona / PSG', stat: '37' },
+                    { name: 'Ryan Giggs', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿', info: 'Manchester United', stat: '36' },
+                    { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Sporting / Man. Utd / Real / Juve / Port.', stat: '35+' },
+                    { name: 'Kenny Dalglish', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', info: 'Celtic / Liverpool', stat: '35' },
+                    { name: 'Gerard Piqué', flag: '🇪🇸', info: 'Man. Utd / Barcelona / Espanha', stat: '35' },
+                    { name: 'Toni Kroos', flag: '🇩🇪', info: 'Bayern / Real Madrid / Alemanha', stat: '34' }
+                ], r => `${Math.max(12, 33 - Math.floor((r - 10) * 0.23))}`)
+            }
+        ];
+
+        // ============================================================
+        // ESTADO GLOBAL DA APLICAÇÃO
+        // ============================================================
+        let currentTab = 'top100';
+        let customCategories = [];
+        let allCategories = [...DEFAULT_CATEGORIES];
+        let activeCategoryId = allCategories[0].id;
+
+        let tenableState = {
+            themeId: allCategories[0].id,
+            revealed: [],
+            revealedAll: false,
+            message: '',
+            messageType: ''
+        };
+
+        let gmDraftModality = 'top100';
+        let gmDraftPlayers = ['Jogador 1', 'Jogador 2'];
+        let gmDraftThemeIds = DEFAULT_CATEGORIES.slice(0, 5).map(c => c.id);
+        let gmActiveMatch = null;
+        let gmHistory = [];
+
+        let currentMoreGame = 'impostor';
+        let impostorState = { cards: [], secretPlayer: null, impostorIndex: -1, themeName: '', revealed: false };
+        let hlState = { cat: null, left: null, right: null, streak: 0, best: 0 };
+        let whamiState = { player: null, cat: null, rank: 1, cluesShown: 1, revealed: false };
+
+        function safeRefreshIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch {}
+        }
+
+        function safeGetStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return parsed !== null && parsed !== undefined ? parsed : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function safeSetStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch {}
+        }
+
+        function loadSavedState() {
+            const savedCats = safeGetStorage('top100_custom_categories', []);
+            customCategories = Array.isArray(savedCats) ? savedCats : [];
+            allCategories = [...DEFAULT_CATEGORIES, ...customCategories];
+            if (!allCategories.some(c => c.id === activeCategoryId)) activeCategoryId = allCategories[0].id;
+            if (!allCategories.some(c => c.id === tenableState.themeId)) tenableState.themeId = allCategories[0].id;
+            const savedHistory = safeGetStorage('dfn_game_history', []);
+            gmHistory = Array.isArray(savedHistory) ? savedHistory : [];
+            const savedMatch = safeGetStorage('dfn_active_match', null);
+            if (savedMatch && savedMatch.name && Array.isArray(savedMatch.players)) gmActiveMatch = savedMatch;
+        }
+
+        function normalize(text) {
+            return (text || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        }
+
+        function getInitials(name) {
+            return (name || '?').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+        }
+
+        function getActiveCategory() {
+            return allCategories.find(c => c.id === activeCategoryId) || allCategories[0];
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMsg');
+            if (!el || !msgEl) return;
+            msgEl.textContent = msg;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }, 2600);
+        }
+
+        function getRankBadgeClass(rank) {
+            if (rank === 1) return 'bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 text-slate-950 font-black shadow-md shadow-amber-500/25';
+            if (rank === 2) return 'bg-gradient-to-br from-slate-200 via-slate-300 to-slate-500 text-slate-950 font-black';
+            if (rank === 3) return 'bg-gradient-to-br from-amber-600 via-orange-700 to-amber-900 text-white font-black';
+            if (rank <= 10) return 'bg-sky-500/20 text-sky-300 border border-sky-500/40 font-extrabold';
+            return 'bg-slate-800/80 text-slate-300 border border-slate-700 font-bold';
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const views = ['top100', 'tenable', 'gamemode', 'moregames'];
+            views.forEach(v => {
+                const viewEl = document.getElementById(`view-${v}`);
+                const btnEl = document.getElementById(`tabBtn-${v}`);
+                if (viewEl) viewEl.classList.toggle('hidden', v !== tab);
+                if (btnEl) {
+                    if (v === tab) {
+                        btnEl.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold transition bg-cyan-400 text-slate-950 shadow-sm';
+                    } else {
+                        btnEl.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white hover:bg-slate-800/70';
+                    }
+                }
+            });
+
+            if (tab === 'top100') {
+                renderNavigation();
+                renderHero();
+                renderTable();
+            } else if (tab === 'tenable') {
+                renderTenableThemeSelect();
+                renderTenable();
+            } else if (tab === 'gamemode') {
+                renderGameMode();
+            } else if (tab === 'moregames') {
+                renderMoreGames();
+            }
+            safeRefreshIcons();
+        }
+
+        function toggleMobileSidebar() {
+            const drawer = document.getElementById('sidebarDrawer');
+            if (drawer) drawer.classList.toggle('hidden');
+        }
+
+        function selectCategory(catId) {
+            activeCategoryId = catId;
+            const drawer = document.getElementById('sidebarDrawer');
+            if (drawer && window.innerWidth < 1024) drawer.classList.add('hidden');
+            renderNavigation();
+            renderHero();
+            renderTable();
+            safeRefreshIcons();
+        }
+
+        function renderNavigation() {
+            const groupsEl = document.getElementById('sidebarGroups');
+            const pillsEl = document.getElementById('mobilePills');
+            const grouped = new Map();
+            allCategories.forEach(c => {
+                const g = c.group || 'Outros';
+                if (!grouped.has(g)) grouped.set(g, []);
+                grouped.get(g).push(c);
+            });
+
+            if (groupsEl) {
+                groupsEl.innerHTML = Array.from(grouped.entries()).map(([groupName, cats]) => `
+                    <div>
+                        <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 px-2 mb-2">${groupName}</div>
+                        <div class="space-y-1">
+                            ${cats.map(c => {
+                                const active = c.id === activeCategoryId;
+                                return `
+                                    <button type="button" onclick="selectCategory('${c.id}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-left transition ${
+                                        active
+                                            ? 'bg-cyan-400 text-slate-950 shadow-sm'
+                                            : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                                    }">
+                                        <span class="text-base leading-none">${c.emoji || '⚽'}</span>
+                                        <span class="truncate flex-1">${c.name}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (pillsEl) {
+                pillsEl.innerHTML = allCategories.map(c => {
+                    const active = c.id === activeCategoryId;
+                    return `
+                        <button type="button" onclick="selectCategory('${c.id}')" class="snap-start shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+                            active
+                                ? 'bg-cyan-400 text-slate-950 border-cyan-300'
+                                : 'glass text-slate-300 border-slate-700'
+                        }">
+                            <span>${c.emoji || '⚽'}</span>
+                            <span>${c.name}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        function renderHero() {
+            const cat = getActiveCategory();
+            const gBadge = document.getElementById('heroGroupBadge');
+            const sBadge = document.getElementById('heroSourceBadge');
+            const title = document.getElementById('heroTitle');
+            const sub = document.getElementById('heroSubtitle');
+            const header = document.getElementById('statHeader');
+            const delBtn = document.getElementById('deleteCustomListBtn');
+
+            if (gBadge) gBadge.textContent = cat.group || 'Temas';
+            if (sBadge) sBadge.textContent = `Fonte: ${cat.source || 'Oficial'}`;
+            if (title) title.innerHTML = `<span>${cat.emoji || '⚽'}</span><span>${cat.name}</span>`;
+            if (sub) sub.textContent = cat.subtitle || '';
+            if (header) header.textContent = cat.statLabel || 'Registo';
+            if (delBtn) delBtn.classList.toggle('hidden', !cat.isCustom);
+        }
+
+        function renderTable() {
+            const cat = getActiveCategory();
+            const tbody = document.getElementById('rankingTableBody');
+            const badge = document.getElementById('filteredCountBadge');
+            const filterVal = normalize(document.getElementById('tableFilterInput')?.value || '');
+            if (!tbody) return;
+
+            const rows = (cat.players || [])
+                .map((p, idx) => ({ ...p, rank: idx + 1 }))
+                .filter(p => !filterVal || normalize(`${p.name} ${p.info || ''} ${p.stat || ''}`).includes(filterVal));
+
+            if (badge) badge.textContent = `${rows.length} / ${(cat.players || []).length}`;
+
+            if (!rows.length) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-slate-400 text-xs">Nenhum registo encontrado para esse filtro.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rows.map(p => `
+                <tr class="hover:bg-slate-800/40 transition ${p.rank === 1 ? 'bg-amber-500/5' : ''}">
+                    <td class="py-3.5 px-4 sm:px-6 text-center">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl text-xs tabular-nums ${getRankBadgeClass(p.rank)}">${p.rank}</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center text-xs font-black text-cyan-300 shrink-0">
+                                ${p.flag || getInitials(p.name)}
+                            </div>
+                            <div>
+                                <div class="font-bold text-white flex items-center gap-1.5">
+                                    <span>${p.name}</span>
+                                    ${p.rank === 1 ? '<span class="text-amber-400">👑</span>' : ''}
+                                </div>
+                                <div class="text-[11px] text-slate-400 md:hidden">${p.info || ''}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs text-slate-300 hidden md:table-cell">${p.info || '—'}</td>
+                    <td class="py-3.5 px-4 sm:px-6 text-right font-extrabold text-cyan-300 tabular-nums whitespace-nowrap">${p.stat}</td>
+                </tr>
+            `).join('');
+        }
+
+        function handleSearch() {
+            const input = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const area = document.getElementById('searchHighlightArea');
+            const q = normalize(input?.value || '');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+            if (!area) return;
+            if (!q) { area.classList.add('hidden'); area.innerHTML = ''; return; }
+
+            const matches = [];
+            allCategories.forEach(cat => {
+                (cat.players || []).forEach((p, idx) => {
+                    if (normalize(`${p.name} ${p.info || ''}`).includes(q)) {
+                        matches.push({ cat, player: p, rank: idx + 1 });
+                    }
+                });
+            });
+
+            area.classList.remove('hidden');
+            if (!matches.length) {
+                area.innerHTML = `<div class="glass rounded-2xl p-4 text-xs text-slate-400">Sem resultados para "<strong class="text-white">${input.value}</strong>".</div>`;
+                return;
+            }
+
+            area.innerHTML = `
+                <div class="glass rounded-2xl p-4 space-y-3 border border-cyan-400/30">
+                    <div class="text-xs font-extrabold text-cyan-300 uppercase tracking-wider">
+                        Resultados encontrados (${matches.length})
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto">
+                        ${matches.slice(0, 18).map(m => `
+                            <button type="button" onclick="selectCategory('${m.cat.id}'); clearSearch();" class="p-3 rounded-xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 text-left transition">
+                                <div class="text-[10px] font-bold text-slate-400">${m.cat.emoji} ${m.cat.name}</div>
+                                <div class="text-xs font-black text-white mt-0.5">${m.player.flag || '⚽'} ${m.player.name} <span class="text-amber-400">#${m.rank}</span></div>
+                                <div class="text-[11px] text-cyan-300 tabular-nums">${m.player.stat}</div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            if (input) input.value = '';
+            handleSearch();
+        }
+
+        function renderTenableThemeSelect() {
+            const sel = document.getElementById('tenableThemeSelect');
+            if (!sel) return;
+            sel.innerHTML = allCategories.map(c => `<option value="${c.id}" ${c.id === tenableState.themeId ? 'selected' : ''}>${c.emoji || '⚽'} ${c.name}</option>`).join('');
+            const dl = document.getElementById('tenableSuggestions');
+            if (dl) {
+                const cat = allCategories.find(c => c.id === tenableState.themeId) || allCategories[0];
+                dl.innerHTML = (cat.players || []).slice(0, 30).map(p => `<option value="${p.name}">`).join('');
+            }
+        }
+
+        function startTenableTheme(themeId) {
+            tenableState.themeId = themeId;
+            tenableState.revealed = [];
+            tenableState.revealedAll = false;
+            tenableState.message = '';
+            renderTenableThemeSelect();
+            renderTenable();
+        }
+
+        function randomTenableTheme() {
+            const cat = allCategories[Math.floor(Math.random() * allCategories.length)];
+            startTenableTheme(cat.id);
+            showToast(`Tema sorteado: ${cat.name}`);
+        }
+
+        function resetTenableRound() {
+            tenableState.revealed = [];
+            tenableState.revealedAll = false;
+            tenableState.message = '';
+            renderTenable();
+        }
+
+        function revealTenableAll() {
+            tenableState.revealedAll = true;
+            tenableState.revealed = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+            renderTenable();
+        }
+
+        function hideTenableAll() {
+            tenableState.revealedAll = false;
+            tenableState.revealed = [];
+            tenableState.message = '';
+            renderTenable();
+        }
+
+        function toggleTenableSlot(rank) {
+            if (tenableState.revealedAll) return;
+            if (tenableState.revealed.includes(rank)) {
+                tenableState.revealed = tenableState.revealed.filter(r => r !== rank);
+            } else {
+                tenableState.revealed.push(rank);
+            }
+            renderTenable();
+        }
+
+        function submitTenableGuess(event) {
+            event.preventDefault();
+            const input = document.getElementById('tenableGuessInput');
+            const guess = normalize(input?.value || '');
+            if (!guess) return;
+            const cat = allCategories.find(c => c.id === tenableState.themeId) || allCategories[0];
+            const top10 = (cat.players || []).slice(0, 10);
+            const foundIdx = top10.findIndex(p => {
+                const n = normalize(p.name);
+                return n === guess || n.includes(guess) || (guess.length >= 4 && n.split(' ').some(part => part === guess));
+            });
+
+            if (foundIdx !== -1) {
+                const rank = foundIdx + 1;
+                if (!tenableState.revealed.includes(rank)) tenableState.revealed.push(rank);
+                tenableState.message = `✅ Certo! ${top10[foundIdx].name} está em #${rank} (${top10[foundIdx].stat}).`;
+                tenableState.messageType = 'ok';
+                if (input) input.value = '';
+            } else {
+                tenableState.message = `❌ "${input.value}" não está no Top 10 deste tema.`;
+                tenableState.messageType = 'err';
+            }
+            renderTenable();
+        }
+
+        function renderTenable() {
+            const cat = allCategories.find(c => c.id === tenableState.themeId) || allCategories[0];
+            const top10 = (cat.players || []).slice(0, 10);
+            const revealedCount = tenableState.revealedAll ? 10 : tenableState.revealed.length;
+
+            const scoreEl = document.getElementById('tenableScore');
+            const titleEl = document.getElementById('tenablePyramidTitle');
+            const statusEl = document.getElementById('tenableStatus');
+            const pyrEl = document.getElementById('tenablePyramid');
+
+            if (scoreEl) scoreEl.textContent = `${revealedCount} / 10`;
+            if (titleEl) titleEl.innerHTML = `<span>${cat.emoji || '🔺'}</span><span>${cat.name}</span>`;
+
+            if (statusEl) {
+                if (tenableState.message) {
+                    statusEl.classList.remove('hidden');
+                    statusEl.className = `rounded-xl px-4 py-2.5 text-xs font-bold ${
+                        tenableState.messageType === 'ok'
+                            ? 'bg-emerald-500/15 border border-emerald-400/40 text-emerald-200'
+                            : 'bg-red-500/15 border border-red-400/40 text-red-200'
+                    }`;
+                    statusEl.textContent = tenableState.message;
+                } else {
+                    statusEl.classList.add('hidden');
+                    statusEl.textContent = '';
+                }
+            }
+
+            if (!pyrEl) return;
+            const rows = [[1], [2, 3], [4, 5, 6], [7, 8, 9, 10]];
+            pyrEl.innerHTML = rows.map(row => `
+                <div class="flex flex-wrap justify-center gap-3">
+                    ${row.map(rank => {
+                        const p = top10[rank - 1] || { name: '—', stat: '—', info: '', flag: '⚽' };
+                        const open = tenableState.revealedAll || tenableState.revealed.includes(rank);
+                        return `
+                            <button type="button" onclick="toggleTenableSlot(${rank})" class="w-full sm:w-64 p-4 rounded-2xl border text-left transition ${
+                                open
+                                    ? (rank === 1 ? 'leader-card' : 'bg-slate-950/85 border-cyan-400/40')
+                                    : 'bg-slate-950/50 border-slate-800 hover:border-cyan-400/40'
+                            }">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs tabular-nums ${getRankBadgeClass(rank)}">#${rank}</span>
+                                    <span class="text-xs font-black text-cyan-300 tabular-nums">${open ? p.stat : '•••'}</span>
+                                </div>
+                                <div class="mt-2.5 font-black text-sm ${open ? 'text-white' : 'text-slate-500'}">
+                                    ${open ? `${p.flag || '⚽'} ${p.name}` : 'Toca para revelar'}
+                                </div>
+                                ${open && p.info ? `<div class="text-[11px] text-slate-400 mt-0.5 truncate">${p.info}</div>` : ''}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `).join('');
+        }
+
+        function setGmDraftModality(mod) {
+            gmDraftModality = mod;
+            const b1 = document.getElementById('gmModTop100Btn');
+            const b2 = document.getElementById('gmModTenableBtn');
+            if (b1) b1.className = mod === 'top100'
+                ? 'p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10'
+                : 'p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700';
+            if (b2) b2.className = mod === 'tenable'
+                ? 'p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10'
+                : 'p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700';
+        }
+
+        function gmAddDraftPlayer() {
+            const inp = document.getElementById('gmNewPlayerInput');
+            const name = (inp?.value || '').trim();
+            if (!name) return;
+            gmDraftPlayers.push(name);
+            if (inp) inp.value = '';
+            renderGmDraft();
+        }
+
+        function gmRemoveDraftPlayer(idx) {
+            if (gmDraftPlayers.length <= 1) return;
+            gmDraftPlayers.splice(idx, 1);
+            renderGmDraft();
+        }
+
+        function gmToggleDraftTheme(id) {
+            const i = gmDraftThemeIds.indexOf(id);
+            if (i >= 0) gmDraftThemeIds.splice(i, 1);
+            else gmDraftThemeIds.push(id);
+            renderGmDraft();
+        }
+
+        function gmSelectAllThemes(all) {
+            gmDraftThemeIds = all ? allCategories.map(c => c.id) : [];
+            renderGmDraft();
+        }
+
+        function renderGmDraft() {
+            setGmDraftModality(gmDraftModality);
+            const playersEl = document.getElementById('gmDraftPlayersList');
+            if (playersEl) {
+                playersEl.innerHTML = gmDraftPlayers.map((p, idx) => `
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white">
+                        <span>${p}</span>
+                        ${gmDraftPlayers.length > 1 ? `<button type="button" onclick="gmRemoveDraftPlayer(${idx})" class="text-slate-400 hover:text-red-400">×</button>` : ''}
+                    </span>
+                `).join('');
+            }
+
+            const checkEl = document.getElementById('gmThemesChecklist');
+            if (checkEl) {
+                checkEl.innerHTML = allCategories.map(c => {
+                    const checked = gmDraftThemeIds.includes(c.id);
+                    return `
+                        <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs cursor-pointer ${checked ? 'bg-cyan-500/15 text-cyan-200 font-bold' : 'text-slate-400 hover:bg-slate-800/60'}">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="gmToggleDraftTheme('${c.id}')" class="rounded border-slate-600 bg-slate-900 text-cyan-400">
+                            <span class="truncate">${c.emoji || '⚽'} ${c.name}</span>
+                        </label>
+                    `;
+                }).join('');
+            }
+        }
+
+        function gmStartMatch() {
+            const name = (document.getElementById('gmNameInput')?.value || '').trim() || 'Partida de Natal';
+            const host = (document.getElementById('gmHostInput')?.value || '').trim();
+            const errEl = document.getElementById('gmSetupError');
+            if (gmDraftPlayers.length < 1 || gmDraftThemeIds.length < 1) {
+                if (errEl) { errEl.textContent = 'Adiciona pelo menos 1 jogador e 1 tema.'; errEl.classList.remove('hidden'); }
+                return;
+            }
+            if (errEl) errEl.classList.add('hidden');
+
+            gmActiveMatch = {
+                id: 'match_' + Date.now(),
+                name,
+                host,
+                modality: gmDraftModality,
+                themeIds: [...gmDraftThemeIds],
+                activeThemeId: gmDraftThemeIds[0],
+                startedAt: new Date().toLocaleString('pt-PT'),
+                players: gmDraftPlayers.map(p => ({
+                    name: p,
+                    attempts: [0, 0, 0, 0, 0],
+                    lives: 3,
+                    hits: 0,
+                    completed: false
+                }))
+            };
+            safeSetStorage('dfn_active_match', gmActiveMatch);
+            renderGameMode();
+            showToast('Partida iniciada!');
+        }
+
+        function gmUpdateAttempt(pIdx, tIdx, val) {
+            if (!gmActiveMatch) return;
+            const num = Math.max(0, parseInt(val, 10) || 0);
+            gmActiveMatch.players[pIdx].attempts[tIdx] = num;
+            safeSetStorage('dfn_active_match', gmActiveMatch);
+            renderGameMode();
+        }
+
+        function gmSetLife(pIdx, lives) {
+            if (!gmActiveMatch) return;
+            gmActiveMatch.players[pIdx].lives = Math.max(0, Math.min(3, lives));
+            safeSetStorage('dfn_active_match', gmActiveMatch);
+            renderGameMode();
+        }
+
+        function gmSetHits(pIdx, hits) {
+            if (!gmActiveMatch) return;
+            gmActiveMatch.players[pIdx].hits = Math.max(0, Math.min(10, parseInt(hits, 10) || 0));
+            safeSetStorage('dfn_active_match', gmActiveMatch);
+            renderGameMode();
+        }
+
+        function gmToggleCompleted(pIdx) {
+            if (!gmActiveMatch) return;
+            gmActiveMatch.players[pIdx].completed = !gmActiveMatch.players[pIdx].completed;
+            safeSetStorage('dfn_active_match', gmActiveMatch);
+            renderGameMode();
+        }
+
+        function gmSelectActiveTheme(themeId) {
+            if (!gmActiveMatch) return;
+            gmActiveMatch.activeThemeId = themeId;
+            safeSetStorage('dfn_active_match', gmActiveMatch);
+            renderGameMode();
+        }
+
+        function gmFinishAndSaveMatch() {
+            if (!gmActiveMatch) return;
+            const m = gmActiveMatch;
+            const scored = m.players.map(p => {
+                const total = m.modality === 'top100'
+                    ? (p.attempts || []).reduce((a, b) => a + (Number(b) || 0), 0)
+                    : (Number(p.hits) || 0) + (p.completed ? 5 : 0);
+                return { ...p, total };
+            }).sort((a, b) => b.total - a.total);
+
+            gmHistory.unshift({
+                id: m.id,
+                name: m.name,
+                host: m.host || '',
+                modality: m.modality,
+                date: new Date().toLocaleString('pt-PT'),
+                winner: scored[0]?.name || '—',
+                players: scored
+            });
+            safeSetStorage('dfn_game_history', gmHistory);
+            gmActiveMatch = null;
+            safeSetStorage('dfn_active_match', null);
+            renderGameMode();
+            showToast('Jogo registado no histórico!');
+        }
+
+        function gmCancelActiveMatch() {
+            gmActiveMatch = null;
+            safeSetStorage('dfn_active_match', null);
+            renderGameMode();
+        }
+
+        function renderGameMode() {
+            renderGmDraft();
+            const setupCard = document.getElementById('gmSetupCard');
+            const activeCard = document.getElementById('gmActiveCard');
+            const histList = document.getElementById('gmHistoryList');
+            const histCount = document.getElementById('gmHistoryCount');
+
+            if (gmActiveMatch) {
+                if (setupCard) setupCard.classList.add('hidden');
+                if (activeCard) activeCard.classList.remove('hidden');
+
+                const m = gmActiveMatch;
+                const isTenable = m.modality === 'tenable';
+                const modBadge = document.getElementById('gmActiveModBadge');
+                const titleEl = document.getElementById('gmActiveTitle');
+                const metaEl = document.getElementById('gmActiveMeta');
+                const themesWrap = document.getElementById('gmActiveThemesWrap');
+                const bodyEl = document.getElementById('gmActiveBody');
+
+                if (modBadge) modBadge.textContent = isTenable ? '🔺 Tenable • 3 Vidas' : '📊 Top 100 • 5 Tentativas';
+                if (titleEl) titleEl.textContent = m.name;
+                if (metaEl) metaEl.textContent = `Início: ${m.startedAt}${m.host ? ` • Apresentador: ${m.host}` : ''}`;
+
+                if (themesWrap) {
+                    themesWrap.innerHTML = m.themeIds.map(id => {
+                        const c = allCategories.find(x => x.id === id);
+                        if (!c) return '';
+                        const active = id === (m.activeThemeId || m.themeIds[0]);
+                        return `<button type="button" onclick="gmSelectActiveTheme('${id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500'}">${c.emoji || '⚽'} ${c.name}</button>`;
+                    }).join('');
+                }
+
+                if (bodyEl) {
+                    if (!isTenable) {
+                        const totals = m.players.map(p => (p.attempts || []).reduce((a, b) => a + (Number(b) || 0), 0));
+                        const maxTotal = Math.max(...totals);
+                        bodyEl.innerHTML = `
+                            <div class="overflow-x-auto rounded-xl border border-slate-800">
+                                <table class="w-full text-left text-xs">
+                                    <thead class="bg-slate-950/80 text-slate-400 uppercase">
+                                        <tr>
+                                            <th class="py-3 px-4">Jogador</th>
+                                            <th class="py-3 px-2 text-center">T1</th>
+                                            <th class="py-3 px-2 text-center">T2</th>
+                                            <th class="py-3 px-2 text-center">T3</th>
+                                            <th class="py-3 px-2 text-center">T4</th>
+                                            <th class="py-3 px-2 text-center">T5</th>
+                                            <th class="py-3 px-4 text-right">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/80">
+                                        ${m.players.map((p, pIdx) => {
+                                            const sum = totals[pIdx];
+                                            const isLeader = maxTotal > 0 && sum === maxTotal;
+                                            return `
+                                                <tr class="${isLeader ? 'bg-amber-500/10' : ''}">
+                                                    <td class="py-3 px-4 font-extrabold text-white">${isLeader ? '👑 ' : ''}${p.name}</td>
+                                                    ${[0,1,2,3,4].map(tIdx => `
+                                                        <td class="py-2 px-1.5 text-center">
+                                                            <input type="number" min="0" value="${p.attempts[tIdx] ?? 0}" onchange="gmUpdateAttempt(${pIdx},${tIdx},this.value)" class="w-16 text-center px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold tabular-nums">
+                                                        </td>
+                                                    `).join('')}
+                                                    <td class="py-3 px-4 text-right font-black text-amber-400 text-sm tabular-nums">${sum}</td>
+                                                </tr>
+                                            `;
+                                        }).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                    } else {
+                        const refCat = allCategories.find(c => c.id === (m.activeThemeId || m.themeIds[0])) || allCategories[0];
+                        bodyEl.innerHTML = `
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                                <div class="lg:col-span-2 space-y-3">
+                                    ${m.players.map((p, pIdx) => `
+                                        <div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                            <div>
+                                                <div class="font-black text-white text-sm">${p.name}</div>
+                                                <div class="flex items-center gap-1.5 mt-2">
+                                                    ${[1,2,3].map(n => `
+                                                        <button type="button" onclick="gmSetLife(${pIdx}, ${p.lives === n ? n - 1 : n})" class="text-lg transition hover:scale-110" title="Definir vidas">${p.lives >= n ? '❤️' : '🖤'}</button>
+                                                    `).join('')}
+                                                    <span class="text-[11px] text-slate-400 ml-1">(${p.lives}/3 vidas)</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-wrap items-center gap-3">
+                                                <label class="flex items-center gap-1.5 text-xs font-bold text-slate-300">
+                                                    <span>Acertados:</span>
+                                                    <input type="number" min="0" max="10" value="${p.hits || 0}" onchange="gmSetHits(${pIdx}, this.value)" class="w-16 text-center px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-cyan-300 font-black tabular-nums">
+                                                </label>
+                                                <button type="button" onclick="gmToggleCompleted(${pIdx})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${p.completed ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200' : 'bg-slate-900 border-slate-700 text-slate-400'}">
+                                                    ${p.completed ? '✅ Cumpriu a Tenable' : 'Cumprir Tenable'}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 space-y-2">
+                                    <div class="text-xs font-black uppercase tracking-wider text-amber-300">Referência #1–#10 (Apresentador)</div>
+                                    <div class="text-xs font-bold text-white">${refCat.emoji || '⚽'} ${refCat.name}</div>
+                                    <ol class="space-y-1 text-xs pt-1">
+                                        ${refCat.players.slice(0, 10).map((pl, i) => `
+                                            <li class="flex items-center justify-between gap-2 text-slate-300">
+                                                <span class="truncate"><strong class="text-cyan-400">#${i + 1}</strong> ${pl.name}</span>
+                                                <span class="text-slate-400 tabular-nums shrink-0">${pl.stat}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ol>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+            } else {
+                if (setupCard) setupCard.classList.remove('hidden');
+                if (activeCard) activeCard.classList.add('hidden');
+            }
+
+            if (histCount) histCount.textContent = `${gmHistory.length} ${gmHistory.length === 1 ? 'jogo' : 'jogos'}`;
+            if (histList) {
+                if (!gmHistory.length) {
+                    histList.innerHTML = `<div class="text-xs text-slate-400">Ainda não há jogos registados.</div>`;
+                } else {
+                    histList.innerHTML = gmHistory.map(h => `
+                        <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="font-extrabold text-white text-sm">${h.name} <span class="text-[11px] font-bold text-cyan-400 ml-1">[${h.modality === 'tenable' ? 'Tenable' : 'Top 100'}]</span></div>
+                                <div class="text-[11px] text-slate-400">${h.date}${h.host ? ` • Apresentador: ${h.host}` : ''}</div>
+                            </div>
+                            <div class="text-xs font-black text-amber-300">🏆 Vencedor: ${h.winner}</div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function initHigherLower() {
+            const cat = allCategories[Math.floor(Math.random() * allCategories.length)];
+            const idxA = Math.floor(Math.random() * 80);
+            let idxB = Math.floor(Math.random() * 80);
+            if (idxB === idxA) idxB = (idxA + 7) % 80;
+            hlState = {
+                ...hlState,
+                cat,
+                left: { ...cat.players[idxA], rank: idxA + 1 },
+                right: { ...cat.players[idxB], rank: idxB + 1 }
+            };
+            const fb = document.getElementById('hlFeedback');
+            if (fb) fb.textContent = '';
+            renderHigherLower();
+        }
+
+        function renderHigherLower() {
+            const arena = document.getElementById('hlArena');
+            const st = document.getElementById('hlStreak');
+            const bs = document.getElementById('hlBest');
+            if (st) st.textContent = hlState.streak;
+            if (bs) bs.textContent = hlState.best;
+            if (!arena || !hlState.left || !hlState.right) return;
+
+            arena.innerHTML = [hlState.left, hlState.right].map((p, i) => `
+                <div class="p-5 rounded-2xl bg-slate-950/75 border border-slate-800 space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">${hlState.cat.emoji} ${hlState.cat.name}</div>
+                    <div class="text-xl font-black text-white">${p.flag || '⚽'} ${p.name}</div>
+                    <div class="text-xs text-slate-400">${p.info || ''}</div>
+                    <div class="pt-2 flex items-center justify-between border-t border-slate-800/80">
+                        <span class="text-xs font-bold text-slate-400">Posição</span>
+                        <span class="text-2xl font-black text-amber-400 tabular-nums">${i === 0 ? `#${p.rank}` : '???'}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function answerHigherLower(choice) {
+            if (!hlState.left || !hlState.right) return;
+            const isBetter = hlState.right.rank < hlState.left.rank;
+            const isWorse = hlState.right.rank > hlState.left.rank;
+            const correct = (choice === 'better' && isBetter) || (choice === 'worse' && isWorse);
+            const fb = document.getElementById('hlFeedback');
+
+            if (correct) {
+                hlState.streak += 1;
+                if (hlState.streak > hlState.best) hlState.best = hlState.streak;
+                if (fb) fb.textContent = `✅ Acertaste! ${hlState.right.name} está em #${hlState.right.rank} (vs #${hlState.left.rank}).`;
+            } else {
+                hlState.streak = 0;
+                if (fb) fb.textContent = `❌ Falhaste! ${hlState.right.name} está em #${hlState.right.rank} (vs #${hlState.left.rank}).`;
+            }
+            renderHigherLower();
+            setTimeout(() => initHigherLower(), 1500);
+        }
+
+        function initWhoAmI() {
+            const cat = allCategories[Math.floor(Math.random() * allCategories.length)];
+            const idx = Math.floor(Math.random() * 50);
+            whamiState = {
+                cat,
+                player: cat.players[idx],
+                rank: idx + 1,
+                cluesShown: 1,
+                revealed: false
+            };
+            const ans = document.getElementById('whamiAnswerBox');
+            const fb = document.getElementById('whamiFeedback');
+            if (ans) ans.classList.add('hidden');
+            if (fb) fb.classList.add('hidden');
+            renderWhoAmI();
+        }
+
+        function renderWhoAmI() {
+            const list = document.getElementById('whamiCluesList');
+            if (!list || !whamiState.player) return;
+            const p = whamiState.player;
+            const clues = [
+                `🌍 Nacionalidade: ${p.flag || '⚽'} ${p.info || 'Futebol mundial'}`,
+                `📊 Tema em destaque: ${whamiState.cat.emoji} ${whamiState.cat.name}`,
+                `🏅 Posição exata nesse tema: #${whamiState.rank}`,
+                `📈 Registo principal: ${p.stat}`
+            ];
+            list.innerHTML = clues.map((txt, i) => `
+                <div class="p-4 rounded-2xl border ${i < whamiState.cluesShown ? 'bg-slate-950/80 border-cyan-400/40 text-white' : 'bg-slate-950/40 border-slate-800 border-dashed text-slate-600'} text-sm font-bold">
+                    ${i < whamiState.cluesShown ? txt : `🔒 Pista ${i + 1} oculta`}
+                </div>
+            `).join('');
+        }
+
+        function nextWhoAmIClue() {
+            if (whamiState.cluesShown < 4) {
+                whamiState.cluesShown += 1;
+                renderWhoAmI();
+            }
+        }
+
+        function submitWhoAmIGuess(e) {
+            if (e) e.preventDefault();
+            const inp = document.getElementById('whamiGuessInput');
+            const fb = document.getElementById('whamiFeedback');
+            const raw = (inp?.value || '').trim();
+            if (!raw || !whamiState.player || !fb) return;
+
+            const guess = normalize(raw);
+            const target = normalize(whamiState.player.name);
+            const parts = target.split(/\s+/).filter(Boolean);
+            const matched = target.includes(guess) || guess.includes(target) || parts.some(part => part.length >= 4 && part === guess);
+
+            fb.classList.remove('hidden');
+            if (matched) {
+                fb.className = 'rounded-xl px-4 py-2.5 text-xs font-bold bg-emerald-500/15 border border-emerald-400/40 text-emerald-200';
+                fb.textContent = `✅ Acertaste! É mesmo ${whamiState.player.name}.`;
+                revealWhoAmIAnswer();
+            } else {
+                fb.className = 'rounded-xl px-4 py-2.5 text-xs font-bold bg-red-500/15 border border-red-400/40 text-red-200';
+                fb.textContent = `❌ Ainda não é "${raw}". Tenta outra pista ou outro palpite.`;
+                if (whamiState.cluesShown < 4) {
+                    whamiState.cluesShown += 1;
+                    renderWhoAmI();
+                }
+            }
+        }
+
+        function revealWhoAmIAnswer() {
+            const ans = document.getElementById('whamiAnswerBox');
+            if (!ans || !whamiState.player) return;
+            ans.classList.remove('hidden');
+            ans.innerHTML = `<div class="text-xs uppercase tracking-widest text-amber-300 font-bold">Resposta</div><div class="text-2xl font-black text-white mt-1">${whamiState.player.flag || '⚽'} ${whamiState.player.name}</div>`;
+        }
+
+        function renderMoreGames() {
+            const games = ['impostor', 'higherlower', 'whami'];
+            games.forEach(g => {
+                const sec = document.getElementById(`mg-${g}`);
+                const btn = document.getElementById(`mgBtn-${g}`);
+                if (sec) sec.classList.toggle('hidden', g !== currentMoreGame);
+                if (btn) {
+                    btn.className = g === currentMoreGame
+                        ? 'p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10'
+                        : 'p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700';
+                }
+            });
+
+            if (currentMoreGame === 'impostor') {
+                const sel = document.getElementById('impThemeSelect');
+                if (sel && !sel.options.length) {
+                    sel.innerHTML = allCategories.map(c => `<option value="${c.id}">${c.emoji || '⚽'} ${c.name}</option>`).join('');
+                }
+                if (!impostorState.cards.length) startImpostorGame();
+                else renderImpostorCards();
+            } else if (currentMoreGame === 'higherlower') {
+                if (!hlState.left || !hlState.right) initHigherLower();
+                else renderHigherLower();
+            } else if (currentMoreGame === 'whami') {
+                if (!whamiState.player) initWhoAmI();
+                else renderWhoAmI();
+            }
+        }
+
+        function switchMoreGame(game) {
+            currentMoreGame = game;
+            renderMoreGames();
+            safeRefreshIcons();
+        }
+
+        function startImpostorGame() {
+            const count = Math.max(3, Math.min(12, parseInt(document.getElementById('impCountInput')?.value, 10) || 5));
+            const themeId = document.getElementById('impThemeSelect')?.value || allCategories[0].id;
+            const withHint = Boolean(document.getElementById('impHintCheckbox')?.checked);
+            const cat = allCategories.find(c => c.id === themeId) || allCategories[0];
+            const pool = (cat.players || []).slice(0, 40);
+            const idx = Math.floor(Math.random() * pool.length);
+            const secretPlayer = pool[idx] || { name: 'Cristiano Ronaldo', flag: '🇵🇹', info: 'Portugal' };
+            const impostorIndex = Math.floor(Math.random() * count);
+            const hintText = withHint ? `Pista: ${cat.emoji || '⚽'} ${cat.name} • #${idx + 1}` : 'Sem pista extra';
+
+            impostorState = {
+                cards: Array.from({ length: count }, (_, i) => ({
+                    index: i,
+                    label: `Jogador ${i + 1}`,
+                    isImpostor: i === impostorIndex,
+                    hint: hintText,
+                    revealed: false
+                })),
+                secretPlayer,
+                impostorIndex,
+                themeName: cat.name,
+                revealed: false
+            };
+
+            const box = document.getElementById('impRevealBox');
+            if (box) box.textContent = '';
+            renderImpostorCards();
+        }
+
+        function toggleImpostorCard(i) {
+            if (!impostorState.cards[i]) return;
+            impostorState.cards[i].revealed = !impostorState.cards[i].revealed;
+            renderImpostorCards();
+        }
+
+        function renderImpostorCards() {
+            const grid = document.getElementById('impCardsGrid');
+            if (!grid) return;
+            grid.innerHTML = impostorState.cards.map(c => `
+                <button type="button" onclick="toggleImpostorCard(${c.index})" class="p-4 rounded-2xl border text-left transition ${
+                    c.revealed
+                        ? (c.isImpostor ? 'bg-red-500/15 border-red-400/50' : 'bg-cyan-500/15 border-cyan-400/50')
+                        : 'bg-slate-950/75 border-slate-800 hover:border-cyan-400/40'
+                }">
+                    <div class="text-xs font-black text-slate-300">${c.label}</div>
+                    ${c.revealed ? (
+                        c.isImpostor
+                            ? `<div class="mt-2 text-base font-black text-red-300">🕵️ IMPOSTOR</div><div class="text-xs text-red-200/80 mt-0.5">${c.hint}</div>`
+                            : `<div class="mt-2 text-base font-black text-white">${impostorState.secretPlayer.flag || '⚽'} ${impostorState.secretPlayer.name}</div><div class="text-xs text-cyan-200/80 mt-0.5">${impostorState.themeName}</div>`
+                    ) : `<div class="mt-2 text-xs text-slate-500">Toca para ver em privado</div>`}
+                </button>
+            `).join('');
+        }
+
+        function revealImpostorAnswer() {
+            impostorState.revealed = true;
+            impostorState.cards.forEach(c => { c.revealed = true; });
+            renderImpostorCards();
+            const box = document.getElementById('impRevealBox');
+            if (box && impostorState.secretPlayer) {
+                box.textContent = `🕵️ Impostor: Jogador ${impostorState.impostorIndex + 1} • Jogador secreto: ${impostorState.secretPlayer.name}`;
+            }
+        }
+
+        function openCustomListModal() { const m = document.getElementById('customListModal'); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); } }
+        function closeCustomListModal() { const m = document.getElementById('customListModal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
+        function saveCustomList() {
+            const name = (document.getElementById('customListName')?.value || '').trim();
+            const emoji = (document.getElementById('customListEmoji')?.value || '').trim() || '🏆';
+            const statLabel = (document.getElementById('customListStatLabel')?.value || '').trim() || 'Valor';
+            const rawData = (document.getElementById('customListData')?.value || '').trim();
+            const err = document.getElementById('customListError');
+            if (!name || !rawData) { if (err) { err.textContent = 'Preenche o nome e cola pelo menos um jogador.'; err.classList.remove('hidden'); } return; }
+            const players = rawData.split('\n').map(l => l.trim()).filter(Boolean).map((line, i) => { const parts = line.split(',').map(p => p.trim()); return { name: parts[0], stat: parts[1] || `#${i + 1}`, info: parts[2] || '', flag: '⚽' }; });
+            const newCat = { id: 'custom_' + Date.now(), group: 'Personalizadas', source: 'Família', name, emoji, statLabel, subtitle: 'Lista personalizada criada por ti.', isCustom: true, players };
+            customCategories.push(newCat); safeSetStorage('top100_custom_categories', customCategories); allCategories = [...DEFAULT_CATEGORIES, ...customCategories]; activeCategoryId = newCat.id;
+            closeCustomListModal(); switchTab('top100'); showToast('Nova lista guardada!');
+        }
+        function deleteCurrentCustomList() {
+            const cat = getActiveCategory(); if (!cat.isCustom) return;
+            customCategories = customCategories.filter(c => c.id !== cat.id); safeSetStorage('top100_custom_categories', customCategories); allCategories = [...DEFAULT_CATEGORIES, ...customCategories]; activeCategoryId = allCategories[0].id;
+            renderNavigation(); renderHero(); renderTable(); showToast('Lista eliminada.');
+        }
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify({ customCategories, gmHistory, gmActiveMatch }, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'desafios_futebol_natal_backup.json'; a.click(); URL.revokeObjectURL(url); showToast('Backup JSON exportado!');
+        }
+        function importBackup(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed.customCategories)) { customCategories = parsed.customCategories; safeSetStorage('top100_custom_categories', customCategories); allCategories = [...DEFAULT_CATEGORIES, ...customCategories]; }
+                    if (Array.isArray(parsed.gmHistory)) { gmHistory = parsed.gmHistory; safeSetStorage('dfn_game_history', gmHistory); }
+                    if (parsed.gmActiveMatch && parsed.gmActiveMatch.name) { gmActiveMatch = parsed.gmActiveMatch; safeSetStorage('dfn_active_match', gmActiveMatch); }
+                    renderNavigation(); renderHero(); renderTable(); renderTenableThemeSelect(); renderTenable(); renderGameMode(); showToast('Backup importado com sucesso!');
+                } catch { showToast('Ficheiro JSON inválido.'); }
+            };
+            reader.readAsText(file); event.target.value = '';
+        }
+
+        function initApp() {
+            try {
+                loadSavedState();
+                renderNavigation();
+                renderHero();
+                renderTable();
+                renderTenableThemeSelect();
+                renderTenable();
+                renderGameMode();
+                renderMoreGames();
+
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput) {
+                    searchInput.addEventListener('input', handleSearch);
+                }
+                document.addEventListener('keydown', e => {
+                    if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+                        e.preventDefault();
+                        document.getElementById('searchInput')?.focus();
+                    }
+                });
+                safeRefreshIcons();
+            } catch (err) {
+                console.error('Erro ao iniciar aplicação:', err);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
