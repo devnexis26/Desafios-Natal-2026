@@ -422,7 +422,7 @@
 
     <!-- ==================== VISTA 4: MAIS JOGOS ==================== -->
     <div id="view-moregames" class="hidden max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <button type="button" id="mgBtn-impostor" onclick="switchMoreGame('impostor')" class="p-4 rounded-2xl border text-left transition bg-cyan-500/15 border-cyan-400/60 shadow-lg shadow-sky-500/10">
                 <div class="font-black text-white text-sm flex items-center gap-2"><span>🕵️</span><span>Impostor Futebol</span></div>
                 <p class="text-xs text-slate-300 mt-1">Um jogador não sabe o nome secreto e tem de disfarçar.</p>
@@ -434,6 +434,18 @@
             <button type="button" id="mgBtn-whami" onclick="switchMoreGame('whami')" class="p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700">
                 <div class="font-black text-white text-sm flex items-center gap-2"><span>❓</span><span>Quem Sou Eu?</span></div>
                 <p class="text-xs text-slate-400 mt-1">4 pistas progressivas para descobrir o jogador secreto.</p>
+            </button>
+            <button type="button" id="mgBtn-draft" onclick="switchMoreGame('draft')" class="p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700">
+                <div class="font-black text-white text-sm flex items-center gap-2"><span>💰</span><span>Futebol Draft</span></div>
+                <p class="text-xs text-slate-400 mt-1">Equipa de 5 (15€) ou 11 (50€) com preços de 1€ a 5€.</p>
+            </button>
+            <button type="button" id="mgBtn-order" onclick="switchMoreGame('order')" class="p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700">
+                <div class="font-black text-white text-sm flex items-center gap-2"><span>🔢</span><span>Ordem Certa</span></div>
+                <p class="text-xs text-slate-400 mt-1">Ordena 4 jogadores do #1 ao mais baixo num tema.</p>
+            </button>
+            <button type="button" id="mgBtn-auction" onclick="switchMoreGame('auction')" class="p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700">
+                <div class="font-black text-white text-sm flex items-center gap-2"><span>🔨</span><span>Leilão do Craque</span></div>
+                <p class="text-xs text-slate-400 mt-1">Desafio de apostas rápidas para acertar nomes de um tema.</p>
             </button>
         </section>
 
@@ -503,6 +515,88 @@
                 <button type="button" onclick="startWhoAmIRound()" class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-black transition">Novo Jogador</button>
             </div>
             <div id="waiBoard" class="space-y-4"></div>
+        </section>
+
+        <!-- Futebol Draft -->
+        <section id="mg-draft" class="hidden glass rounded-2xl p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-1.5">
+                        💰 Turnos • 5v5 ou 11v11
+                    </span>
+                    <h2 class="text-2xl font-black text-white">FUTEBOL DRAFT</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Adiciona os jogadores, escolhe o formato e clica em <strong>Começar Jogo</strong>. Em cada ronda, os 5 jogadores e preços mantêm-se fixos — quem for comprado sai e já não volta a aparecer.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="draftMode5Btn" onclick="selectDraftMode('5')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-cyan-400 text-slate-950 transition">5 vs 5 (15€)</button>
+                    <button type="button" id="draftMode11Btn" onclick="selectDraftMode('11')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">11 vs 11 (50€)</button>
+                    <button type="button" id="draftStartBtn" onclick="beginDraftMatch()" class="px-4 py-2 rounded-xl text-xs font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition">▶ Começar Jogo</button>
+                    <button type="button" id="draftResetBtn" onclick="resetDraftSetup()" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold glass border border-slate-700 text-slate-200 hover:border-cyan-400/50 transition">Nova Configuração</button>
+                </div>
+            </div>
+
+            <!-- Participantes do Draft -->
+            <div id="draftSetupPanel" class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Jogadores no Draft</div>
+                    <div class="flex gap-2">
+                        <input id="draftNewManagerInput" type="text" placeholder="Nome (ex: João, Ana...)" onkeydown="if(event.key==='Enter'){event.preventDefault();draftAddManager();}" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400">
+                        <button type="button" onclick="draftAddManager()" class="px-3 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-black transition">Adicionar</button>
+                    </div>
+                </div>
+                <div id="draftManagersBar" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div id="draftHud" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
+                    <div class="text-[10px] uppercase text-slate-400 font-bold">Vez de</div>
+                    <div id="draftTurnName" class="text-lg font-black text-cyan-400 truncate">—</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
+                    <div class="text-[10px] uppercase text-slate-400 font-bold">Restante</div>
+                    <div id="draftBudgetLeft" class="text-lg font-black text-emerald-400 tabular-nums">15€</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
+                    <div class="text-[10px] uppercase text-slate-400 font-bold">Gasto</div>
+                    <div id="draftBudgetSpent" class="text-lg font-black text-amber-400 tabular-nums">0€</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
+                    <div class="text-[10px] uppercase text-slate-400 font-bold">Ronda</div>
+                    <div id="draftProgress" class="text-lg font-black text-white tabular-nums">0 / 5</div>
+                </div>
+            </div>
+
+            <div id="draftBoard" class="space-y-4"></div>
+        </section>
+
+        <!-- Ordem Certa -->
+        <section id="mg-order" class="hidden glass rounded-2xl p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">
+                        🔢 Ranking Rápido
+                    </span>
+                    <h2 class="text-2xl font-black text-white">ORDEM CERTA</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Clica nos 4 jogadores por ordem, começando no melhor classificado (mais perto de #1).</p>
+                </div>
+                <button type="button" onclick="startOrderGame()" class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-black transition">Nova Ronda</button>
+            </div>
+            <div id="orderBoard" class="space-y-4"></div>
+        </section>
+
+        <!-- Leilão do Craque -->
+        <section id="mg-auction" class="hidden glass rounded-2xl p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-1.5">
+                        🔨 Desafio de Grupo
+                    </span>
+                    <h2 class="text-2xl font-black text-white">LEILÃO DO CRAQUE</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Apostam em voz alta quantos jogadores do tema conseguem dizer. Depois validam a contagem aqui.</p>
+                </div>
+                <button type="button" onclick="startAuctionRound()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition">Sortear Desafio</button>
+            </div>
+            <div id="auctionBoard" class="space-y-4"></div>
         </section>
     </div>
 
@@ -630,6 +724,7 @@
                 if (!impState.roles.length) startImpostorGame();
                 if (!hlState.pair.length) startHigherLowerRound();
                 if (!waiState.player) startWhoAmIRound();
+                if (!draftState.positions.length) startDraftGame('5');
             }
             if (window.lucide) lucide.createIcons();
         }
@@ -866,6 +961,8 @@
             renderTenable();
             renderGmThemesChecklist();
             renderImpostorThemeSelect();
+            renderGmSetup();
+            renderGmHistory();
         }
 
         function deleteCurrentCustomList() {
@@ -884,6 +981,8 @@
             renderTenable();
             renderGmThemesChecklist();
             renderImpostorThemeSelect();
+            renderGmSetup();
+            renderGmHistory();
         }
 
         // ==================== BACKUP JSON ====================
@@ -1342,7 +1441,7 @@
         let waiState = { theme: null, player: null, cluesShown: 1, solved: false };
 
         function switchMoreGame(game) {
-            ['impostor', 'higherlower', 'whami'].forEach(g => {
+            ['impostor', 'higherlower', 'whami', 'draft', 'order', 'auction'].forEach(g => {
                 const sec = document.getElementById('mg-' + g);
                 const btn = document.getElementById('mgBtn-' + g);
                 if (sec) sec.classList.toggle('hidden', g !== game);
@@ -1352,6 +1451,9 @@
                         : 'p-4 rounded-2xl border text-left transition bg-slate-950/60 border-slate-800 hover:border-slate-700';
                 }
             });
+            if (game === 'draft' && !draftState.positions.length) startDraftGame('5');
+            if (game === 'order' && !orderState.items.length) startOrderGame();
+            if (game === 'auction' && !auctionState.theme) startAuctionRound();
         }
 
         function renderImpostorThemeSelect() {
@@ -1535,6 +1637,590 @@
                         <button type="button" onclick="nextWhoAmIClue()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">Revelar Pista</button>
                     </form>
                 `}
+            `;
+        }
+
+        // ==================== FUTEBOL DRAFT ====================
+        // Escalões reais por preço: 5€ (elite) -> 1€ (conhecidos no ativo, mais acessíveis)
+        // 5v5: GR, DEF (centrais), MED, MED, ATA | 11v11 (4-3-3): GR, DC, DC, LE, LD, MC, MC, MCO, EE, ED, PL
+        const DRAFT_TIERS = {
+            GR: {
+                5: ['Thibaut Courtois', 'Alisson Becker', 'Jan Oblak', 'Donnarumma', 'Diogo Costa'],
+                4: ['Ederson', 'Mike Maignan', 'Emiliano Martínez', 'Ter Stegen', 'Yann Sommer'],
+                3: ['Unai Simón', 'David Raya', 'André Onana', 'Gregor Kobel', 'Lucas Chevalier'],
+                2: ['Anatoliy Trubin', 'Wojciech Szczęsny', 'Kepa Arrizabalaga', 'Nick Pope', 'Jordan Pickford'],
+                1: ['Rui Silva', 'Kasper Schmeichel', 'Caoimhín Kelleher', 'Bart Verbruggen', 'Marco Carnesecchi']
+            },
+            DEF: {
+                5: ['Rúben Dias', 'Virgil van Dijk', 'William Saliba', 'Antonio Rüdiger', 'Alessandro Bastoni'],
+                4: ['Marquinhos', 'Gabriel Magalhães', 'Éder Militão', 'Ronald Araújo', 'John Stones'],
+                3: ['Jules Koundé', 'Ibrahima Konaté', 'Matthijs de Ligt', 'Kim Min-jae', 'Lisandro Martínez'],
+                2: ['Gonçalo Inácio', 'António Silva', 'Cristian Romero', 'Pau Torres', 'Micky van de Ven'],
+                1: ['Harry Maguire', 'Eric Dier', 'Andreas Christensen', 'Stefan de Vrij', 'Marc Guéhi']
+            },
+            DC: {
+                5: ['Rúben Dias', 'Virgil van Dijk', 'William Saliba', 'Antonio Rüdiger', 'Alessandro Bastoni'],
+                4: ['Marquinhos', 'Gabriel Magalhães', 'Éder Militão', 'Ronald Araújo', 'Cristian Romero'],
+                3: ['Jules Koundé', 'Ibrahima Konaté', 'Matthijs de Ligt', 'Kim Min-jae', 'Lisandro Martínez'],
+                2: ['Gonçalo Inácio', 'António Silva', 'Pau Torres', 'Micky van de Ven', 'Jarrad Branthwaite'],
+                1: ['Harry Maguire', 'Eric Dier', 'Andreas Christensen', 'Stefan de Vrij', 'Marc Guéhi']
+            },
+            LE: {
+                5: ['Theo Hernández', 'Alphonso Davies', 'Nuno Mendes', 'Josko Gvardiol', 'Federico Dimarco'],
+                4: ['Alejandro Grimaldo', 'Andrew Robertson', 'Ferland Mendy', 'Marc Cucurella', 'Destiny Udogie'],
+                3: ['Raphaël Guerreiro', 'Luke Shaw', 'Rayan Aït-Nouri', 'Milos Kerkez', 'Álex Valle'],
+                2: ['Ben Chilwell', 'Tyrick Mitchell', 'Pervis Estupiñán', 'Alex Telles', 'Nicolás Tagliafico'],
+                1: ['Marcos Alonso', 'Layvin Kurzawa', 'Álvaro Carreras', 'Fran García', 'Ian Maatsen']
+            },
+            LD: {
+                5: ['Achraf Hakimi', 'Trent Alexander-Arnold', 'Dani Carvajal', 'Jules Koundé', 'Jeremie Frimpong'],
+                4: ['Pedro Porro', 'Malo Gusto', 'Diogo Dalot', 'Ben White', 'Kyle Walker'],
+                3: ['Denzel Dumfries', 'Giovanni Di Lorenzo', 'Nahuel Molina', 'Nélson Semedo', 'Noussair Mazraoui'],
+                2: ['Riccardo Pereira', 'Aaron Wan-Bissaka', 'Matty Cash', 'Gonzalo Montiel', 'Conor Bradley'],
+                1: ['Héctor Bellerín', 'Danilo', 'Kieran Trippier', 'Tino Livramento', 'Rico Lewis']
+            },
+            MED: {
+                5: ['Rodri', 'Jude Bellingham', 'Kevin De Bruyne', 'Pedri', 'Vitinha'],
+                4: ['Bruno Fernandes', 'Bernardo Silva', 'Federico Valverde', 'Declan Rice', 'Jamal Musiala'],
+                3: ['Martin Ødegaard', 'Florian Wirtz', 'Eduardo Camavinga', 'João Neves', 'Nicolò Barella'],
+                2: ['Palhinha', 'Frenkie de Jong', 'Gavi', 'Aurélien Tchouaméni', 'Alexis Mac Allister'],
+                1: ['Casemiro', 'İlkay Gündoğan', 'Mateo Kovačić', 'Adrien Rabiot', 'Marcos Llorente']
+            },
+            MC: {
+                5: ['Rodri', 'Vitinha', 'Federico Valverde', 'Declan Rice', 'Pedri'],
+                4: ['Frenkie de Jong', 'Eduardo Camavinga', 'João Neves', 'Alexis Mac Allister', 'Enzo Fernández'],
+                3: ['Palhinha', 'Aurélien Tchouaméni', 'Gavi', 'Nicolò Barella', 'Sandro Tonali'],
+                2: ['Mateo Kovačić', 'Adrien Rabiot', 'Mikel Merino', 'Ryan Gravenberch', 'Carlos Soler'],
+                1: ['Casemiro', 'İlkay Gündoğan', 'Ander Herrera', 'Manuel Ugarte', 'Moisés Caicedo']
+            },
+            MCO: {
+                5: ['Jude Bellingham', 'Kevin De Bruyne', 'Florian Wirtz', 'Jamal Musiala', 'Cole Palmer'],
+                4: ['Bruno Fernandes', 'Martin Ødegaard', 'Bernardo Silva', 'Dani Olmo', 'Xavi Simons'],
+                3: ['James Maddison', 'Dominik Szoboszlai', 'Morgan Gibbs-White', 'Paulo Dybala', 'Lucas Paquetá'],
+                2: ['Giovani Lo Celso', 'Julian Brandt', 'Eberechi Eze', 'Mason Mount', 'Ángel Gomes'],
+                1: ['Philippe Coutinho', 'Isco', 'Hakim Ziyech', 'Christian Eriksen', 'Renato Sanches']
+            },
+            ATA: {
+                5: ['Kylian Mbappé', 'Erling Haaland', 'Vinícius Jr', 'Lamine Yamal', 'Mohamed Salah'],
+                4: ['Lionel Messi', 'Cristiano Ronaldo', 'Harry Kane', 'Robert Lewandowski', 'Bukayo Saka'],
+                3: ['Rafael Leão', 'Ousmane Dembélé', 'Antoine Griezmann', 'Lautaro Martínez', 'Victor Osimhen'],
+                2: ['Diogo Jota', 'Gonçalo Ramos', 'Rodrygo', 'Khvicha Kvaratskhelia', 'João Félix'],
+                1: ['Marcus Rashford', 'Álvaro Morata', 'Ángel Di María', 'Richarlison', 'Gabriel Jesus']
+            },
+            EE: {
+                5: ['Vinícius Jr', 'Kylian Mbappé', 'Khvicha Kvaratskhelia', 'Rafael Leão', 'Nico Williams'],
+                4: ['Luis Díaz', 'Gabriel Martinelli', 'Kaoru Mitoma', 'Jeremy Doku', 'Bradley Barcola'],
+                3: ['Cody Gakpo', 'Anthony Gordon', 'Alejandro Garnacho', 'João Félix', 'Jadon Sancho'],
+                2: ['Marcus Rashford', 'Ferran Torres', 'Karim Adeyemi', 'Bruma', 'Savinho'],
+                1: ['Wilfried Zaha', 'Allan Saint-Maximin', 'Yannick Carrasco', 'Mislav Oršić', 'Denis Cheryshev']
+            },
+            ED: {
+                5: ['Lamine Yamal', 'Mohamed Salah', 'Bukayo Saka', 'Rodrygo', 'Michael Olise'],
+                4: ['Phil Foden', 'Ousmane Dembélé', 'Raphinha', 'Jarrod Bowen', 'Federico Chiesa'],
+                3: ['Leroy Sané', 'Bryan Mbeumo', 'Takefusa Kubo', 'Pedro Neto', 'Francisco Conceição'],
+                2: ['Ángel Di María', 'Leon Bailey', 'Antony', 'Riyad Mahrez', 'Marco Asensio'],
+                1: ['Willian', 'Lucas Moura', 'Adama Traoré', 'Jesús Navas', 'Amad Diallo']
+            },
+            PL: {
+                5: ['Erling Haaland', 'Kylian Mbappé', 'Harry Kane', 'Victor Osimhen', 'Julián Álvarez'],
+                4: ['Lautaro Martínez', 'Robert Lewandowski', 'Alexander Isak', 'Viktor Gyökeres', 'Benjamin Šeško'],
+                3: ['Ollie Watkins', 'Gonçalo Ramos', 'Marcus Thuram', 'Darwin Núñez', 'Loïs Openda'],
+                2: ['Álvaro Morata', 'Dominic Solanke', 'Rasmus Højlund', 'Jonathan David', 'Evan Ferguson'],
+                1: ['Dusan Vlahović', 'Omar Marmoush', 'Jhon Durán', 'Mateo Retegui', 'Raúl Jiménez']
+            }
+        };
+
+        const DRAFT_FORMATIONS = {
+            '5': { budget: 15, slots: ['GR', 'DEF', 'MED', 'MED', 'ATA'] },
+            '11': { budget: 50, slots: ['GR', 'DC', 'DC', 'LE', 'LD', 'MC', 'MC', 'MCO', 'EE', 'ED', 'PL'] }
+        };
+
+        let draftState = {
+            mode: '5',
+            budget: 15,
+            started: false,
+            positions: [],
+            managers: [
+                { name: 'Jogador 1', spent: 0, picks: [] },
+                { name: 'Jogador 2', spent: 0, picks: [] }
+            ],
+            turnIndex: 0,
+            roundIndex: 0,
+            options: [],
+            takenNames: new Set(),
+            usedInDraftNames: new Set(),
+            lastGameNames: new Set()
+        };
+
+        function rollDraftOptions(pos) {
+            const tiers = DRAFT_TIERS[pos] || DRAFT_TIERS.MED;
+            const prices = [5, 4, 3, 2, 1];
+            const pickedInRound = new Set();
+
+            return prices.map(price => {
+                const pool = tiers[price] || [];
+                const isBlocked = (n) =>
+                    pickedInRound.has(n) ||
+                    draftState.takenNames.has(n) ||
+                    draftState.usedInDraftNames.has(n);
+
+                let candidates = pool.filter(n => !isBlocked(n) && !draftState.lastGameNames.has(n));
+                if (!candidates.length) candidates = pool.filter(n => !isBlocked(n));
+                if (!candidates.length) {
+                    // Procura noutros escalões da mesma posição para nunca repetir nomes na ronda
+                    const fallbackAll = Object.values(tiers).flat().filter(n => !isBlocked(n));
+                    candidates = fallbackAll.length ? fallbackAll : pool.filter(n => !pickedInRound.has(n));
+                }
+
+                const source = candidates.length ? candidates : pool;
+                const name = source[Math.floor(Math.random() * source.length)];
+                pickedInRound.add(name);
+                draftState.usedInDraftNames.add(name);
+                return { name, price, pos, takenBy: null };
+            });
+        }
+
+        function draftAddManager() {
+            const input = document.getElementById('draftNewManagerInput');
+            if (!input) return;
+            const name = input.value.trim();
+            if (!name) return;
+            draftState.managers.push({ name, spent: 0, picks: [] });
+            input.value = '';
+            renderDraftBoard();
+        }
+
+        function draftRemoveManager(idx) {
+            if (draftState.managers.length <= 1) {
+                showToast('Precisas de pelo menos 1 jogador no draft.');
+                return;
+            }
+            const removed = draftState.managers.splice(idx, 1)[0];
+            (removed?.picks || []).forEach(p => draftState.takenNames.delete(p.name));
+            if (draftState.turnIndex >= draftState.managers.length) draftState.turnIndex = 0;
+            renderDraftBoard();
+        }
+
+        function selectDraftMode(mode) {
+            const m = mode === '11' ? '11' : '5';
+            draftState.mode = m;
+            draftState.budget = DRAFT_FORMATIONS[m].budget;
+            const b5 = document.getElementById('draftMode5Btn');
+            const b11 = document.getElementById('draftMode11Btn');
+            if (b5) b5.className = m === '5' ? 'px-3.5 py-2 rounded-xl text-xs font-black bg-cyan-400 text-slate-950 transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition';
+            if (b11) b11.className = m === '11' ? 'px-3.5 py-2 rounded-xl text-xs font-black bg-cyan-400 text-slate-950 transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition';
+            if (draftState.started) startDraftGame(m);
+            else renderDraftBoard();
+        }
+
+        function beginDraftMatch() {
+            if (!draftState.managers.length) {
+                showToast('Adiciona pelo menos 1 jogador para começar.');
+                return;
+            }
+            startDraftGame(draftState.mode);
+        }
+
+        function resetDraftSetup() {
+            draftState.started = false;
+            draftState.options = [];
+            draftState.roundIndex = 0;
+            draftState.turnIndex = 0;
+            draftState.takenNames = new Set();
+            draftState.managers = draftState.managers.map(m => ({ name: m.name, spent: 0, picks: [] }));
+            renderDraftBoard();
+        }
+
+        function startDraftGame(mode) {
+            const m = mode === '11' ? '11' : '5';
+            const cfg = DRAFT_FORMATIONS[m];
+            const prevNames = draftState.managers.length
+                ? draftState.managers.map(x => x.name)
+                : ['Jogador 1', 'Jogador 2'];
+            const previousPool = new Set(draftState.takenNames);
+            draftState = {
+                mode: m,
+                budget: cfg.budget,
+                started: true,
+                positions: [...cfg.slots],
+                managers: prevNames.map(name => ({ name, spent: 0, picks: [] })),
+                turnIndex: 0,
+                roundIndex: 0,
+                options: [],
+                takenNames: new Set(),
+                usedInDraftNames: new Set(),
+                lastGameNames: previousPool
+            };
+            draftState.options = rollDraftOptions(draftState.positions[0]);
+
+            const b5 = document.getElementById('draftMode5Btn');
+            const b11 = document.getElementById('draftMode11Btn');
+            if (b5) b5.className = m === '5' ? 'px-3.5 py-2 rounded-xl text-xs font-black bg-cyan-400 text-slate-950 transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition';
+            if (b11) b11.className = m === '11' ? 'px-3.5 py-2 rounded-xl text-xs font-black bg-cyan-400 text-slate-950 transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition';
+
+            renderDraftBoard();
+        }
+
+        function pickDraftPlayer(optIdx) {
+            const opt = draftState.options[optIdx];
+            const curManager = draftState.managers[draftState.turnIndex];
+            if (!opt || !curManager) return;
+            if (opt.takenBy || draftState.takenNames.has(opt.name)) {
+                showToast('Esse jogador já foi escolhido!');
+                return;
+            }
+            const remaining = draftState.budget - curManager.spent;
+            if (opt.price > remaining) {
+                showToast(`${curManager.name} não tem dinheiro suficiente!`);
+                return;
+            }
+
+            // Regista escolha e mantém os restantes jogadores da ronda com os mesmos preços
+            opt.takenBy = curManager.name;
+            curManager.picks.push({ name: opt.name, price: opt.price, pos: opt.pos });
+            curManager.spent += opt.price;
+            draftState.takenNames.add(opt.name);
+
+            const totalPicks = draftState.managers.reduce((acc, m) => acc + m.picks.length, 0);
+            const expectedPerManager = draftState.positions.length;
+            const allDone = draftState.managers.every(m => m.picks.length >= expectedPerManager);
+            void totalPicks;
+
+            if (allDone) {
+                showToast('Draft concluído! Vê os plantéis finais abaixo.');
+                renderDraftBoard();
+                return;
+            }
+
+            // Avança turno; se todos escolheram na ronda atual, avança para a próxima posição
+            draftState.turnIndex = (draftState.turnIndex + 1) % draftState.managers.length;
+            const minPicks = Math.min(...draftState.managers.map(m => m.picks.length));
+            if (minPicks > draftState.roundIndex && draftState.roundIndex + 1 < draftState.positions.length) {
+                draftState.roundIndex += 1;
+                draftState.options = rollDraftOptions(draftState.positions[draftState.roundIndex]);
+            }
+
+            renderDraftBoard();
+        }
+
+        function renderDraftBoard() {
+            const setupPanel = document.getElementById('draftSetupPanel');
+            const hud = document.getElementById('draftHud');
+            const startBtn = document.getElementById('draftStartBtn');
+            const resetBtn = document.getElementById('draftResetBtn');
+            const board = document.getElementById('draftBoard');
+            const managersBar = document.getElementById('draftManagersBar');
+
+            if (managersBar) {
+                managersBar.innerHTML = draftState.managers.map((m, i) => `
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold text-white">
+                        <span>${m.name}</span>
+                        ${draftState.managers.length > 1 ? `<button type="button" onclick="draftRemoveManager(${i})" class="text-slate-400 hover:text-red-400">×</button>` : ''}
+                    </span>
+                `).join('');
+            }
+
+            if (setupPanel) setupPanel.classList.toggle('hidden', draftState.started);
+            if (hud) hud.classList.toggle('hidden', !draftState.started);
+            if (startBtn) startBtn.classList.toggle('hidden', draftState.started);
+            if (resetBtn) resetBtn.classList.toggle('hidden', !draftState.started);
+
+            if (!board) return;
+
+            if (!draftState.started) {
+                const cfg = DRAFT_FORMATIONS[draftState.mode] || DRAFT_FORMATIONS['5'];
+                board.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+                        <span>Formato selecionado: <strong class="text-white">${draftState.mode === '11' ? '11 vs 11 (50€)' : '5 vs 5 (15€)'}</strong> • Posições: <strong class="text-cyan-400">${cfg.slots.join(' · ')}</strong></span>
+                        <span class="text-slate-400">Clica em <strong>Começar Jogo</strong> para iniciar os turnos.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            const curManager = draftState.managers[draftState.turnIndex] || draftState.managers[0];
+            const remaining = Math.max(0, draftState.budget - (curManager?.spent || 0));
+            const curPos = draftState.positions[draftState.roundIndex] || draftState.positions[draftState.positions.length - 1];
+            const allDone = draftState.managers.every(m => m.picks.length >= draftState.positions.length);
+
+            const turnEl = document.getElementById('draftTurnName');
+            const leftEl = document.getElementById('draftBudgetLeft');
+            const spentEl = document.getElementById('draftBudgetSpent');
+            const progEl = document.getElementById('draftProgress');
+
+            if (turnEl) turnEl.textContent = allDone ? 'Concluído!' : (curManager?.name || '—');
+            if (leftEl) leftEl.textContent = `${remaining}€`;
+            if (spentEl) spentEl.textContent = `${curManager?.spent || 0}€`;
+            if (progEl) progEl.textContent = `${Math.min(draftState.roundIndex + 1, draftState.positions.length)} / ${draftState.positions.length}`;
+
+            board.innerHTML = `
+                ${!allDone ? `
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">
+                                Ronda ${draftState.roundIndex + 1} • Posição: <span class="text-white">${curPos}</span> • Vez de <span class="text-amber-300">${curManager.name}</span> (${remaining}€)
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            ${draftState.options.map((opt, idx) => {
+                                const isTaken = !!opt.takenBy || draftState.takenNames.has(opt.name);
+                                const cantAfford = !isTaken && opt.price > remaining;
+                                return `
+                                    <button
+                                        type="button"
+                                        ${isTaken || cantAfford ? 'disabled' : ''}
+                                        onclick="pickDraftPlayer(${idx})"
+                                        class="p-4 rounded-2xl border text-left transition flex flex-col justify-between gap-3 ${
+                                            isTaken
+                                                ? 'bg-slate-950/40 border-slate-800/60 opacity-60 cursor-not-allowed'
+                                                : cantAfford
+                                                    ? 'bg-red-950/20 border-red-500/30 cursor-not-allowed'
+                                                    : 'bg-slate-950/80 border-slate-700 hover:border-cyan-400 hover:bg-slate-900'
+                                        }"
+                                    >
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-[10px] font-black text-slate-300">${opt.pos}</span>
+                                                <span class="text-sm font-black text-amber-400 tabular-nums">${opt.price}€</span>
+                                            </div>
+                                            <div class="text-sm font-black text-white mt-2">${opt.name}</div>
+                                        </div>
+                                        <div class="text-[11px] font-bold ${
+                                            isTaken ? 'text-slate-400' : cantAfford ? 'text-red-400' : 'text-cyan-400'
+                                        }">
+                                            ${isTaken ? `Vendido (${opt.takenBy})` : cantAfford ? 'Não é possível comprar' : 'Comprar jogador'}
+                                        </div>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-800/80">
+                    ${draftState.managers.map((m, i) => {
+                        const left = Math.max(0, draftState.budget - m.spent);
+                        const active = !allDone && i === draftState.turnIndex;
+                        const pitchHtml = allDone ? renderDraftPitch(m, draftState.mode) : '';
+                        return `
+                            <div class="p-4 rounded-2xl border ${active ? 'bg-cyan-500/10 border-cyan-400/50' : 'bg-slate-950/70 border-slate-800'} space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-black text-white text-sm">${active ? '👉 ' : ''}${m.name}</span>
+                                    <span class="text-xs font-bold text-emerald-400 tabular-nums">${left}€ restantes (${m.spent}€ / ${draftState.budget}€)</span>
+                                </div>
+                                ${pitchHtml}
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${m.picks.length
+                                        ? m.picks.map(p => `<span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-200">${p.pos}: ${p.name} <span class="text-amber-400">${p.price}€</span></span>`).join('')
+                                        : '<span class="text-xs text-slate-500">Sem jogadores ainda.</span>'
+                                    }
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // Renderiza o relvado tático final (5v5: 1-2-1 | 11v11: 4-3-3)
+        // Renderiza o relvado tático final (5v5: 1-2-1 | 11v11: 4-3-3 com DC, LE, LD, MC, MCO, EE, ED, PL)
+        function renderDraftPitch(manager, mode) {
+            const is11 = mode === '11';
+            const rowsSpec = is11
+                ? [
+                    { label: 'ATA', slotsPos: ['EE', 'PL', 'ED'] },
+                    { label: 'MED', slotsPos: ['MC', 'MCO', 'MC'] },
+                    { label: 'DEF', slotsPos: ['LE', 'DC', 'DC', 'LD'] },
+                    { label: 'GR',  slotsPos: ['GR'] }
+                ]
+                : [
+                    { label: 'ATA', slotsPos: ['ATA'] },
+                    { label: 'MED', slotsPos: ['MED', 'MED'] },
+                    { label: 'DEF', slotsPos: ['DEF'] },
+                    { label: 'GR',  slotsPos: ['GR'] }
+                ];
+
+            const remainingPicks = [...(manager.picks || [])];
+            const takePickForSlot = (pos) => {
+                const idx = remainingPicks.findIndex(p => p.pos === pos);
+                if (idx !== -1) return remainingPicks.splice(idx, 1)[0];
+                return null;
+            };
+
+            const rowsHtml = rowsSpec.map(spec => {
+                const slots = spec.slotsPos.map(pos => ({ pos, pick: takePickForSlot(pos) }));
+                return `
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        ${slots.map(({ pos, pick }) => `
+                            <div class="min-w-[96px] max-w-[140px] px-2.5 py-1.5 rounded-xl bg-slate-950/85 border border-emerald-300/35 text-center shadow">
+                                <div class="text-[9px] font-black uppercase tracking-wider text-emerald-300">${pos}${pick ? ` • ${pick.price}€` : ''}</div>
+                                <div class="text-[11px] font-black text-white truncate">${pick ? pick.name : '—'}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="relative rounded-2xl border border-emerald-500/40 bg-gradient-to-b from-emerald-900/70 via-emerald-800/60 to-emerald-950/80 p-3.5 space-y-3 overflow-hidden">
+                    <div class="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-emerald-200/90">
+                        <span>⚽ Campo Final</span>
+                        <span>${is11 ? '4-3-3' : '1-2-1'}</span>
+                    </div>
+                    <div class="space-y-2.5 py-1">
+                        ${rowsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== ORDEM CERTA ====================
+        let orderState = { theme: null, items: [], selected: [], finished: false };
+
+        function startOrderGame() {
+            const board = document.getElementById('orderBoard');
+            if (!board) return;
+            const validCats = allCategories.filter(c => (c.players || []).length >= 4);
+            if (!validCats.length) {
+                board.innerHTML = '<p class="text-xs text-slate-400">Cria uma lista com pelo menos 4 jogadores para jogar Ordem Certa.</p>';
+                return;
+            }
+            const theme = validCats[Math.floor(Math.random() * validCats.length)];
+            const pool = theme.players.map((p, idx) => ({ ...p, rank: p.rank || idx + 1 }));
+            const picked = [];
+            while (picked.length < 4) {
+                const candidate = pool[Math.floor(Math.random() * pool.length)];
+                if (!picked.some(x => x.rank === candidate.rank && x.name === candidate.name)) {
+                    picked.push(candidate);
+                }
+            }
+            orderState = {
+                theme,
+                items: picked.sort(() => Math.random() - 0.5),
+                selected: [],
+                finished: false
+            };
+            renderOrderBoard();
+        }
+
+        function pickOrderItem(idx) {
+            if (orderState.finished) return;
+            if (orderState.selected.includes(idx)) return;
+            orderState.selected.push(idx);
+            if (orderState.selected.length === orderState.items.length) {
+                orderState.finished = true;
+            }
+            renderOrderBoard();
+        }
+
+        function resetOrderSelection() {
+            orderState.selected = [];
+            orderState.finished = false;
+            renderOrderBoard();
+        }
+
+        function renderOrderBoard() {
+            const board = document.getElementById('orderBoard');
+            if (!board || !orderState.items.length) return;
+            const sortedRanks = [...orderState.items].sort((a, b) => a.rank - b.rank).map(p => p.name);
+            const userOrder = orderState.selected.map(i => orderState.items[i].name);
+            const isWin = orderState.finished && userOrder.every((n, i) => n === sortedRanks[i]);
+
+            board.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-300">
+                    <span>Tema: <strong class="text-white">${orderState.theme?.emoji || '🏆'} ${orderState.theme?.name || ''}</strong></span>
+                    <button type="button" onclick="resetOrderSelection()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">Limpar escolha</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    ${orderState.items.map((p, idx) => {
+                        const pos = orderState.selected.indexOf(idx);
+                        return `
+                            <button type="button" onclick="pickOrderItem(${idx})" class="p-4 rounded-2xl border text-left transition ${pos !== -1 ? 'bg-cyan-500/15 border-cyan-400/60' : 'bg-slate-950/70 border-slate-800 hover:border-cyan-400/40'}">
+                                <div class="text-[10px] font-black uppercase text-slate-400">${pos !== -1 ? `Tua escolha: ${pos + 1}º` : 'Clica para ordenar'}</div>
+                                <div class="text-sm font-black text-white mt-1">${p.name}</div>
+                                <div class="text-xs text-slate-400 mt-0.5">${p.detail || '—'}</div>
+                                ${orderState.finished ? `<div class="text-xs font-black text-amber-400 mt-2">Real: #${p.rank}${p.stat ? ' • ' + p.stat : ''}</div>` : ''}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+                ${orderState.finished ? `
+                    <div class="p-4 rounded-xl border text-sm font-black ${isWin ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-red-500/15 border-red-500/40 text-red-300'}">
+                        ${isWin ? '✅ Perfeito! Acertaste a ordem exata.' : '❌ Quase! Ordem certa: ' + sortedRanks.join(' → ')}
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        // ==================== LEILÃO DO CRAQUE ====================
+        let auctionState = { theme: null, target: 0, count: 0, showAnswer: false };
+
+        function startAuctionRound() {
+            const board = document.getElementById('auctionBoard');
+            if (!board) return;
+            const validCats = allCategories.filter(c => (c.players || []).length >= 5);
+            if (!validCats.length) {
+                board.innerHTML = '<p class="text-xs text-slate-400">Cria uma lista com pelo menos 5 jogadores para jogar Leilão do Craque.</p>';
+                return;
+            }
+            const theme = validCats[Math.floor(Math.random() * validCats.length)];
+            const maxBet = Math.min(10, theme.players.length);
+            auctionState = {
+                theme,
+                target: Math.max(3, Math.floor(Math.random() * (maxBet - 2)) + 3),
+                count: 0,
+                showAnswer: false
+            };
+            renderAuctionBoard();
+        }
+
+        function auctionStep(delta) {
+            auctionState.count = Math.max(0, auctionState.count + delta);
+            renderAuctionBoard();
+        }
+
+        function auctionToggleAnswer() {
+            auctionState.showAnswer = !auctionState.showAnswer;
+            renderAuctionBoard();
+        }
+
+        function renderAuctionBoard() {
+            const board = document.getElementById('auctionBoard');
+            if (!board || !auctionState.theme) return;
+            const topList = (auctionState.theme.players || []).slice(0, 15);
+            board.innerHTML = `
+                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase text-amber-400">Tema Sorteado</div>
+                            <div class="text-xl font-black text-white">${auctionState.theme.emoji || '🏆'} ${auctionState.theme.name}</div>
+                        </div>
+                        <div class="px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-center">
+                            <div class="text-[10px] font-bold uppercase text-amber-300">Meta Sugerida</div>
+                            <div class="text-2xl font-black text-white tabular-nums">${auctionState.target}</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="text-xs font-bold text-slate-300">Acertos do jogador da vez:</span>
+                        <div class="inline-flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-xl p-1">
+                            <button type="button" onclick="auctionStep(-1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-black">-</button>
+                            <span class="w-8 text-center text-base font-black text-cyan-400 tabular-nums">${auctionState.count}</span>
+                            <button type="button" onclick="auctionStep(1)" class="w-8 h-8 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black">+</button>
+                        </div>
+                        <button type="button" onclick="auctionToggleAnswer()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">
+                            ${auctionState.showAnswer ? 'Ocultar Respostas' : 'Mostrar Top 15 para Validar'}
+                        </button>
+                    </div>
+                    ${auctionState.showAnswer ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-2 border-t border-slate-800">
+                            ${topList.map((p, i) => `
+                                <div class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-bold text-slate-200">
+                                    <span class="text-amber-400 font-black mr-1">#${i + 1}</span>${p.name}
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
             `;
         }
 
